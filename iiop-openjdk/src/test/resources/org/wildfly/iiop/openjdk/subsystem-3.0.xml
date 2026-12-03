@@ -17,5 +17,5 @@
                       detect-misordering="supported"
                       trust-in-client="required" trust-in-target="supported"/>
     <as-context auth-method="none" realm="test_realm2" required="true"/>
-    <sas-context caller-propagation="supported"/>
+    <sas-context caller-propagation="supported" caller-propagation-require-auth="true"/>
 </subsystem>
