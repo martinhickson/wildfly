@@ -301,10 +301,12 @@
 
                 * caller-propagation: indicates whether the caller should be propagated in the SAS context or not. Valid
                                       values are "none" and "supported".
+                * caller-propagation-require-auth: indicates whether identity assertion without client authentication is rejected or not.
              ]]>
             </xs:documentation>
         </xs:annotation>
         <xs:attribute name="caller-propagation" type="callerPropagationEnum" use="optional" default="none"/>
+        <xs:attribute name="caller-propagation-require-auth" type="xs:boolean" use="optional" default="true"/>
     </xs:complexType>
 
     <xs:simpleType name="trueFalseType">
