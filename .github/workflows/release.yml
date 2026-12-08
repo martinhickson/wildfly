@@ -56,8 +56,24 @@ jobs:
 
       - name: Install WildFly Core release
         run: |
+          # Core resolves io.github.martinhickson:jakarta.json from the public
+          # jsonp-api package. GitHub Packages rejects an anonymous download.
+          mkdir -p ~/.m2
+          cat <<EOF > ~/.m2/settings.xml
+          <settings>
+            <servers>
+              <server>
+                <id>github</id>
+                <username>${{ github.actor }}</username>
+                <password>${{ secrets.GITHUB_TOKEN }}</password>
+              </server>
+            </servers>
+          </settings>
+          EOF
           cd wildfly-core
           mvn -B -ntp install -DskipTests=true -Denforcer.skip=true -Dcheckstyle.skip=true
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 
       - name: Checkout WildFly
         uses: actions/checkout@v4
