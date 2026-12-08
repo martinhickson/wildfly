@@ -77,12 +77,18 @@ jobs:
           JSON_VERSION=$(sed -n 's:.*<version.io.github.martinhickson.jakarta.json>\(.*\)</version.io.github.martinhickson.jakarta.json>.*:\1:p' pom.xml)
           JSON_DIR="${HOME}/.m2/repository/io/github/martinhickson/jakarta.json/${JSON_VERSION}"
           PARENT_DIR="${HOME}/.m2/repository/io/github/martinhickson/json/${JSON_VERSION}"
+          # install-file 3.1.2 refuses a file that the resolve above already cached.
+          STAGE=$(mktemp -d)
+          cp "${PARENT_DIR}/json-${JSON_VERSION}.pom" "${STAGE}/json.pom"
+          cp "${JSON_DIR}/jakarta.json-${JSON_VERSION}.jar" "${STAGE}/jakarta.json.jar"
+          cp "${JSON_DIR}/jakarta.json-${JSON_VERSION}.pom" "${STAGE}/jakarta.json.pom"
+          rm -rf "${PARENT_DIR}" "${JSON_DIR}"
           mvn -B -ntp org.apache.maven.plugins:maven-install-plugin:3.1.2:install-file \
-            -Dfile="${PARENT_DIR}/json-${JSON_VERSION}.pom" \
+            -Dfile="${STAGE}/json.pom" \
             -DgroupId=io.github.martinhickson -DartifactId=json -Dversion="${JSON_VERSION}" -Dpackaging=pom
           mvn -B -ntp org.apache.maven.plugins:maven-install-plugin:3.1.2:install-file \
-            -Dfile="${JSON_DIR}/jakarta.json-${JSON_VERSION}.jar" \
-            -DpomFile="${JSON_DIR}/jakarta.json-${JSON_VERSION}.pom" \
+            -Dfile="${STAGE}/jakarta.json.jar" \
+            -DpomFile="${STAGE}/jakarta.json.pom" \
             -DgroupId=io.github.martinhickson -DartifactId=jakarta.json -Dversion="${JSON_VERSION}" -Dpackaging=jar
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
@@ -136,6 +142,22 @@ jobs:
 
       - name: Install WildFly parent POM
         run: |
+          # wildfly-core-parent declares repository id github as the jsonp-api
+          # package. GitHub Packages answers 401 for every other artifact, and
+          # Maven then fails the build. The json fork is already installed
+          # locally. Send that repository id to Maven Central.
+          mkdir -p ~/.m2
+          cat <<EOF > ~/.m2/settings.xml
+          <settings>
+            <mirrors>
+              <mirror>
+                <id>central-for-github-id</id>
+                <url>https://repo.maven.apache.org/maven2</url>
+                <mirrorOf>github</mirrorOf>
+              </mirror>
+            </mirrors>
+          </settings>
+          EOF
           # wildfly-common-ee-dependency-management manages openjdk-orb as
           # ${version.org.jboss.openjdk-orb} and takes that property from the
           # installed wildfly-parent. The Maven cache can still hold a parent
