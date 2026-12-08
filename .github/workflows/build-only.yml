@@ -6,6 +6,7 @@ on:
       - '**'
     paths:
       - "**/pom.xml"
+      - ".github/workflows/build-only.yml"
 
 # Only run the latest job
 concurrency:
@@ -16,10 +17,32 @@ jobs:
   quick-build:
     name: WildFly Build -Dquickly
     runs-on: ubuntu-latest
-    timeout-minutes: 60
+    timeout-minutes: 180
 
     steps:
       - uses: actions/checkout@v4
+      - name: Read WildFly Core version
+        id: core-version
+        run: |
+          version=$(sed -n 's:.*<version.org.wildfly.core>\(.*\)</version.org.wildfly.core>.*:\1:p' pom.xml)
+          echo "version=$version" >> "$GITHUB_OUTPUT"
+      - name: Checkout WildFly Core
+        uses: actions/checkout@v4
+        with:
+          repository: martinhickson/wildfly-core
+          ref: ${{ steps.core-version.outputs.version }}
+          path: wildfly-core
+          fetch-depth: 0
+      - name: Set up Temurin 11 (JDK 11) for WildFly Core
+        uses: actions/setup-java@v4
+        with:
+          java-version: 11
+          distribution: 'temurin'
+          cache: 'maven'
+      - name: Install WildFly Core release
+        run: |
+          cd wildfly-core
+          mvn -B -ntp install -DskipTests=true -Denforcer.skip=true -Dcheckstyle.skip=true
       - name: Set up JDK 17
         uses: actions/setup-java@v4
         with:
