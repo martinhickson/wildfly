@@ -72,6 +72,18 @@ jobs:
           EOF
           cd wildfly-core
           mvn -B -ntp install -DskipTests=true -Denforcer.skip=true -Dcheckstyle.skip=true
+          # The jar is recorded against the GitHub Packages repository. The EE feature
+          # pack resolves it offline and ignores that copy. install-file marks it local.
+          JSON_VERSION=$(sed -n 's:.*<version.io.github.martinhickson.jakarta.json>\(.*\)</version.io.github.martinhickson.jakarta.json>.*:\1:p' pom.xml)
+          JSON_DIR="${HOME}/.m2/repository/io/github/martinhickson/jakarta.json/${JSON_VERSION}"
+          PARENT_DIR="${HOME}/.m2/repository/io/github/martinhickson/json/${JSON_VERSION}"
+          mvn -B -ntp org.apache.maven.plugins:maven-install-plugin:3.1.2:install-file \
+            -Dfile="${PARENT_DIR}/json-${JSON_VERSION}.pom" \
+            -DgroupId=io.github.martinhickson -DartifactId=json -Dversion="${JSON_VERSION}" -Dpackaging=pom
+          mvn -B -ntp org.apache.maven.plugins:maven-install-plugin:3.1.2:install-file \
+            -Dfile="${JSON_DIR}/jakarta.json-${JSON_VERSION}.jar" \
+            -DpomFile="${JSON_DIR}/jakarta.json-${JSON_VERSION}.pom" \
+            -DgroupId=io.github.martinhickson -DartifactId=jakarta.json -Dversion="${JSON_VERSION}" -Dpackaging=jar
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 
