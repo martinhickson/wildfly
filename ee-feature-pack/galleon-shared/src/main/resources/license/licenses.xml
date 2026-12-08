@@ -66,5 +66,18 @@
                 </license>
             </licenses>
         </dependency>
+        <!-- Fork of org.glassfish:jakarta.json. The published POM keeps the licenses on the parent, so the licenses plugin does not see them. -->
+        <dependency>
+            <groupId>io.github.martinhickson</groupId>
+            <artifactId>jakarta.json</artifactId>
+            <licenses>
+                <license>
+                    <name>Eclipse Public License 2.0</name>
+                </license>
+                <license>
+                    <name>GNU General Public License v2.0 only, with Classpath exception</name>
+                </license>
+            </licenses>
+        </dependency>
     </dependencies>
 </licenseSummary>
