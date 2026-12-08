@@ -875,6 +875,24 @@
             <url>${maven.repository.url}</url>
             <layout>default</layout>
         </repository>
+        <!-- martinhickson/jsonp-api releases (fork groupId io.github.martinhickson).
+             GitHub Packages requires an authenticated <server id="github"> entry in settings.xml.
+             The core install downloads io.github.martinhickson:jakarta.json from this repository.
+             The EE feature pack resolves that jar again, and without this repository Maven treats
+             the local copy as unavailable. -->
+        <repository>
+            <releases>
+                <enabled>true</enabled>
+                <updatePolicy>never</updatePolicy>
+            </releases>
+            <snapshots>
+                <enabled>false</enabled>
+            </snapshots>
+            <id>github</id>
+            <name>GitHub martinhickson Apache Maven Packages</name>
+            <url>https://maven.pkg.github.com/martinhickson/jsonp-api</url>
+            <layout>default</layout>
+        </repository>
     </repositories>
 
     <pluginRepositories>
