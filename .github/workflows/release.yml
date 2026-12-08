@@ -134,6 +134,16 @@ jobs:
         run: |
           mvn -B -ntp versions:set -DnewVersion=${{ github.event.inputs.version }} -DgenerateBackupPoms=false
 
+      - name: Install WildFly parent POM
+        run: |
+          # wildfly-common-ee-dependency-management manages openjdk-orb as
+          # ${version.org.jboss.openjdk-orb} and takes that property from the
+          # installed wildfly-parent. The Maven cache can still hold a parent
+          # whose property is 10.1.1.Final. CVE-2026-15564 set the tree to
+          # 10.2.0.Final. Install this parent before the reactor build so a
+          # module that imports the BOM does not keep the cached value.
+          mvn -B -ntp -N install -DskipTests -Denforcer.skip=true -Dcheckstyle.skip=true
+
       - name: Clear SNAPSHOT dependencies from local Maven repository
         run: |
           LOCAL_REPO="$HOME/.m2/repository"
