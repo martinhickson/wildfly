@@ -58,11 +58,28 @@ project_artifact_id() {
   ' "$1"
 }
 
+header_version() {
+  awk '
+    /<parent>/ { parent = 1 }
+    /<\/parent>/ { parent = 0; header = 1; next }
+    header && /<(dependencies|dependencyManagement|build|profiles|modules|reporting|repositories)>/ { exit }
+    header && /<version>/ {
+      line = $0
+      sub(/.*<version>/, "", line)
+      sub(/<\/version>.*/, "", line)
+      gsub(/[ \t]/, "", line)
+      print line
+      exit
+    }
+  ' "$1"
+}
+
 project_group_id() {
   awk '
     /<parent>/ { parent = 1 }
-    /<\/parent>/ { parent = 0 }
-    parent == 0 && /<groupId>/ {
+    /<\/parent>/ { parent = 0; header = 1; next }
+    header && /<(dependencies|dependencyManagement|build|profiles|modules|reporting|repositories)>/ { exit }
+    header && /<groupId>/ {
       line = $0
       sub(/.*<groupId>/, "", line)
       sub(/<\/groupId>.*/, "", line)
@@ -262,15 +279,22 @@ find . -name pom.xml -not -path './.git/*' -not -path '*/target/*' -print0 |
   done
 
 echo "Copy installed reactor artifacts to ${release_group_id} in the local repo"
-mirror_root="$(pwd)/.m2/repository/io/github/martinhickson"
+mirror_root="$(pwd)/.m2/io/github/martinhickson"
 mkdir -p "${mirror_root}"
+copied=0
 for module_id in "${artifact_ids[@]}"; do
-  src="$(pwd)/.m2/repository/org/wildfly/${module_id}"
+  src="$(pwd)/.m2/org/wildfly/${module_id}"
   if [ -d "${src}" ]; then
     rm -rf "${mirror_root}/${module_id}"
     cp -a "${src}" "${mirror_root}/${module_id}"
+    copied=$((copied + 1))
   fi
 done
+echo "Copied ${copied} reactor artifacts into the local repo"
+if [ "${copied}" -eq 0 ]; then
+  echo "The install did not leave reactor artifacts under .m2/org/wildfly"
+  exit 1
+fi
 
 repo="central::default::https://repoaws.bravurasolutions.net/artifactory/ext-release-local"
 echo "deploy repository id=central url=https://repoaws.bravurasolutions.net/artifactory/ext-release-local"
@@ -288,7 +312,7 @@ for module_id in "${artifact_ids[@]}"; do
   if [ -z "${gid}" ] || [[ "${gid}" == *'$'* ]]; then
     gid="${release_group_id}"
   fi
-  ver=$(project_version "${pom}")
+  ver=$(header_version "${pom}")
   if [ -z "${ver}" ] || [[ "${ver}" == *'$'* ]]; then
     ver=$(parent_version "${pom}")
   fi
