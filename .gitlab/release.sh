@@ -58,6 +58,36 @@ project_artifact_id() {
   ' "$1"
 }
 
+project_group_id() {
+  awk '
+    /<parent>/ { parent = 1 }
+    /<\/parent>/ { parent = 0 }
+    parent == 0 && /<groupId>/ {
+      line = $0
+      sub(/.*<groupId>/, "", line)
+      sub(/<\/groupId>.*/, "", line)
+      gsub(/[ \t]/, "", line)
+      print line
+      exit
+    }
+  ' "$1"
+}
+
+parent_group_id() {
+  awk '
+    /<parent>/ { parent = 1; next }
+    /<\/parent>/ { exit }
+    parent == 1 && /<groupId>/ {
+      line = $0
+      sub(/.*<groupId>/, "", line)
+      sub(/<\/groupId>.*/, "", line)
+      gsub(/[ \t]/, "", line)
+      print line
+      exit
+    }
+  ' "$1"
+}
+
 echo "Release version ${RELEASE_VERSION}"
 module_version=$(parent_version ee/pom.xml)
 if [ "${module_version}" != "${RELEASE_VERSION}" ]; then
@@ -247,6 +277,46 @@ echo "deploy repository id=central url=https://repoaws.bravurasolutions.net/arti
 grep -m1 '<groupId>' pom.xml
 
 resume=()
+artifactory="https://repoaws.bravurasolutions.net/artifactory/ext-release-local"
+published=0
+for module_id in "${artifact_ids[@]}"; do
+  pom="${id_to_pom[${module_id}]}"
+  gid=$(project_group_id "${pom}")
+  if [ -z "${gid}" ] || [[ "${gid}" == *'$'* ]]; then
+    gid=$(parent_group_id "${pom}")
+  fi
+  if [ -z "${gid}" ] || [[ "${gid}" == *'$'* ]]; then
+    gid="${release_group_id}"
+  fi
+  ver=$(project_version "${pom}")
+  if [ -z "${ver}" ] || [[ "${ver}" == *'$'* ]]; then
+    ver=$(parent_version "${pom}")
+  fi
+  if [ -z "${ver}" ] || [[ "${ver}" == *'$'* ]]; then
+    ver="${RELEASE_VERSION}"
+  fi
+  rel_path="$(printf '%s' "${gid}" | tr '.' '/')/${module_id}/${ver}/${module_id}-${ver}.pom"
+  code=$(curl -sS -o /dev/null -w '%{http_code}' --user "${JFA_USER}:${JFA_PASS}" --head "${artifactory}/${rel_path}")
+  case "${code}" in
+    200)
+      published=$((published + 1))
+      ;;
+    401|403)
+      echo "Artifactory rejected the deploy user while checking ${gid}:${module_id}"
+      exit 1
+      ;;
+    *)
+      echo "First module not in Artifactory: ${gid}:${module_id}:${ver} (${code}). ${published} already published."
+      resume=(-rf ":${module_id}")
+      break
+      ;;
+  esac
+done
+if [ -z "${resume[*]:-}" ]; then
+  echo "Every reactor module is already in Artifactory (${published})"
+  exit 0
+fi
+
 while true; do
   log=$(mktemp)
   echo "---- deploy ${resume[*]:-reactor} to ${repo} ----"
