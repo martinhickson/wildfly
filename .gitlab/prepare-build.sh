@@ -27,7 +27,27 @@ mvn -U -B -s "${settings}" -f "${dest}/pom.xml" -Dmaven.repo.local=./.m2 \
   "${quiet}" \
   -Dquickly install -DskipTests=true -Denforcer.skip=true -Dcheckstyle.skip=true \
   -Dwildfly.provision.skip=true
-rm -rf "${dest}"
+# Galleon resolves this jar offline and ignores a copy recorded against
+# another repository. install-file marks it as a local install.
+json_version=$(sed -n 's:.*<version.io.github.martinhickson.jakarta.json>\(.*\)</version.io.github.martinhickson.jakarta.json>.*:\1:p' "${dest}/pom.xml")
+repo_root=./.m2/repository
+json_dir="${repo_root}/io/github/martinhickson/jakarta.json/${json_version}"
+parent_dir="${repo_root}/io/github/martinhickson/json/${json_version}"
+stage=$(mktemp -d)
+cp "${parent_dir}/json-${json_version}.pom" "${stage}/json.pom"
+cp "${json_dir}/jakarta.json-${json_version}.jar" "${stage}/jakarta.json.jar"
+cp "${json_dir}/jakarta.json-${json_version}.pom" "${stage}/jakarta.json.pom"
+rm -rf "${parent_dir}" "${json_dir}" "${dest}"
+mvn -B -s "${settings}" -Dmaven.repo.local=./.m2 \
+  org.apache.maven.plugins:maven-install-plugin:3.1.2:install-file \
+  -Dfile="${stage}/json.pom" \
+  -DgroupId=io.github.martinhickson -DartifactId=json -Dversion="${json_version}" -Dpackaging=pom
+mvn -B -s "${settings}" -Dmaven.repo.local=./.m2 \
+  org.apache.maven.plugins:maven-install-plugin:3.1.2:install-file \
+  -Dfile="${stage}/jakarta.json.jar" \
+  -DpomFile="${stage}/jakarta.json.pom" \
+  -DgroupId=io.github.martinhickson -DartifactId=jakarta.json -Dversion="${json_version}" -Dpackaging=jar
+rm -rf "${stage}"
 
 echo "Install the WildFly parent before the reactor"
 mvn -B -s "${settings}" -Dmaven.repo.local=./.m2 -N install \
