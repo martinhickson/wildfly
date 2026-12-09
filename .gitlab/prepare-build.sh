@@ -26,6 +26,7 @@ git clone --depth 1 --branch "${core_version}" \
 quiet='-Dorg.slf4j.simpleLogger.log.org.apache.maven.cli.transfer.Slf4jMavenTransferListener=warn'
 mvn -U -B -s "${settings}" -f "${dest}/pom.xml" -Dmaven.repo.local="${local_repo}" \
   "${quiet}" \
+  -Dmaven.compiler.showWarnings=false -Dmaven.compiler.showDeprecation=false \
   -Dquickly install -DskipTests=true -Denforcer.skip=true -Dcheckstyle.skip=true \
   -Dwildfly.provision.skip=true
 # Galleon resolves this jar offline and ignores a copy recorded against
@@ -59,4 +60,5 @@ rm -rf "${stage}"
 echo "Install the WildFly parent before the reactor"
 mvn -B -s "${settings}" -Dmaven.repo.local="${local_repo}" -N install \
   "${quiet}" \
+  -Dmaven.compiler.showWarnings=false -Dmaven.compiler.showDeprecation=false \
   -DskipTests=true -Denforcer.skip=true -Dcheckstyle.skip=true
