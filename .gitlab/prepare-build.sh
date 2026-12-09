@@ -19,8 +19,11 @@ dest=$(mktemp -d)
 git clone --depth 1 --branch "${core_version}" \
   "https://gitlab-ci-token:${CI_JOB_TOKEN}@gitlab.com/bravura/projects/sonata/wildfly-core.git" \
   "${dest}"
+# The testsuite server provision is not needed for the WildFly reactor.
+# wildfly.provision.skip covers wildfly-maven-plugin. The feature pack still builds.
 mvn -U -B -e -s "${settings}" -f "${dest}/pom.xml" -Dmaven.repo.local=./.m2 \
-  -Dquickly install -DskipTests=true -Denforcer.skip=true -Dcheckstyle.skip=true
+  -Dquickly install -DskipTests=true -Denforcer.skip=true -Dcheckstyle.skip=true \
+  -Dwildfly.provision.skip=true
 rm -rf "${dest}"
 
 echo "Install the WildFly parent before the reactor"
