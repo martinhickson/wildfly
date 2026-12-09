@@ -204,7 +204,14 @@ find . -type f \( -name '*.xml' -o -name '*.yaml' -o -name '*.yml' -o -name '*.p
             out = out substr(line, 1, RSTART - 1) repl
             line = substr(line, RSTART + RLENGTH)
           }
-          print out line
+          line = out line
+          if (line ~ /group-id="org\.wildfly"/ && match(line, /artifact-id="[A-Za-z0-9._-]+"/)) {
+            art = substr(line, RSTART + 13, RLENGTH - 14)
+            if (reactor[art]) {
+              sub(/group-id="org\.wildfly"/, "group-id=\"" release "\"", line)
+            }
+          }
+          print line
         }
       ' "$file" > "$file.release"
       mv "$file.release" "$file"
@@ -214,6 +221,17 @@ find . -type f \( -name '*.xml' -o -name '*.yaml' -o -name '*.yml' -o -name '*.p
     fi
   done
 rm -f "${ids_file}"
+
+echo "Copy installed reactor artifacts to ${release_group_id} in the local repo"
+mirror_root="$(pwd)/.m2/repository/io/github/martinhickson"
+mkdir -p "${mirror_root}"
+for module_id in "${artifact_ids[@]}"; do
+  src="$(pwd)/.m2/repository/org/wildfly/${module_id}"
+  if [ -d "${src}" ]; then
+    rm -rf "${mirror_root}/${module_id}"
+    cp -a "${src}" "${mirror_root}/${module_id}"
+  fi
+done
 
 repo="central::default::https://repoaws.bravurasolutions.net/artifactory/ext-release-local"
 echo "deploy repository id=central url=https://repoaws.bravurasolutions.net/artifactory/ext-release-local"
