@@ -28,6 +28,21 @@ project_version() {
   ' "$1"
 }
 
+parent_version() {
+  awk '
+    /<parent>/ { parent = 1; next }
+    /<\/parent>/ { exit }
+    parent == 1 && /<version>/ {
+      line = $0
+      sub(/.*<version>/, "", line)
+      sub(/<\/version>.*/, "", line)
+      gsub(/[ \t]/, "", line)
+      print line
+      exit
+    }
+  ' "$1"
+}
+
 project_artifact_id() {
   awk '
     /<parent>/ { parent = 1 }
@@ -44,7 +59,7 @@ project_artifact_id() {
 }
 
 echo "Release version ${RELEASE_VERSION}"
-module_version=$(project_version ee/pom.xml)
+module_version=$(parent_version ee/pom.xml)
 if [ "${module_version}" != "${RELEASE_VERSION}" ]; then
   echo "The tag modules are ${module_version}, and RELEASE_VERSION is ${RELEASE_VERSION}"
   exit 1
