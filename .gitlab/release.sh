@@ -300,7 +300,7 @@ echo "Skip server verification on deploy. The install already verified it."
 awk '
   /<artifactId>maven-verifier-plugin<\/artifactId>/ { verifier = 1 }
   verifier && /<phase>verify<\/phase>/ {
-    sub(/<phase>verify<\/phase>/, "<phase>none<\/phase>")
+    sub("<phase>verify</phase>", "<phase>none</phase>")
     verifier = 0
   }
   { print }
