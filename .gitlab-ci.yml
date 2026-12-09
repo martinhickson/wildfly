@@ -31,7 +31,9 @@ build:
     - if: $CI_PIPELINE_SOURCE == "web" && $PIPELINE_ACTION == "build"
     - if: $CI_PIPELINE_SOURCE == "api" && $PIPELINE_ACTION == "build"
   script:
-    - mvn -U -B -e -Dquickly install -Drelease=true -DskipTests=true -Denforcer.skip=true -Dcheckstyle.skip=true
+    - bash .gitlab/write-settings.sh /tmp/mvn-settings.xml
+    - bash .gitlab/prepare-build.sh /tmp/mvn-settings.xml
+    - mvn -U -B -e -s /tmp/mvn-settings.xml -Dmaven.repo.local=./.m2 -Dquickly install -Drelease=true -DskipTests=true -Denforcer.skip=true -Dcheckstyle.skip=true
 
 release:
   extends: .maven
@@ -40,4 +42,15 @@ release:
     - if: $CI_PIPELINE_SOURCE == "web" && $PIPELINE_ACTION == "release"
     - if: $CI_PIPELINE_SOURCE == "api" && $PIPELINE_ACTION == "release"
   script:
+    # A release tag predates these scripts. The pipeline file comes from
+    # 36.0.1-maintenance, and the scripts are fetched from that same branch.
+    - |
+      if [ ! -f .gitlab/release.sh ]; then
+        mkdir -p .gitlab
+        for file in release.sh write-settings.sh prepare-build.sh; do
+          curl -fsS --header "JOB-TOKEN: ${CI_JOB_TOKEN}" \
+            "${CI_API_V4_URL}/projects/${CI_PROJECT_ID}/repository/files/.gitlab%2F${file}/raw?ref=36.0.1-maintenance" \
+            -o ".gitlab/${file}"
+        done
+      fi
     - bash .gitlab/release.sh

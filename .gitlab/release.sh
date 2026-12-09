@@ -1,6 +1,7 @@
 #!/usr/bin/env bash
-# Manual release dispatch. Same Artifactory host and credentials as the
-# shared Artifactory job: JFA_USER and JFA_PASS against repoaws.
+# Manual release of the tag that GitHub already published.
+# The modules on that tag already carry RELEASE_VERSION. The root pom was left
+# at 36.0.1.Final, so only that one version is updated.
 set -euo pipefail
 
 if [ -z "${JFA_USER:-}" ] || [ -z "${JFA_PASS:-}" ]; then
@@ -12,40 +13,160 @@ if [ -z "${RELEASE_VERSION:-}" ]; then
   exit 1
 fi
 
+project_version() {
+  awk '
+    /<parent>/ { parent = 1 }
+    /<\/parent>/ { parent = 0 }
+    parent == 0 && /<version>/ {
+      line = $0
+      sub(/.*<version>/, "", line)
+      sub(/<\/version>.*/, "", line)
+      gsub(/[ \t]/, "", line)
+      print line
+      exit
+    }
+  ' "$1"
+}
+
+project_artifact_id() {
+  awk '
+    /<parent>/ { parent = 1 }
+    /<\/parent>/ { parent = 0 }
+    parent == 0 && /<artifactId>/ {
+      line = $0
+      sub(/.*<artifactId>/, "", line)
+      sub(/<\/artifactId>.*/, "", line)
+      gsub(/[ \t]/, "", line)
+      print line
+      exit
+    }
+  ' "$1"
+}
+
 echo "Release version ${RELEASE_VERSION}"
-mvn -B -e versions:set -DnewVersion="${RELEASE_VERSION}" -DgenerateBackupPoms=false
-version=$(mvn -B -ntp help:evaluate -Dexpression=project.version -q -DforceStdout)
-if [ "$version" != "${RELEASE_VERSION}" ]; then
-  echo "Version mismatch. Expected ${RELEASE_VERSION}, got ${version}"
+module_version=$(project_version ee/pom.xml)
+if [ "${module_version}" != "${RELEASE_VERSION}" ]; then
+  echo "The tag modules are ${module_version}, and RELEASE_VERSION is ${RELEASE_VERSION}"
   exit 1
 fi
-
-echo "Install the release before uploading it"
-mvn -U -B -e -Dquickly install -Drelease=true -DskipTests=true -Denforcer.skip=true -Dcheckstyle.skip=true
-
-repo="central::default::https://repoaws.bravurasolutions.net/artifactory/ext-release-local"
-case "$repo" in
-  *libs-release*)
-    echo "Refusing a product repository"
-    exit 1
-    ;;
-esac
-echo "deploy repository id=central url=https://repoaws.bravurasolutions.net/artifactory/ext-release-local"
-grep -m1 '<groupId>' pom.xml
+root_version=$(project_version pom.xml)
+if [ "${root_version}" != "${RELEASE_VERSION}" ]; then
+  echo "Root pom is ${root_version}. Updating that version only."
+  awk -v newv="${RELEASE_VERSION}" '
+    /<parent>/ { parent = 1 }
+    /<\/parent>/ { parent = 0 }
+    parent == 0 && !done && /<version>/ {
+      sub(/<version>[^<]*<\/version>/, "<version>" newv "</version>")
+      done = 1
+    }
+    { print }
+  ' pom.xml > pom.xml.release
+  mv pom.xml.release pom.xml
+fi
 
 settings=$(mktemp)
 chmod 600 "${settings}"
 trap 'rm -f "${settings}"' EXIT
-{
-  printf '%s\n' '<settings>' '  <servers>' '    <server>' '      <id>central</id>' '      <username>'
-  printf '%s' "${JFA_USER}"
-  printf '%s\n' '</username>' '      <password><![CDATA['
-  printf '%s' "${JFA_PASS}"
-  printf '%s\n' ']]></password>' '    </server>' '  </servers>' '</settings>'
-} > "${settings}"
+bash .gitlab/write-settings.sh "${settings}"
+bash .gitlab/prepare-build.sh "${settings}"
 
-echo "---- deploy to ${repo} ----"
-mvn -B -e -s "${settings}" -Dmaven.repo.local=./.m2 \
-  deploy -DskipTests=true -DnoCompile -Denforcer.skip=true -Dcheckstyle.skip=true -DdeployAtEnd=true \
-  -DaltDeploymentRepository="${repo}" \
-  -DretryFailedDeploymentCount=10
+echo "Install the release before rewriting the groupId"
+install_log=$(mktemp)
+mvn -U -B -e -s "${settings}" -Dmaven.repo.local=./.m2 \
+  -Dquickly install -Drelease=true -DskipTests=true -Denforcer.skip=true -Dcheckstyle.skip=true \
+  | tee "${install_log}"
+
+declare -A id_to_pom
+while IFS= read -r pom_path; do
+  module_id=$(project_artifact_id "${pom_path}")
+  [ -n "${module_id}" ] || continue
+  id_to_pom["${module_id}"]="${pom_path#./}"
+done < <(find . -name pom.xml -not -path './.git/*' -not -path '*/target/*' -not -path '/tmp/*')
+
+pom_paths=()
+artifact_ids=()
+declare -A seen_id
+while read -r module_id; do
+  [ -n "${id_to_pom[${module_id}]:-}" ] || continue
+  [ -n "${seen_id[${module_id}]:-}" ] && continue
+  seen_id["${module_id}"]=1
+  pom_paths+=("${id_to_pom[${module_id}]}")
+  artifact_ids+=("${module_id}")
+done < <(grep -oE ' @ [A-Za-z0-9._-]+ ---' "${install_log}" | sed -E 's/^ @ //; s/ ---$//')
+rm -f "${install_log}"
+if [ "${#artifact_ids[@]}" -eq 0 ]; then
+  echo "The install log did not list the reactor modules"
+  exit 1
+fi
+echo "Reactor modules: ${#artifact_ids[@]}"
+
+release_group_id=io.github.martinhickson
+echo "Rewriting groupId org.wildfly -> ${release_group_id}"
+find . -name pom.xml -not -path './.git/*' -not -path '*/target/*' -print0 |
+  while IFS= read -r -d '' pom; do
+    sed -i "s|<groupId>org.wildfly</groupId>|<groupId>${release_group_id}</groupId>|g" "${pom}"
+  done
+find . -type f \( -name '*.xml' -o -name '*.yaml' -o -name '*.yml' -o -name '*.properties' \) \
+  -not -path './.git/*' -not -path './.github/*' -not -path '*/target/*' -print0 |
+  while IFS= read -r -d '' file; do
+    if grep -q 'org\.wildfly:' "$file"; then
+      sed -i "s|org\\.wildfly:|${release_group_id}:|g" "$file"
+    fi
+    if grep -q 'org\.wildfly\.wildfly-client-all\.shaded' "$file"; then
+      sed -i "s|org\\.wildfly\\.wildfly-client-all\\.shaded|${release_group_id}.wildfly-client-all.shaded|g" "$file"
+    fi
+  done
+
+repo="central::default::https://repoaws.bravurasolutions.net/artifactory/ext-release-local"
+echo "deploy repository id=central url=https://repoaws.bravurasolutions.net/artifactory/ext-release-local"
+grep -m1 '<groupId>' pom.xml
+
+resume=()
+while true; do
+  log=$(mktemp)
+  echo "---- deploy ${resume[*]:-reactor} to ${repo} ----"
+  set +e
+  mvn -B -e -s "${settings}" -Dmaven.repo.local=./.m2 \
+    deploy -Drelease=true -DskipTests=true -DnoCompile -Denforcer.skip=true -Dcheckstyle.skip=true \
+    -Dgalleon.skip=true -Dwildfly.provision.skip=true \
+    "${resume[@]}" \
+    -DaltDeploymentRepository="${repo}" \
+    -DretryFailedDeploymentCount=10 | tee "${log}"
+  status=${PIPESTATUS[0]}
+  set -e
+  if [ "${status}" -eq 0 ]; then
+    rm -f "${log}"
+    break
+  fi
+  if ! grep -q 'HTTP Status: 409' "${log}"; then
+    rm -f "${log}"
+    exit "${status}"
+  fi
+  failed=$(sed -n 's/.* on project \([^ :]*\):.*/\1/p' "${log}" | head -1)
+  rm -f "${log}"
+  if [ -z "${failed}" ]; then
+    echo "Deploy failed with 409 and the module name was not in the log"
+    exit "${status}"
+  fi
+  echo "Already published: ${failed}"
+  next=""
+  found=0
+  for i in "${!artifact_ids[@]}"; do
+    if [ "${found}" -eq 1 ]; then
+      next="${artifact_ids[$i]}"
+      break
+    fi
+    if [ "${artifact_ids[$i]}" = "${failed}" ]; then
+      found=1
+    fi
+  done
+  if [ -z "${next}" ]; then
+    echo "No further modules after ${failed}"
+    break
+  fi
+  if [ "${resume[*]:-}" = "-rf :${next}" ]; then
+    echo "Deploy did not advance past ${failed}"
+    exit 1
+  fi
+  resume=(-rf ":${next}")
+done
