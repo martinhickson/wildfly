@@ -87,12 +87,20 @@ bash .gitlab/prepare-build.sh "${settings}"
 
 echo "Install the release before rewriting the groupId"
 install_log=$(mktemp)
+set +e
 mvn -U -B -s "${settings}" -Dmaven.repo.local="$(pwd)/.m2" \
   -Dorg.slf4j.simpleLogger.log.org.apache.maven.cli.transfer.Slf4jMavenTransferListener=warn \
   -Dmaven.compiler.showWarnings=false -Dmaven.compiler.showDeprecation=false \
   -Dgalleon.fork.embedded=false \
   -Dquickly install -Drelease=true -DskipTests=true -Denforcer.skip=true -Dcheckstyle.skip=true \
-  | tee "${install_log}"
+  >"${install_log}" 2>&1
+status=$?
+set -e
+if [ "${status}" -ne 0 ]; then
+  echo "Install failed"
+  tail -n 100 "${install_log}"
+  exit "${status}"
+fi
 
 declare -A id_to_pom
 while IFS= read -r pom_path; do
@@ -221,14 +229,17 @@ while true; do
     -Dgalleon.skip=true -Dwildfly.provision.skip=true \
     "${resume[@]}" \
     -DaltDeploymentRepository="${repo}" \
-    -DretryFailedDeploymentCount=10 | tee "${log}"
-  status=${PIPESTATUS[0]}
+    -DretryFailedDeploymentCount=10 >"${log}" 2>&1
+  status=$?
   set -e
+  grep -E 'Uploading to central:|Uploaded to central:|\[ERROR\]|BUILD FAILURE|BUILD SUCCESS|HTTP Status:' "${log}" || true
   if [ "${status}" -eq 0 ]; then
     rm -f "${log}"
     break
   fi
   if ! grep -q 'HTTP Status: 409' "${log}"; then
+    echo "Deploy failed"
+    tail -n 120 "${log}"
     rm -f "${log}"
     exit "${status}"
   fi

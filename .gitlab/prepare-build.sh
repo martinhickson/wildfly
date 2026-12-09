@@ -14,6 +14,23 @@ if [ -z "${CI_JOB_TOKEN:-}" ]; then
   exit 1
 fi
 
+# Maven output stays off the job log. A failure prints the tail.
+run_quiet() {
+  local log status
+  log=$(mktemp)
+  set +e
+  "$@" >"${log}" 2>&1
+  status=$?
+  set -e
+  if [ "${status}" -ne 0 ]; then
+    echo "Command failed"
+    tail -n 80 "${log}"
+    rm -f "${log}"
+    exit "${status}"
+  fi
+  rm -f "${log}"
+}
+
 echo "Installing org.wildfly.core ${core_version}"
 local_repo="$(pwd)/.m2"
 dest=$(mktemp -d)
@@ -24,7 +41,7 @@ git clone --depth 1 --branch "${core_version}" \
 # wildfly.provision.skip covers wildfly-maven-plugin. The feature pack still builds.
 # Quiet transfer lines. A full Core plus WildFly log otherwise exceeds GitLab's limit.
 quiet='-Dorg.slf4j.simpleLogger.log.org.apache.maven.cli.transfer.Slf4jMavenTransferListener=warn'
-mvn -U -B -s "${settings}" -f "${dest}/pom.xml" -Dmaven.repo.local="${local_repo}" \
+run_quiet mvn -U -B -s "${settings}" -f "${dest}/pom.xml" -Dmaven.repo.local="${local_repo}" \
   "${quiet}" \
   -Dmaven.compiler.showWarnings=false -Dmaven.compiler.showDeprecation=false \
   -Dquickly install -DskipTests=true -Denforcer.skip=true -Dcheckstyle.skip=true \
@@ -46,11 +63,11 @@ cp "${parent_pom}" "${stage}/json.pom"
 cp "${json_jar}" "${stage}/jakarta.json.jar"
 cp "${json_pom}" "${stage}/jakarta.json.pom"
 rm -rf "$(dirname "${json_jar}")" "$(dirname "${parent_pom}")" "${dest}"
-mvn -B -s "${settings}" -Dmaven.repo.local="${local_repo}" \
+run_quiet mvn -B -s "${settings}" -Dmaven.repo.local="${local_repo}" \
   org.apache.maven.plugins:maven-install-plugin:3.1.2:install-file \
   -Dfile="${stage}/json.pom" \
   -DgroupId=io.github.martinhickson -DartifactId=json -Dversion="${json_version}" -Dpackaging=pom
-mvn -B -s "${settings}" -Dmaven.repo.local="${local_repo}" \
+run_quiet mvn -B -s "${settings}" -Dmaven.repo.local="${local_repo}" \
   org.apache.maven.plugins:maven-install-plugin:3.1.2:install-file \
   -Dfile="${stage}/jakarta.json.jar" \
   -DpomFile="${stage}/jakarta.json.pom" \
@@ -58,7 +75,7 @@ mvn -B -s "${settings}" -Dmaven.repo.local="${local_repo}" \
 rm -rf "${stage}"
 
 echo "Install the WildFly parent before the reactor"
-mvn -B -s "${settings}" -Dmaven.repo.local="${local_repo}" -N install \
+run_quiet mvn -B -s "${settings}" -Dmaven.repo.local="${local_repo}" -N install \
   "${quiet}" \
   -Dmaven.compiler.showWarnings=false -Dmaven.compiler.showDeprecation=false \
   -DskipTests=true -Denforcer.skip=true -Dcheckstyle.skip=true
