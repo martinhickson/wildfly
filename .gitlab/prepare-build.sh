@@ -31,22 +31,20 @@ mvn -U -B -s "${settings}" -f "${dest}/pom.xml" -Dmaven.repo.local="${local_repo
 # Galleon resolves this jar offline and ignores a copy recorded against
 # another repository. install-file marks it as a local install.
 json_version=$(sed -n 's:.*<version.io.github.martinhickson.jakarta.json>\(.*\)</version.io.github.martinhickson.jakarta.json>.*:\1:p' "${dest}/pom.xml")
-rm -rf "${dest}"
-echo "Fetching io.github.martinhickson json ${json_version} into ${local_repo}"
-mvn -B -s "${settings}" -Dmaven.repo.local="${local_repo}" \
-  org.apache.maven.plugins:maven-dependency-plugin:3.6.1:get \
-  -Dartifact="io.github.martinhickson:json:${json_version}:pom" -Dtransitive=false
-mvn -B -s "${settings}" -Dmaven.repo.local="${local_repo}" \
-  org.apache.maven.plugins:maven-dependency-plugin:3.6.1:get \
-  -Dartifact="io.github.martinhickson:jakarta.json:${json_version}:jar"
-repo_root="${local_repo}/repository"
-json_dir="${repo_root}/io/github/martinhickson/jakarta.json/${json_version}"
-parent_dir="${repo_root}/io/github/martinhickson/json/${json_version}"
+json_jar=$(find "${local_repo}" "${HOME}/.m2" "${dest}" -path "*/io/github/martinhickson/jakarta.json/${json_version}/jakarta.json-${json_version}.jar" | head -1)
+json_pom=$(find "${local_repo}" "${HOME}/.m2" "${dest}" -path "*/io/github/martinhickson/jakarta.json/${json_version}/jakarta.json-${json_version}.pom" | head -1)
+parent_pom=$(find "${local_repo}" "${HOME}/.m2" "${dest}" -path "*/io/github/martinhickson/json/${json_version}/json-${json_version}.pom" | head -1)
+if [ -z "${json_jar}" ] || [ -z "${json_pom}" ] || [ -z "${parent_pom}" ]; then
+  echo "Could not find the resolved json fork ${json_version}"
+  find "${local_repo}" "${HOME}/.m2" "${dest}" -path '*/io/github/martinhickson/*' -type f | head
+  exit 1
+fi
+echo "Reinstalling ${json_jar}"
 stage=$(mktemp -d)
-cp "${parent_dir}/json-${json_version}.pom" "${stage}/json.pom"
-cp "${json_dir}/jakarta.json-${json_version}.jar" "${stage}/jakarta.json.jar"
-cp "${json_dir}/jakarta.json-${json_version}.pom" "${stage}/jakarta.json.pom"
-rm -rf "${parent_dir}" "${json_dir}" "${dest}"
+cp "${parent_pom}" "${stage}/json.pom"
+cp "${json_jar}" "${stage}/jakarta.json.jar"
+cp "${json_pom}" "${stage}/jakarta.json.pom"
+rm -rf "$(dirname "${json_jar}")" "$(dirname "${parent_pom}")" "${dest}"
 mvn -B -s "${settings}" -Dmaven.repo.local="${local_repo}" \
   org.apache.maven.plugins:maven-install-plugin:3.1.2:install-file \
   -Dfile="${stage}/json.pom" \
