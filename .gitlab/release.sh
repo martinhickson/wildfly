@@ -296,6 +296,17 @@ if [ "${copied}" -eq 0 ]; then
   exit 1
 fi
 
+echo "Skip server verification on deploy. The install already verified it."
+awk '
+  /<artifactId>maven-verifier-plugin<\/artifactId>/ { verifier = 1 }
+  verifier && /<phase>verify<\/phase>/ {
+    sub(/<phase>verify<\/phase>/, "<phase>none<\/phase>")
+    verifier = 0
+  }
+  { print }
+' pom.xml > pom.xml.release
+mv pom.xml.release pom.xml
+
 repo="central::default::https://repoaws.bravurasolutions.net/artifactory/ext-release-local"
 echo "deploy repository id=central url=https://repoaws.bravurasolutions.net/artifactory/ext-release-local"
 grep -m1 '<groupId>' pom.xml
