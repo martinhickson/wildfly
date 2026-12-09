@@ -74,6 +74,7 @@ echo "Install the release before rewriting the groupId"
 install_log=$(mktemp)
 mvn -U -B -s "${settings}" -Dmaven.repo.local=./.m2 \
   -Dorg.slf4j.simpleLogger.log.org.apache.maven.cli.transfer.Slf4jMavenTransferListener=warn \
+  -Dmaven.compiler.showWarnings=false -Dmaven.compiler.showDeprecation=false \
   -Dquickly install -Drelease=true -DskipTests=true -Denforcer.skip=true -Dcheckstyle.skip=true \
   | tee "${install_log}"
 
