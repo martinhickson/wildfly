@@ -72,7 +72,8 @@ bash .gitlab/prepare-build.sh "${settings}"
 
 echo "Install the release before rewriting the groupId"
 install_log=$(mktemp)
-mvn -U -B -e -s "${settings}" -Dmaven.repo.local=./.m2 \
+mvn -U -B -s "${settings}" -Dmaven.repo.local=./.m2 \
+  -Dorg.slf4j.simpleLogger.log.org.apache.maven.cli.transfer.Slf4jMavenTransferListener=warn \
   -Dquickly install -Drelease=true -DskipTests=true -Denforcer.skip=true -Dcheckstyle.skip=true \
   | tee "${install_log}"
 

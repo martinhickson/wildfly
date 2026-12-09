@@ -21,11 +21,15 @@ git clone --depth 1 --branch "${core_version}" \
   "${dest}"
 # The testsuite server provision is not needed for the WildFly reactor.
 # wildfly.provision.skip covers wildfly-maven-plugin. The feature pack still builds.
-mvn -U -B -e -s "${settings}" -f "${dest}/pom.xml" -Dmaven.repo.local=./.m2 \
+# Quiet transfer lines. A full Core plus WildFly log otherwise exceeds GitLab's limit.
+quiet='-Dorg.slf4j.simpleLogger.log.org.apache.maven.cli.transfer.Slf4jMavenTransferListener=warn'
+mvn -U -B -s "${settings}" -f "${dest}/pom.xml" -Dmaven.repo.local=./.m2 \
+  "${quiet}" \
   -Dquickly install -DskipTests=true -Denforcer.skip=true -Dcheckstyle.skip=true \
   -Dwildfly.provision.skip=true
 rm -rf "${dest}"
 
 echo "Install the WildFly parent before the reactor"
-mvn -B -e -s "${settings}" -Dmaven.repo.local=./.m2 -N install \
+mvn -B -s "${settings}" -Dmaven.repo.local=./.m2 -N install \
+  "${quiet}" \
   -DskipTests=true -Denforcer.skip=true -Dcheckstyle.skip=true
