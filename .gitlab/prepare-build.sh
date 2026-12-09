@@ -15,6 +15,7 @@ if [ -z "${CI_JOB_TOKEN:-}" ]; then
 fi
 
 echo "Installing org.wildfly.core ${core_version}"
+local_repo="$(pwd)/.m2"
 dest=$(mktemp -d)
 git clone --depth 1 --branch "${core_version}" \
   "https://gitlab-ci-token:${CI_JOB_TOKEN}@gitlab.com/bravura/projects/sonata/wildfly-core.git" \
@@ -23,26 +24,31 @@ git clone --depth 1 --branch "${core_version}" \
 # wildfly.provision.skip covers wildfly-maven-plugin. The feature pack still builds.
 # Quiet transfer lines. A full Core plus WildFly log otherwise exceeds GitLab's limit.
 quiet='-Dorg.slf4j.simpleLogger.log.org.apache.maven.cli.transfer.Slf4jMavenTransferListener=warn'
-mvn -U -B -s "${settings}" -f "${dest}/pom.xml" -Dmaven.repo.local=./.m2 \
+mvn -U -B -s "${settings}" -f "${dest}/pom.xml" -Dmaven.repo.local="${local_repo}" \
   "${quiet}" \
   -Dquickly install -DskipTests=true -Denforcer.skip=true -Dcheckstyle.skip=true \
   -Dwildfly.provision.skip=true
 # Galleon resolves this jar offline and ignores a copy recorded against
 # another repository. install-file marks it as a local install.
 json_version=$(sed -n 's:.*<version.io.github.martinhickson.jakarta.json>\(.*\)</version.io.github.martinhickson.jakarta.json>.*:\1:p' "${dest}/pom.xml")
-repo_root=./.m2/repository
+repo_root="${local_repo}/repository"
 json_dir="${repo_root}/io/github/martinhickson/jakarta.json/${json_version}"
 parent_dir="${repo_root}/io/github/martinhickson/json/${json_version}"
+if [ ! -f "${parent_dir}/json-${json_version}.pom" ] || [ ! -f "${json_dir}/jakarta.json-${json_version}.jar" ]; then
+  echo "The json fork was not in ${local_repo}"
+  find "${local_repo}/repository/io/github/martinhickson" -type f
+  exit 1
+fi
 stage=$(mktemp -d)
 cp "${parent_dir}/json-${json_version}.pom" "${stage}/json.pom"
 cp "${json_dir}/jakarta.json-${json_version}.jar" "${stage}/jakarta.json.jar"
 cp "${json_dir}/jakarta.json-${json_version}.pom" "${stage}/jakarta.json.pom"
 rm -rf "${parent_dir}" "${json_dir}" "${dest}"
-mvn -B -s "${settings}" -Dmaven.repo.local=./.m2 \
+mvn -B -s "${settings}" -Dmaven.repo.local="${local_repo}" \
   org.apache.maven.plugins:maven-install-plugin:3.1.2:install-file \
   -Dfile="${stage}/json.pom" \
   -DgroupId=io.github.martinhickson -DartifactId=json -Dversion="${json_version}" -Dpackaging=pom
-mvn -B -s "${settings}" -Dmaven.repo.local=./.m2 \
+mvn -B -s "${settings}" -Dmaven.repo.local="${local_repo}" \
   org.apache.maven.plugins:maven-install-plugin:3.1.2:install-file \
   -Dfile="${stage}/jakarta.json.jar" \
   -DpomFile="${stage}/jakarta.json.pom" \
@@ -50,6 +56,6 @@ mvn -B -s "${settings}" -Dmaven.repo.local=./.m2 \
 rm -rf "${stage}"
 
 echo "Install the WildFly parent before the reactor"
-mvn -B -s "${settings}" -Dmaven.repo.local=./.m2 -N install \
+mvn -B -s "${settings}" -Dmaven.repo.local="${local_repo}" -N install \
   "${quiet}" \
   -DskipTests=true -Denforcer.skip=true -Dcheckstyle.skip=true
