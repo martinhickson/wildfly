@@ -31,14 +31,17 @@ mvn -U -B -s "${settings}" -f "${dest}/pom.xml" -Dmaven.repo.local="${local_repo
 # Galleon resolves this jar offline and ignores a copy recorded against
 # another repository. install-file marks it as a local install.
 json_version=$(sed -n 's:.*<version.io.github.martinhickson.jakarta.json>\(.*\)</version.io.github.martinhickson.jakarta.json>.*:\1:p' "${dest}/pom.xml")
+rm -rf "${dest}"
+echo "Fetching io.github.martinhickson json ${json_version} into ${local_repo}"
+mvn -B -s "${settings}" -Dmaven.repo.local="${local_repo}" \
+  org.apache.maven.plugins:maven-dependency-plugin:3.6.1:get \
+  -Dartifact="io.github.martinhickson:json:${json_version}:pom" -Dtransitive=false
+mvn -B -s "${settings}" -Dmaven.repo.local="${local_repo}" \
+  org.apache.maven.plugins:maven-dependency-plugin:3.6.1:get \
+  -Dartifact="io.github.martinhickson:jakarta.json:${json_version}:jar"
 repo_root="${local_repo}/repository"
 json_dir="${repo_root}/io/github/martinhickson/jakarta.json/${json_version}"
 parent_dir="${repo_root}/io/github/martinhickson/json/${json_version}"
-if [ ! -f "${parent_dir}/json-${json_version}.pom" ] || [ ! -f "${json_dir}/jakarta.json-${json_version}.jar" ]; then
-  echo "The json fork was not in ${local_repo}"
-  find "${local_repo}/repository/io/github/martinhickson" -type f
-  exit 1
-fi
 stage=$(mktemp -d)
 cp "${parent_dir}/json-${json_version}.pom" "${stage}/json.pom"
 cp "${json_dir}/jakarta.json-${json_version}.jar" "${stage}/jakarta.json.jar"
