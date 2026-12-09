@@ -222,6 +222,15 @@ find . -type f \( -name '*.xml' -o -name '*.yaml' -o -name '*.yml' -o -name '*.p
   done
 rm -f "${ids_file}"
 
+# channels.maven.groupId is ${project.groupId}.channels. The channel modules
+# keep the literal groupId org.wildfly.channels, so the property must too.
+find . -name pom.xml -not -path './.git/*' -not -path '*/target/*' -print0 |
+  while IFS= read -r -d '' pom; do
+    if grep -q '<channels.maven.groupId>${project.groupId}.channels</channels.maven.groupId>' "${pom}"; then
+      sed -i 's|<channels.maven.groupId>\${project.groupId}.channels</channels.maven.groupId>|<channels.maven.groupId>org.wildfly.channels</channels.maven.groupId>|' "${pom}"
+    fi
+  done
+
 echo "Copy installed reactor artifacts to ${release_group_id} in the local repo"
 mirror_root="$(pwd)/.m2/repository/io/github/martinhickson"
 mkdir -p "${mirror_root}"
