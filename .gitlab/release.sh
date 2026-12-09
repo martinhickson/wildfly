@@ -357,7 +357,7 @@ while true; do
   echo "---- deploy ${resume[*]:-reactor} to ${repo} ----"
   set +e
   mvn -B -e -s "${settings}" -Dmaven.repo.local="$(pwd)/.m2" \
-    deploy -Drelease=true -DskipTests=true -DnoCompile -Denforcer.skip=true -Dcheckstyle.skip=true \
+    deploy -Dquickly -Drelease=true -DskipTests=true -DnoCompile -Denforcer.skip=true -Dcheckstyle.skip=true \
     -Dgalleon.skip=true -Dwildfly.provision.skip=true \
     "${resume[@]}" \
     -DaltDeploymentRepository="${repo}" \
