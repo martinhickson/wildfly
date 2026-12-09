@@ -72,7 +72,7 @@ bash .gitlab/prepare-build.sh "${settings}"
 
 echo "Install the release before rewriting the groupId"
 install_log=$(mktemp)
-mvn -U -B -s "${settings}" -Dmaven.repo.local=./.m2 \
+mvn -U -B -s "${settings}" -Dmaven.repo.local="$(pwd)/.m2" \
   -Dorg.slf4j.simpleLogger.log.org.apache.maven.cli.transfer.Slf4jMavenTransferListener=warn \
   -Dmaven.compiler.showWarnings=false -Dmaven.compiler.showDeprecation=false \
   -Dgalleon.fork.embedded=false \
@@ -129,7 +129,7 @@ while true; do
   log=$(mktemp)
   echo "---- deploy ${resume[*]:-reactor} to ${repo} ----"
   set +e
-  mvn -B -e -s "${settings}" -Dmaven.repo.local=./.m2 \
+  mvn -B -e -s "${settings}" -Dmaven.repo.local="$(pwd)/.m2" \
     deploy -Drelease=true -DskipTests=true -DnoCompile -Denforcer.skip=true -Dcheckstyle.skip=true \
     -Dgalleon.skip=true -Dwildfly.provision.skip=true \
     "${resume[@]}" \
