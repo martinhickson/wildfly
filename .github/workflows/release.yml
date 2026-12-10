@@ -193,6 +193,9 @@ jobs:
           .github/scripts/rewrite-wildfly-coordinates.sh /tmp/reactor-ids io.github.martinhickson
           .github/scripts/rewrite-published-metadata.sh "${{ github.event.inputs.version }}"
           version="${{ github.event.inputs.version }}"
+          # Central reads each module file on its own. Description, URL, license,
+          # SCM, and developers have to be in that file.
+          .github/scripts/write-central-module-metadata.sh "${version}" .github/central-modules.txt
           fail=0
           require() {
             if ! grep -q "$1" pom.xml; then
@@ -239,6 +242,12 @@ jobs:
               echo "Published POM still has a property groupId: ${pom}"
               fail=1
             fi
+            for needle in "<description>" "<licenses>" "<scm>" "<developers>" "https://github.com/martinhickson/wildfly</url>" "<tag>${version}</tag>"; do
+              if ! grep -q "${needle}" "${pom}"; then
+                echo "Published POM is missing ${needle}: ${pom}"
+                fail=1
+              fi
+            done
           done < .github/central-modules.txt
           if [ "${fail}" -ne 0 ]; then
             exit 1
@@ -277,6 +286,42 @@ jobs:
           LOCAL_REPO="$HOME/.m2/repository"
           if [ -d "$LOCAL_REPO" ]; then find "$LOCAL_REPO" -name "*SNAPSHOT*" | xargs -I {} rm -rfv "{}"; fi
         shell: bash
+
+      - name: Write Central dependency versions
+        run: |
+          set -euo pipefail
+          # One CLI execution writes every selected effective POM into this file.
+          # Stop after that write. Later executions only repeat it.
+          modules=$(paste -sd, .github/central-modules.txt)
+          mkdir -p target
+          logfile=$(mktemp)
+          mvn -B -ntp org.apache.maven.plugins:maven-help-plugin:3.5.1:effective-pom \
+            -Doutput="${PWD}/target/central-effective-pom.xml" \
+            -pl "${modules}" \
+            -Dmaven.repository.url="${MAVEN_REPOSITORY_URL}" \
+            > "${logfile}" 2>&1 &
+          pid=$!
+          wrote=0
+          while kill -0 "${pid}" 2>/dev/null; do
+            if grep -q "Effective-POM written to:" "${logfile}"; then
+              wrote=1
+              # Stop the Maven JVM before the shell, or the reactor keeps rewriting the file.
+              children=$(pgrep -P "${pid}" || true)
+              if [ -n "${children}" ]; then
+                kill ${children} 2>/dev/null || true
+              fi
+              kill "${pid}" 2>/dev/null || true
+              wait "${pid}" 2>/dev/null || true
+              break
+            fi
+            sleep 5
+          done
+          if [ "${wrote}" -ne 1 ] || [ ! -s target/central-effective-pom.xml ] || ! grep -q "</projects>" target/central-effective-pom.xml; then
+            echo "::error::effective POM was not written"
+            cat "${logfile}"
+            exit 1
+          fi
+          .github/scripts/write-central-dependency-versions.sh .github/central-modules.txt "${PWD}/target/central-effective-pom.xml"
 
       - name: Build with Maven
         run: |
@@ -394,12 +439,29 @@ jobs:
           fi
           # Central resolves a parent from what is already published. The parent
           # has to be published, and this wait has to finish, before the modules.
-          echo "Publishing wildfly-parent"
-          mvn -B -ntp deploy -Pcentral-release -N -DskipTests -Denforcer.skip -Dcheckstyle.skip \
-            -Dmaven.repository.url="${MAVEN_REPOSITORY_URL}" \
-            -DnoCompile -Dgalleon.skip=true -Dwildfly.provision.skip=true \
-            -Dmaven.javadoc.failOnError=false \
-            -Dgpg.passphrase="${MAVEN_CENTRAL_GPG_PASSPHRASE}"
+          # A retry of this version skips the parent when Central already has it.
+          parent_central_url="https://repo1.maven.org/maven2/io/github/martinhickson/wildfly-parent/${{ github.event.inputs.version }}/wildfly-parent-${{ github.event.inputs.version }}.pom"
+          if curl -fsS -o /dev/null "${parent_central_url}"; then
+            echo "wildfly-parent ${{ github.event.inputs.version }} is already on Maven Central"
+          else
+            echo "Publishing wildfly-parent"
+            parent_log=$(mktemp)
+            set +e
+            mvn -B -ntp deploy -Pcentral-release -N -DskipTests -Denforcer.skip -Dcheckstyle.skip \
+              -Dmaven.repository.url="${MAVEN_REPOSITORY_URL}" \
+              -DnoCompile -Dgalleon.skip=true -Dwildfly.provision.skip=true \
+              -Dmaven.javadoc.failOnError=false \
+              -Dgpg.passphrase="${MAVEN_CENTRAL_GPG_PASSPHRASE}" | tee "${parent_log}"
+            parent_status=${PIPESTATUS[0]}
+            set -e
+            if [ "${parent_status}" -ne 0 ]; then
+              if grep -Eqi "already exists|already been published|does not allow updating|Component was already" "${parent_log}"; then
+                echo "wildfly-parent ${{ github.event.inputs.version }} is already published"
+              else
+                exit "${parent_status}"
+              fi
+            fi
+          fi
           rm -rf target/central-staging target/central-publishing
           # Compile/runtime closure of the parent and the standard, legacy, and
           # common EE and expansion BOMs. Testsuite, preview, dist zips, and
