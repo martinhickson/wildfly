@@ -438,4 +438,7 @@ public interface IIOPLogger extends BasicLogger {
     @LogMessage(level = WARN)
     @Message(id = 122, value = "Name length %d exceeds maximum %d")
     void nameLengthExceedsMaximum(int nameLength, int maxSize);
+
+    @Message(id = 123, value = "Identity assertion without client authentication is not allowed")
+    NO_PERMISSION identityAssertionRequiresAuthentication();
 }
