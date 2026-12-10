@@ -375,15 +375,24 @@ jobs:
             echo "::error::wildfly-parent was not installed as io.github.martinhickson:${{ github.event.inputs.version }}"
             exit 1
           fi
+          # Central resolves a parent from what is already published. The parent
+          # has to be published, and this wait has to finish, before the modules.
+          echo "Publishing wildfly-parent"
+          mvn -B -ntp deploy -Pcentral-release -N -DskipTests -Denforcer.skip -Dcheckstyle.skip \
+            -Dmaven.repository.url="${MAVEN_REPOSITORY_URL}" \
+            -DnoCompile -Dgalleon.skip=true -Dwildfly.provision.skip=true \
+            -Dmaven.javadoc.failOnError=false \
+            -Dgpg.passphrase="${MAVEN_CENTRAL_GPG_PASSPHRASE}"
+          rm -rf target/central-staging target/central-publishing
           # Compile/runtime closure of the parent and the standard, legacy, and
           # common EE and expansion BOMs. Testsuite, preview, dist zips, and
-          # Galleon pack zips are not in this list.
+          # Galleon pack zips are not in this list. The parent was published above.
           if [ ! -s .github/central-modules.txt ]; then
             echo "::error::.github/central-modules.txt is empty"
             exit 1
           fi
-          modules=$(paste -sd, .github/central-modules.txt)
-          echo "Maven Central modules: $(wc -l < .github/central-modules.txt)"
+          modules=$(grep -v '^\.$' .github/central-modules.txt | paste -sd, -)
+          echo "Maven Central modules: $(grep -cve '^\.$' .github/central-modules.txt)"
           mvn -B -ntp deploy -Pcentral-release -DskipTests -Denforcer.skip -Dcheckstyle.skip \
             -Dmaven.repository.url="${MAVEN_REPOSITORY_URL}" \
             -DnoCompile -Dgalleon.skip=true -Dwildfly.provision.skip=true \
