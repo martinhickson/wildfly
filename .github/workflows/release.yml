@@ -23,6 +23,11 @@ on:
         required: true
         default: '28.0.1.11-bravura-11'
         type: string
+      deploy_to_maven_central:
+        description: 'Publish the rewritten reactor to Maven Central'
+        required: false
+        default: true
+        type: boolean
       upload_to_github_packages:
         description: 'Upload Maven artifacts to GitHub Packages?'
         required: false
@@ -33,12 +38,24 @@ jobs:
   release:
     name: Create Release
     runs-on: ubuntu-latest
-    timeout-minutes: 180
+    timeout-minutes: 360
     permissions:
       contents: write
       packages: write
 
     steps:
+      - name: Require Maven Central credentials
+        if: github.event.inputs.deploy_to_maven_central == 'true'
+        env:
+          MAVEN_CENTRAL_USERNAME: ${{ secrets.MAVEN_CENTRAL_USERNAME }}
+          MAVEN_CENTRAL_PASSWORD: ${{ secrets.MAVEN_CENTRAL_PASSWORD }}
+          MAVEN_CENTRAL_GPG_PRIVATE_KEY: ${{ secrets.MAVEN_CENTRAL_GPG_PRIVATE_KEY }}
+        run: |
+          if [ -z "${MAVEN_CENTRAL_USERNAME}" ] || [ -z "${MAVEN_CENTRAL_PASSWORD}" ] || [ -z "${MAVEN_CENTRAL_GPG_PRIVATE_KEY}" ]; then
+            echo "::error::Set MAVEN_CENTRAL_USERNAME, MAVEN_CENTRAL_PASSWORD, and MAVEN_CENTRAL_GPG_PRIVATE_KEY on martinhickson/wildfly. Those secrets are on martinhickson/wildfly-core and GitHub does not let another repository read them."
+            exit 1
+          fi
+
       - name: Checkout WildFly Core
         uses: actions/checkout@v4
         with:
@@ -275,6 +292,48 @@ jobs:
           prerelease: false
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Publish to Maven Central
+        if: github.event.inputs.deploy_to_maven_central == 'true'
+        env:
+          MAVEN_CENTRAL_USERNAME: ${{ secrets.MAVEN_CENTRAL_USERNAME }}
+          MAVEN_CENTRAL_PASSWORD: ${{ secrets.MAVEN_CENTRAL_PASSWORD }}
+          MAVEN_CENTRAL_GPG_PRIVATE_KEY: ${{ secrets.MAVEN_CENTRAL_GPG_PRIVATE_KEY }}
+          MAVEN_CENTRAL_GPG_PASSPHRASE: ${{ secrets.MAVEN_CENTRAL_GPG_PASSPHRASE }}
+        run: |
+          set -euo pipefail
+          if [ -z "${MAVEN_CENTRAL_USERNAME}" ] || [ -z "${MAVEN_CENTRAL_PASSWORD}" ] || [ -z "${MAVEN_CENTRAL_GPG_PRIVATE_KEY}" ]; then
+            echo "::error::Maven Central publishing is not configured. Set MAVEN_CENTRAL_USERNAME, MAVEN_CENTRAL_PASSWORD, and MAVEN_CENTRAL_GPG_PRIVATE_KEY on martinhickson/wildfly."
+            exit 1
+          fi
+          mkdir -p ~/.m2
+          cat > ~/.m2/settings.xml <<EOF
+          <settings>
+            <servers>
+              <server>
+                <id>central</id>
+                <username>${MAVEN_CENTRAL_USERNAME}</username>
+                <password>${MAVEN_CENTRAL_PASSWORD}</password>
+              </server>
+            </servers>
+          </settings>
+          EOF
+          echo "${MAVEN_CENTRAL_GPG_PRIVATE_KEY}" | gpg --batch --import --pinentry-mode loopback
+          # The build installed org.wildfly:wildfly-parent. Dependency POMs now
+          # name io.github.martinhickson:wildfly-parent, so install that POM and
+          # the rewritten reactor before Central resolves them.
+          mvn -B -ntp -N install -DskipTests -Denforcer.skip -Dcheckstyle.skip
+          parent_pom="${HOME}/.m2/repository/io/github/martinhickson/wildfly-parent/${{ github.event.inputs.version }}/wildfly-parent-${{ github.event.inputs.version }}.pom"
+          if [ ! -f "${parent_pom}" ] || ! grep -q '<groupId>io.github.martinhickson</groupId>' "${parent_pom}"; then
+            echo "::error::wildfly-parent was not installed as io.github.martinhickson:${{ github.event.inputs.version }}"
+            exit 1
+          fi
+          mvn -B -ntp install -DskipTests -Denforcer.skip -Dcheckstyle.skip -DnoCompile \
+            -Dgalleon.skip=true -Dwildfly.provision.skip=true
+          mvn -B -ntp deploy -Pcentral-release -DskipTests -Denforcer.skip -Dcheckstyle.skip \
+            -DnoCompile -Dgalleon.skip=true -Dwildfly.provision.skip=true \
+            -Dmaven.javadoc.failOnError=false \
+            -Dgpg.passphrase="${MAVEN_CENTRAL_GPG_PASSPHRASE}"
 
       - name: Deploy artifacts to GitHub Maven Packages (Optional)
         if: ${{ github.event.inputs.upload_to_github_packages == 'true' }}
