@@ -63,6 +63,7 @@ import org.omg.PortableServer.LifespanPolicyValue;
 import org.omg.PortableServer.POA;
 import org.wildfly.iiop.openjdk.csiv2.CSIV2IORToSocketInfo;
 import org.wildfly.iiop.openjdk.csiv2.ElytronSASClientInterceptor;
+import org.wildfly.iiop.openjdk.csiv2.SASTargetInterceptor;
 import org.wildfly.iiop.openjdk.deployment.IIOPClearCachesProcessor;
 import org.wildfly.iiop.openjdk.deployment.IIOPDependencyProcessor;
 import org.wildfly.iiop.openjdk.deployment.IIOPMarkerProcessor;
@@ -331,6 +332,11 @@ public class IIOPSubsystemAdd extends AbstractBoottimeAddStepHandler {
         List<String> orbInitializers = new ArrayList<String>();
 
         // check which groups of initializers are to be installed.
+        String requireAuth = (String) props.remove(Constants.IOR_SAS_CONTEXT_CALLER_PROPAGATION_REQUIRE_AUTH);
+        if (requireAuth != null) {
+            SASTargetInterceptor.setCallerPropagationRequireAuth(Boolean.parseBoolean(requireAuth));
+        }
+
         String installSecurity = (String) props.remove(Constants.ORB_INIT_SECURITY);
         if (installSecurity.equalsIgnoreCase(Constants.CLIENT)) {
             orbInitializers.addAll(Arrays.asList(IIOPInitializer.SECURITY_CLIENT.getInitializerClasses()));
