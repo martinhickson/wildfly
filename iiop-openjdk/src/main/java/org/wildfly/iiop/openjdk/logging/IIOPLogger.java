@@ -418,4 +418,27 @@ public interface IIOPLogger extends BasicLogger {
     @LogMessage(level = WARN)
     @Message(id = 117, value = "CLEARTEXT in IIOP subsystem won't be used because server-requires-ssl parameter have been set to true")
     void wontUseCleartextSocket();
+
+    @LogMessage(level = WARN)
+    @Message(id = 118, value = "Token length %d exceeds maximum allowed size %d")
+    void tokenLengthExceedsMaximum(int tokenLength, int maxSize);
+
+    @LogMessage(level = WARN)
+    @Message(id = 119, value = "Computed token length %d is invalid")
+    void invalidComputedTokenLength(int tokenLength);
+
+    @LogMessage(level = WARN)
+    @Message(id = 120, value = "Mechanism OID length %d exceeds maximum %d")
+    void mechanismOidLengthExceedsMaximum(int oidLength, int maxSize);
+
+    @LogMessage(level = WARN)
+    @Message(id = 121, value = "Mechanism OID length mismatch")
+    void mechanismOidLengthMismatch();
+
+    @LogMessage(level = WARN)
+    @Message(id = 122, value = "Name length %d exceeds maximum %d")
+    void nameLengthExceedsMaximum(int nameLength, int maxSize);
+
+    @Message(id = 123, value = "Identity assertion without client authentication is not allowed")
+    NO_PERMISSION identityAssertionRequiresAuthentication();
 }
