@@ -113,3 +113,48 @@ find . -name pom.xml -not -path './.git/*' -not -path '*/target/*' -print0 |
       sed -i 's|<channels.maven.groupId>\${project.groupId}.channels</channels.maven.groupId>|<channels.maven.groupId>org.wildfly.channels</channels.maven.groupId>|' "${pom}"
     fi
   done
+
+# Central reads the raw POM and rejects ${...} inside <groupId>. The properties
+# are set; write the value each one resolves to. A module that declares its own
+# groupId, such as org.wildfly.channels, keeps that value for ${project.groupId}.
+find . -name pom.xml -not -path './.git/*' -not -path '*/target/*' -print0 |
+  while IFS= read -r -d '' pom; do
+    own=$(awk '
+      function gid(line) {
+        sub(/.*<groupId>/, "", line)
+        sub(/<\/groupId>.*/, "", line)
+        gsub(/[ \t]/, "", line)
+        return line
+      }
+      /<parent>/ { in_parent = 1 }
+      /<\/parent>/ { in_parent = 0 }
+      /<dependencies>/ { in_deps = 1 }
+      /<\/dependencies>/ { in_deps = 0 }
+      /<build>/ { in_build = 1 }
+      /<\/build>/ { in_build = 0 }
+      in_parent && /<groupId>/ && parent_gid == "" {
+        value = gid($0)
+        if (value !~ /^\$\{/) parent_gid = value
+      }
+      in_parent || in_deps || in_build { next }
+      /<groupId>/ && own == "" {
+        value = gid($0)
+        if (value !~ /^\$\{/) own = value
+      }
+      END {
+        if (own != "") print own
+        else if (parent_gid != "") print parent_gid
+      }
+    ' "${pom}")
+    if [ -z "${own}" ] || [ "${own}" = "org.wildfly" ] || [ "${own}" = "org.jboss" ] || [ "${own}" = "${release_group_id}" ]; then
+      project_group="${release_group_id}"
+    else
+      project_group="${own}"
+    fi
+    sed -i \
+      -e "s|<groupId>\${ee.maven.groupId}</groupId>|<groupId>${release_group_id}</groupId>|g" \
+      -e "s|<groupId>\${full.maven.groupId}</groupId>|<groupId>${release_group_id}</groupId>|g" \
+      -e 's|<groupId>${channels.maven.groupId}</groupId>|<groupId>org.wildfly.channels</groupId>|g' \
+      -e "s|<groupId>\${project.groupId}</groupId>|<groupId>${project_group}</groupId>|g" \
+      "${pom}"
+  done

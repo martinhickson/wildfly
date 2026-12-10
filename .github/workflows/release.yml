@@ -223,6 +223,23 @@ jobs:
             echo "Published POM still uses the JBoss license URL"
             fail=1
           fi
+          # Central rejects a property inside <groupId>. The rewrite writes the value.
+          while IFS= read -r module; do
+            if [ "${module}" = "." ]; then
+              pom=pom.xml
+            else
+              pom="${module}/pom.xml"
+            fi
+            if [ ! -f "${pom}" ]; then
+              echo "Published module has no POM: ${module}"
+              fail=1
+              continue
+            fi
+            if grep -Eq '<groupId>\$\{(ee|full)\.maven\.groupId\}</groupId>|<groupId>\$\{channels\.maven\.groupId\}</groupId>|<groupId>\$\{project\.groupId\}</groupId>' "${pom}"; then
+              echo "Published POM still has a property groupId: ${pom}"
+              fail=1
+            fi
+          done < .github/central-modules.txt
           if [ "${fail}" -ne 0 ]; then
             exit 1
           fi
