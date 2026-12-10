@@ -313,6 +313,9 @@ jobs:
           EOF
           # The install step already enforced and compiled. This deploy only uploads
           # those artifacts. The enforcer fails here on jgroups convergence.
+          # Dependency POMs record wildfly-parent. Install that POM at the
+          # rewritten coordinates before deploy resolves it.
+          mvn -B -ntp -N install -DskipTests=true -Denforcer.skip=true -Dcheckstyle.skip=true
           mvn -B -ntp deploy -DskipTests=true -DnoCompile -Denforcer.skip=true -Dcheckstyle.skip=true -DdeployAtEnd=true \
               -DaltDeploymentRepository=github::default::https://maven.pkg.github.com/${{ github.repository }}
         env:

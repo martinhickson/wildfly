@@ -186,17 +186,21 @@ mkdir -p "${mirror_root}"
 copied=0
 for module_id in "${artifact_ids[@]}"; do
   src="$(pwd)/.m2/org/wildfly/${module_id}"
+  dest="${mirror_root}/${module_id}"
+  # The reactor install of an already rewritten tree lands here. Do not replace it.
+  if [ -d "${dest}/${RELEASE_VERSION}" ]; then
+    continue
+  fi
   if [ -d "${src}" ]; then
-    rm -rf "${mirror_root}/${module_id}"
-    cp -a "${src}" "${mirror_root}/${module_id}"
+    rm -rf "${dest}"
+    cp -a "${src}" "${dest}"
+    find "${dest}" -name '*.pom' -print0 | while IFS= read -r -d '' pom; do
+      sed -i "s|<groupId>org\\.wildfly</groupId>|<groupId>${release_group_id}</groupId>|g" "${pom}"
+    done
     copied=$((copied + 1))
   fi
 done
 echo "Copied ${copied} reactor artifacts into the local repo"
-if [ "${copied}" -eq 0 ]; then
-  echo "The install did not leave reactor artifacts under .m2/org/wildfly"
-  exit 1
-fi
 
 echo "Skip server verification on deploy. The install already verified it."
 awk '
@@ -208,6 +212,15 @@ awk '
   { print }
 ' pom.xml > pom.xml.release
 mv pom.xml.release pom.xml
+
+echo "Install ${release_group_id}:wildfly-parent:${RELEASE_VERSION}"
+mvn -B -s "${settings}" -Dmaven.repo.local="$(pwd)/.m2" \
+  -N install -DskipTests=true -Denforcer.skip=true -Dcheckstyle.skip=true
+parent_pom="$(pwd)/.m2/io/github/martinhickson/wildfly-parent/${RELEASE_VERSION}/wildfly-parent-${RELEASE_VERSION}.pom"
+if [ ! -f "${parent_pom}" ] || ! grep -q "<groupId>${release_group_id}</groupId>" "${parent_pom}"; then
+  echo "wildfly-parent was not installed as ${release_group_id}:${RELEASE_VERSION}"
+  exit 1
+fi
 
 repo="central::default::https://repoaws.bravurasolutions.net/artifactory/ext-release-local"
 echo "deploy repository id=central url=https://repoaws.bravurasolutions.net/artifactory/ext-release-local"
