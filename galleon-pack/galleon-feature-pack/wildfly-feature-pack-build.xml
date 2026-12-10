@@ -51,6 +51,7 @@
      -->
     <package-schemas>
         <group name="org.wildfly"/>
+        <group name="io.github.martinhickson"/>
     </package-schemas>
 
     <config name="standalone.xml" model="standalone"/>

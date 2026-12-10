@@ -31,6 +31,7 @@
     <package-schemas>
         <group name="org.jboss.metadata"/>
         <group name="org.wildfly"/>
+        <group name="io.github.martinhickson"/>
         <group name="org.wildfly.core"/>
     </package-schemas>
 
