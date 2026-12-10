@@ -115,7 +115,12 @@ if ! grep -q "<url>${project_url}</url>" pom.xml; then
         <url>${project_url}/actions</url>
     </ciManagement>
 EOF
-  if [ "${add_distribution}" -eq 1 ] && ! grep -q '<distributionManagement>' pom.xml; then
+  toplevel_distribution=$(awk '
+    /<profiles>/ { exit }
+    /<distributionManagement>/ { found = 1 }
+    END { if (found) print "yes" }
+  ' pom.xml)
+  if [ "${add_distribution}" -eq 1 ] && [ -z "${toplevel_distribution}" ]; then
     cat >> "${block_file}" <<EOF
 
     <distributionManagement>

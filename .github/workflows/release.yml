@@ -42,6 +42,8 @@ jobs:
     permissions:
       contents: write
       packages: write
+    env:
+      MAVEN_REPOSITORY_URL: https://repository.jboss.org/nexus/content/groups/public/
 
     steps:
       - name: Require Maven Central credentials
@@ -100,7 +102,8 @@ jobs:
           </settings>
           EOF
           cd wildfly-core
-          mvn -B -ntp install -DskipTests=true -Denforcer.skip=true -Dcheckstyle.skip=true
+          mvn -B -ntp install -DskipTests=true -Denforcer.skip=true -Dcheckstyle.skip=true \
+            -Dmaven.repository.url="${MAVEN_REPOSITORY_URL}"
           # The jar is recorded against the GitHub Packages repository. The EE feature
           # pack resolves it offline and ignores that copy. install-file marks it local.
           JSON_VERSION=$(sed -n 's:.*<version.io.github.martinhickson.jakarta.json>\(.*\)</version.io.github.martinhickson.jakarta.json>.*:\1:p' pom.xml)
@@ -160,7 +163,8 @@ jobs:
 
       - name: Set Maven version
         run: |
-          mvn -B -ntp versions:set -DnewVersion=${{ github.event.inputs.version }} -DgenerateBackupPoms=false
+          mvn -B -ntp versions:set -DnewVersion=${{ github.event.inputs.version }} -DgenerateBackupPoms=false \
+            -Dmaven.repository.url="${MAVEN_REPOSITORY_URL}"
 
       - name: Rewrite published POMs
         run: |
@@ -188,8 +192,38 @@ jobs:
           fi
           .github/scripts/rewrite-wildfly-coordinates.sh /tmp/reactor-ids io.github.martinhickson
           .github/scripts/rewrite-published-metadata.sh "${{ github.event.inputs.version }}"
-          if ! grep -q '<groupId>io.github.martinhickson</groupId>' pom.xml; then
-            echo "Published groupId was not rewritten"
+          version="${{ github.event.inputs.version }}"
+          fail=0
+          require() {
+            if ! grep -q "$1" pom.xml; then
+              echo "Published POM is missing: $1"
+              fail=1
+            fi
+          }
+          require '<groupId>io.github.martinhickson</groupId>'
+          require '<name>WildFly fork</name>'
+          require 'Fork of WildFly, published from github.com/martinhickson/wildfly.'
+          require '<url>https://github.com/martinhickson/wildfly</url>'
+          require 'https://www.apache.org/licenses/LICENSE-2.0.txt'
+          require '<name>Martin Hickson</name>'
+          require '<url>https://github.com/martinhickson</url>'
+          require '<id>martinhickson</id>'
+          require "<tag>${version}</tag>"
+          require '<jboss.as.scm.connection>https://github.com/martinhickson/wildfly.git</jboss.as.scm.connection>'
+          require '<jboss.as.scm.url>https://github.com/martinhickson/wildfly</jboss.as.scm.url>'
+          require '<system>GitHub</system>'
+          require '<system>GitHub Actions</system>'
+          require '<channels.maven.groupId>org.wildfly.channels</channels.maven.groupId>'
+          require '<groupId>org.jboss</groupId>'
+          if ! awk '/<profiles>/ { exit } /<distributionManagement>/ { found = 1 } END { exit !found }' pom.xml; then
+            echo "Published POM is missing top-level distributionManagement"
+            fail=1
+          fi
+          if grep -q 'http://repository.jboss.org/licenses/apache-2.0.txt' pom.xml; then
+            echo "Published POM still uses the JBoss license URL"
+            fail=1
+          fi
+          if [ "${fail}" -ne 0 ]; then
             exit 1
           fi
 
@@ -213,7 +247,8 @@ jobs:
           EOF
           # The POMs already use io.github.martinhickson. Install that parent
           # before compile so the reactor resolves the fork coordinates.
-          mvn -B -ntp -N install -DskipTests -Denforcer.skip=true -Dcheckstyle.skip=true
+          mvn -B -ntp -N install -DskipTests -Denforcer.skip=true -Dcheckstyle.skip=true \
+            -Dmaven.repository.url="${MAVEN_REPOSITORY_URL}"
           parent_pom="${HOME}/.m2/repository/io/github/martinhickson/wildfly-parent/${{ github.event.inputs.version }}/wildfly-parent-${{ github.event.inputs.version }}.pom"
           if [ ! -f "${parent_pom}" ] || ! grep -q '<groupId>io.github.martinhickson</groupId>' "${parent_pom}"; then
             echo "::error::wildfly-parent was not installed as io.github.martinhickson:${{ github.event.inputs.version }}"
@@ -230,6 +265,7 @@ jobs:
         run: |
           set -o pipefail
           mvn -U -B -ntp -Dquickly install -Drelease=true -DskipTests=true -Denforcer.skip=true -Dcheckstyle.skip=true \
+            -Dmaven.repository.url="${MAVEN_REPOSITORY_URL}" \
             2>&1 | tee /tmp/wildfly-install.log
 
       - name: Find WildFly distribution files and generate SHA-512
@@ -340,6 +376,7 @@ jobs:
             exit 1
           fi
           mvn -B -ntp deploy -Pcentral-release -DskipTests -Denforcer.skip -Dcheckstyle.skip \
+            -Dmaven.repository.url="${MAVEN_REPOSITORY_URL}" \
             -DnoCompile -Dgalleon.skip=true -Dwildfly.provision.skip=true \
             -Dmaven.javadoc.failOnError=false \
             -Dgpg.passphrase="${MAVEN_CENTRAL_GPG_PASSPHRASE}"
