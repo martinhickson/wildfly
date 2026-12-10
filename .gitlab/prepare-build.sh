@@ -37,6 +37,10 @@ dest=$(mktemp -d)
 git clone --depth 1 --branch "${core_version}" \
   "https://gitlab-ci-token:${CI_JOB_TOKEN}@gitlab.com/bravura/projects/sonata/wildfly-core.git" \
   "${dest}"
+# The release tag commits the published groupId. This install is the
+# org.wildfly.core coordinate the WildFly reactor still resolves.
+script_root=$(cd "$(dirname "$0")/.." && pwd)
+bash "${script_root}/.github/scripts/restore-core-build-group-id.sh" "${dest}"
 # The testsuite server provision is not needed for the WildFly reactor.
 # wildfly.provision.skip covers wildfly-maven-plugin. The feature pack still builds.
 # Quiet transfer lines. A full Core plus WildFly log otherwise exceeds GitLab's limit.

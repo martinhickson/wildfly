@@ -54,8 +54,20 @@ jobs:
           distribution: 'temurin'
           cache: 'maven'
 
+      - name: Checkout the Core groupId restore script
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.inputs.source_branch }}
+          sparse-checkout: .github/scripts/restore-core-build-group-id.sh
+          sparse-checkout-cone-mode: false
+          path: wf-scripts
+          fetch-depth: 1
+
       - name: Install WildFly Core release
         run: |
+          # The release tag commits the published groupId. This install is the
+          # org.wildfly.core coordinate the WildFly reactor still resolves.
+          bash wf-scripts/.github/scripts/restore-core-build-group-id.sh wildfly-core
           # Core resolves io.github.martinhickson:jakarta.json from the public
           # jsonp-api package. GitHub Packages rejects an anonymous download.
           mkdir -p ~/.m2
@@ -126,15 +138,8 @@ jobs:
 
           git checkout $SOURCE_BRANCH
           git pull origin $SOURCE_BRANCH
-
-          if git show-ref --verify --quiet refs/heads/$RELEASE_BRANCH; then
-            git checkout $RELEASE_BRANCH
-            git pull origin $RELEASE_BRANCH || true
-          elif git show-ref --verify --quiet refs/remotes/origin/$RELEASE_BRANCH; then
-            git checkout -b $RELEASE_BRANCH origin/$RELEASE_BRANCH
-          else
-            git checkout -b $RELEASE_BRANCH
-          fi
+          echo "Starting ${RELEASE_BRANCH} from ${SOURCE_BRANCH}"
+          git checkout -B "$RELEASE_BRANCH"
 
       - name: Set Maven version
         run: |
@@ -173,7 +178,10 @@ jobs:
         shell: bash
 
       - name: Build with Maven
-        run: mvn -U -B -ntp -Dquickly install -Drelease=true -DskipTests=true -Denforcer.skip=true -Dcheckstyle.skip=true
+        run: |
+          set -o pipefail
+          mvn -U -B -ntp -Dquickly install -Drelease=true -DskipTests=true -Denforcer.skip=true -Dcheckstyle.skip=true \
+            2>&1 | tee /tmp/wildfly-install.log
 
       - name: Find WildFly distribution files and generate SHA-512
         id: find_dist
@@ -208,37 +216,48 @@ jobs:
           fi
         shell: bash
 
+      - name: Rewrite published POMs
+        run: |
+          set -euo pipefail
+          sed -i 's/\r$//' .github/scripts/*.sh
+          chmod +x .github/scripts/*.sh
+          grep -oE ' @ [A-Za-z0-9._-]+ ---' /tmp/wildfly-install.log \
+            | sed -E 's/^ @ //; s/ ---$//' | sort -u > /tmp/reactor-ids
+          if [ ! -s /tmp/reactor-ids ]; then
+            echo "The install log did not list the reactor modules"
+            exit 1
+          fi
+          .github/scripts/rewrite-wildfly-coordinates.sh /tmp/reactor-ids io.github.martinhickson
+          .github/scripts/rewrite-published-metadata.sh "${{ github.event.inputs.version }}"
+          if ! grep -q '<groupId>io.github.martinhickson</groupId>' pom.xml; then
+            echo "Published groupId was not rewritten"
+            exit 1
+          fi
+
       - name: Commit version changes
         run: |
-          git add '**/pom.xml'
+          git add -A
           if git diff --staged --quiet; then
             echo "No changes to commit"
-          else
-            git commit -m "Release version ${{ github.event.inputs.version }}"
+            exit 1
           fi
+          git commit -m "Release version ${{ github.event.inputs.version }}" \
+            -m "Keep the published groupId and fork identity in this commit."
 
       - name: Push release branch
         run: |
           BRANCH="${{ github.event.inputs.release_branch }}"
-          if git show-ref --verify --quiet refs/remotes/origin/$BRANCH; then
-            git push origin "$BRANCH" || exit 1
+          if git show-ref --verify --quiet "refs/remotes/origin/${BRANCH}"; then
+            git push --force-with-lease="refs/heads/${BRANCH}:refs/remotes/origin/${BRANCH}" origin "HEAD:${BRANCH}"
           else
-            git push -u origin "$BRANCH"
+            git push origin "HEAD:${BRANCH}"
           fi
 
       - name: Create and push tag
         run: |
           TAG="${{ github.event.inputs.version }}"
-          if git rev-parse "$TAG" >/dev/null 2>&1; then
-            if ! git ls-remote --tags origin "$TAG" | grep -q "$TAG"; then
-              git push origin "$TAG"
-            fi
-          elif git ls-remote --tags origin "$TAG" | grep -q "$TAG"; then
-            echo "Tag $TAG already exists remotely"
-          else
-            git tag -a "$TAG" -m "Release $TAG"
-            git push origin "$TAG"
-          fi
+          git tag -f -a "$TAG" -m "Release $TAG" HEAD
+          git push --force origin "refs/tags/${TAG}"
 
       - name: Create GitHub Release
         uses: softprops/action-gh-release@v1
