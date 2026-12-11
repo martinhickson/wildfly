@@ -15,7 +15,7 @@
     </exports>
 
     <resources>
-        <artifact name="${org.wildfly:wildfly-security}"/>
+        <artifact name="${io.github.martinhickson:wildfly-security}"/>
     </resources>
 
     <dependencies>

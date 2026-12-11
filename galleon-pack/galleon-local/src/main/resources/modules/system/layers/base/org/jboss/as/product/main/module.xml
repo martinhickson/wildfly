@@ -13,6 +13,6 @@
 
     <resources>
         <resource-root path="."/>
-        <artifact name="${org.wildfly:wildfly-feature-pack-product-conf}"/>
+        <artifact name="${io.github.martinhickson:wildfly-feature-pack-product-conf}"/>
     </resources>
 </module>

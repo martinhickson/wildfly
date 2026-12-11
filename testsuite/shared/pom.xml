@@ -10,13 +10,13 @@
     <modelVersion>4.0.0</modelVersion>
 
     <parent>
-        <groupId>org.wildfly</groupId>
+        <groupId>io.github.martinhickson</groupId>
         <artifactId>wildfly-parent</artifactId>
         <!--
         Maintain separation between the artifact id and the version to help prevent
         merge conflicts between commits changing the GA and those changing the V.
         -->
-        <version>36.0.1.Final</version>
+        <version>36.0.1.12-bravura-12</version>
         <relativePath>../../pom.xml</relativePath>
     </parent>
 
@@ -28,14 +28,14 @@
     <dependencyManagement>
         <dependencies>
             <dependency>
-                <groupId>${ee.maven.groupId}</groupId>
+                <groupId>io.github.martinhickson</groupId>
                 <artifactId>wildfly-standard-ee-bom</artifactId>
                 <version>${ee.maven.version}</version>
                 <type>pom</type>
                 <scope>import</scope>
             </dependency>
             <dependency>
-                <groupId>${project.groupId}</groupId>
+                <groupId>io.github.martinhickson</groupId>
                 <artifactId>wildfly-standard-test-bom</artifactId>
                 <version>${project.version}</version>
                 <type>pom</type>
@@ -89,32 +89,32 @@
         </dependency>
 
         <dependency>
-            <groupId>org.wildfly.core</groupId>
+            <groupId>io.github.martinhickson</groupId>
             <artifactId>wildfly-cli</artifactId>
         </dependency>
 
         <dependency>
-            <groupId>org.wildfly.core</groupId>
+            <groupId>io.github.martinhickson</groupId>
             <artifactId>wildfly-controller</artifactId>
         </dependency>
 
         <dependency>
-            <groupId>org.wildfly.core</groupId>
+            <groupId>io.github.martinhickson</groupId>
             <artifactId>wildfly-core-testsuite-shared</artifactId>
         </dependency>
 
         <dependency>
-            <groupId>org.wildfly.core</groupId>
+            <groupId>io.github.martinhickson</groupId>
             <artifactId>wildfly-core-test-runner</artifactId>
         </dependency>
 
         <dependency>
-            <groupId>org.wildfly.core</groupId>
+            <groupId>io.github.martinhickson</groupId>
             <artifactId>wildfly-network</artifactId>
         </dependency>
 
         <dependency>
-            <groupId>${project.groupId}</groupId>
+            <groupId>io.github.martinhickson</groupId>
             <artifactId>wildfly-security</artifactId>
         </dependency>
 
@@ -235,7 +235,7 @@
         </dependency>
         <!-- This is required by the ReadCredentialServlet. -->
         <dependency>
-            <groupId>org.wildfly.core</groupId>
+            <groupId>io.github.martinhickson</groupId>
             <artifactId>wildfly-server</artifactId>
         </dependency>
         <dependency>

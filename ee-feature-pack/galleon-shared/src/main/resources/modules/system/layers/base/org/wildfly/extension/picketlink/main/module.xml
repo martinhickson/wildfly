@@ -15,7 +15,7 @@
     </exports>
 
     <resources>
-        <artifact name="${org.wildfly:wildfly-picketlink}"/>
+        <artifact name="${io.github.martinhickson:wildfly-picketlink}"/>
     </resources>
 
     <dependencies>

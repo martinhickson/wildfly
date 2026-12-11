@@ -167,7 +167,7 @@ public class JBeretSubsystemParsingTestCase extends AbstractBatchTestCase {
 
         KernelServicesBuilder builder = createKernelServicesBuilder(createAdditionalInitialization());
         LegacyKernelServicesInitializer kernelServicesInitializer = builder.createLegacyKernelServicesBuilder(createAdditionalInitialization(), controllerVersion, subsystemModelVersion)
-                .addMavenResourceURL("org.wildfly.core:wildfly-threads:" + controllerVersion.getCoreVersion())
+                .addMavenResourceURL("io.github.martinhickson:wildfly-threads:" + controllerVersion.getCoreVersion())
                 .dontPersistXml();
         try {
             BatchSubsystemExtension.class.getClassLoader().loadClass("javax" + ".batch.operations.JobStartException");

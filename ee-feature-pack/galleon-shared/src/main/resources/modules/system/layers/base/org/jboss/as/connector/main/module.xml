@@ -17,7 +17,7 @@
     </exports>
 
     <resources>
-        <artifact name="${org.wildfly:wildfly-connector}"/>
+        <artifact name="${io.github.martinhickson:wildfly-connector}"/>
     </resources>
 
     <dependencies>

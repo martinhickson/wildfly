@@ -12,7 +12,7 @@
     </properties>
 
     <resources>
-        <artifact name="${org.wildfly:wildfly-clustering-weld-core}"/>
+        <artifact name="${io.github.martinhickson:wildfly-clustering-weld-core}"/>
     </resources>
 
     <dependencies>

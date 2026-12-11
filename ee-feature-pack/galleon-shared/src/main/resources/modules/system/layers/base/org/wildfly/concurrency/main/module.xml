@@ -9,8 +9,8 @@
     </properties>
     <resources>
         <!-- TODO preview module will instead pack org.wildfly:wildfly-concurrency-impl-31 -->
-        <artifact name="${org.wildfly:wildfly-concurrency-impl-30}"/>
-        <artifact name="${org.wildfly:wildfly-concurrency-spi}"/>
+        <artifact name="${io.github.martinhickson:wildfly-concurrency-impl-30}"/>
+        <artifact name="${io.github.martinhickson:wildfly-concurrency-spi}"/>
     </resources>
     <dependencies>
         <module name="java.naming"/>

@@ -15,13 +15,13 @@
         skip wildfly-feature-pack-parent and use wildfly-parent to avoid issues
         with dependencies imported with groupId ${project.groupId}
         -->
-        <groupId>org.wildfly</groupId>
+        <groupId>io.github.martinhickson</groupId>
         <artifactId>wildfly-parent</artifactId>
         <!--
         Maintain separation between the artifact id and the version to help prevent
         merge conflicts between commits changing the GA and those changing the V.
         -->
-        <version>36.0.1.Final</version>
+        <version>36.0.1.12-bravura-12</version>
         <relativePath>../../pom.xml</relativePath>
     </parent>
 
@@ -35,7 +35,7 @@
 
         <!-- We need the feature pack built first as that generates the manifest -->
         <dependency>
-            <groupId>org.wildfly</groupId>
+            <groupId>io.github.martinhickson</groupId>
             <artifactId>wildfly-preview-feature-pack</artifactId>
             <version>${ee.maven.version}</version>
             <type>zip</type>

@@ -16,7 +16,7 @@
     </exports>
 
     <resources>
-        <artifact name="${org.wildfly:wildfly-sar}"/>
+        <artifact name="${io.github.martinhickson:wildfly-sar}"/>
     </resources>
 
     <dependencies>

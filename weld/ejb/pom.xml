@@ -9,62 +9,96 @@
     <modelVersion>4.0.0</modelVersion>
 
     <parent>
-        <groupId>org.wildfly</groupId>
+        <groupId>io.github.martinhickson</groupId>
         <artifactId>wildfly-weld-parent</artifactId>
         <!--
           Maintain separation between the artifact id and the version to help prevent
           merge conflicts between commits changing the GA and those changing the V.
           -->
-        <version>36.0.1.Final</version>
+        <version>36.0.1.12-bravura-12</version>
     </parent>
+    <groupId>io.github.martinhickson</groupId>
+    <version>36.0.1.12-bravura-12</version>
 
     <artifactId>wildfly-weld-ejb</artifactId>
     <name>WildFly: Weld EJB</name>
+    <description>WildFly: Weld EJB</description>
+    <url>https://github.com/martinhickson/wildfly</url>
+    <licenses>
+        <license>
+            <name>Apache License 2.0</name>
+            <url>https://www.apache.org/licenses/LICENSE-2.0.txt</url>
+            <distribution>repo</distribution>
+        </license>
+    </licenses>
+    <scm>
+        <connection>scm:git:https://github.com/martinhickson/wildfly.git</connection>
+        <developerConnection>scm:git:https://github.com/martinhickson/wildfly.git</developerConnection>
+        <url>https://github.com/martinhickson/wildfly</url>
+        <tag>36.0.1.12-bravura-12</tag>
+    </scm>
+    <developers>
+        <developer>
+            <id>martinhickson</id>
+            <name>Martin Hickson</name>
+            <organization>Martin Hickson</organization>
+            <organizationUrl>https://github.com/martinhickson</organizationUrl>
+        </developer>
+    </developers>
 
     <dependencies>
         <dependency>
             <groupId>jakarta.ejb</groupId>
             <artifactId>jakarta.ejb-api</artifactId>
+            <version>4.0.1</version>
         </dependency>
 
         <dependency>
             <groupId>jakarta.interceptor</groupId>
             <artifactId>jakarta.interceptor-api</artifactId>
+            <version>2.1.0</version>
         </dependency>
 
         <dependency>
             <groupId>jakarta.enterprise</groupId>
             <artifactId>jakarta.enterprise.cdi-api</artifactId>
+            <version>4.0.1</version>
         </dependency>
 
         <dependency>
             <groupId>org.jboss.invocation</groupId>
             <artifactId>jboss-invocation</artifactId>
+            <version>2.0.1.Final</version>
         </dependency>
 
         <dependency>
-            <groupId>${project.groupId}</groupId>
+            <groupId>io.github.martinhickson</groupId>
             <artifactId>wildfly-ee</artifactId>
+            <version>36.0.1.12-bravura-12</version>
         </dependency>
 
         <dependency>
-            <groupId>${project.groupId}</groupId>
+            <groupId>io.github.martinhickson</groupId>
             <artifactId>wildfly-weld-common</artifactId>
+            <version>36.0.1.12-bravura-12</version>
         </dependency>
 
         <dependency>
-            <groupId>${project.groupId}</groupId>
+            <groupId>io.github.martinhickson</groupId>
             <artifactId>wildfly-weld-spi</artifactId>
+            <version>36.0.1.12-bravura-12</version>
         </dependency>
 
         <dependency>
-            <groupId>${project.groupId}</groupId>
+            <groupId>io.github.martinhickson</groupId>
             <artifactId>wildfly-ejb3</artifactId>
+            <version>36.0.1.12-bravura-12</version>
         </dependency>
 
         <dependency>
             <groupId>org.jboss.metadata</groupId>
             <artifactId>jboss-metadata-ejb</artifactId>
+            <version>16.0.0.Final</version>
             <exclusions>
                 <exclusion>
                     <groupId>*</groupId>
@@ -76,31 +110,37 @@
         <dependency>
             <groupId>org.jboss</groupId>
             <artifactId>jboss-ejb-client</artifactId>
+            <version>5.0.8.Final</version>
         </dependency>
 
         <dependency>
-            <groupId>${project.groupId}</groupId>
+            <groupId>io.github.martinhickson</groupId>
             <artifactId>wildfly-clustering-ejb-spi</artifactId>
+            <version>36.0.1.12-bravura-12</version>
         </dependency>
 
         <dependency>
             <groupId>org.jboss.weld</groupId>
             <artifactId>weld-spi</artifactId>
+            <version>5.0.SP3</version>
         </dependency>
 
         <dependency>
             <groupId>org.jboss</groupId>
             <artifactId>jboss-vfs</artifactId>
+            <version>3.3.2.Final</version>
         </dependency>
 
         <dependency>
             <groupId>org.jboss.logging</groupId>
             <artifactId>jboss-logging</artifactId>
+            <version>3.6.1.Final</version>
         </dependency>
 
         <dependency>
             <groupId>org.jboss.logging</groupId>
             <artifactId>jboss-logging-annotations</artifactId>
+            <version>3.0.4.Final</version>
             <!-- This is a compile-time dependency of this project, but is not
                needed at compile or runtime by other projects that depend on this project. -->
             <scope>provided</scope>
@@ -110,6 +150,7 @@
         <dependency>
             <groupId>org.jboss.logging</groupId>
             <artifactId>jboss-logging-processor</artifactId>
+            <version>3.0.4.Final</version>
             <!-- This is a compile-time dependency of this project, but is not
                needed at compile or runtime by other projects that depend on this project. -->
             <scope>provided</scope>
@@ -119,6 +160,7 @@
         <dependency>
             <groupId>org.jboss.msc</groupId>
             <artifactId>jboss-msc</artifactId>
+            <version>1.5.5.Final</version>
             <exclusions>
                 <exclusion>
                     <groupId>*</groupId>
@@ -128,13 +170,15 @@
         </dependency>
 
         <dependency>
-            <groupId>org.wildfly.core</groupId>
+            <groupId>io.github.martinhickson</groupId>
             <artifactId>wildfly-server</artifactId>
+            <version>28.0.1.12-bravura-12</version>
         </dependency>
 
         <dependency>
-            <groupId>${project.groupId}</groupId>
+            <groupId>io.github.martinhickson</groupId>
             <artifactId>wildfly-naming</artifactId>
+            <version>36.0.1.12-bravura-12</version>
             <exclusions>
                 <exclusion>
                     <groupId>*</groupId>
@@ -146,16 +190,19 @@
         <dependency>
             <groupId>org.jboss.modules</groupId>
             <artifactId>jboss-modules</artifactId>
+            <version>2.1.6.Final</version>
         </dependency>
 
         <dependency>
             <groupId>org.jboss.weld</groupId>
             <artifactId>weld-core-impl</artifactId>
+            <version>5.1.5.Final</version>
         </dependency>
 
         <dependency>
             <groupId>org.wildfly.clustering</groupId>
             <artifactId>wildfly-clustering-server-spi</artifactId>
+            <version>6.0.4.Final</version>
         </dependency>
     </dependencies>
 

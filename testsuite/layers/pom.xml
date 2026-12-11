@@ -10,13 +10,13 @@
     <modelVersion>4.0.0</modelVersion>
 
     <parent>
-        <groupId>org.wildfly</groupId>
+        <groupId>io.github.martinhickson</groupId>
         <artifactId>wildfly-testsuite</artifactId>
         <!--
         Maintain separation between the artifact id and the version to help prevent
         merge conflicts between commits changing the GA and those changing the V.
         -->
-        <version>36.0.1.Final</version>
+        <version>36.0.1.12-bravura-12</version>
     </parent>
 
     <artifactId>wildfly-ts-layers</artifactId>
@@ -25,7 +25,7 @@
 
     <dependencies>
         <dependency>
-            <groupId>org.wildfly.core</groupId>
+            <groupId>io.github.martinhickson</groupId>
             <artifactId>wildfly-core-testsuite-shared</artifactId>
             <exclusions>
                 <exclusion>
@@ -48,7 +48,7 @@
             <scope>test</scope>
         </dependency>
         <dependency>
-            <groupId>${project.groupId}</groupId>
+            <groupId>io.github.martinhickson</groupId>
             <artifactId>wildfly-testsuite-shared</artifactId>
             <exclusions>
                 <exclusion>
@@ -803,7 +803,7 @@
                                     <install-dir>${layers.install.dir}/test-standalone-reference</install-dir>
                                     <feature-packs>
                                         <feature-pack>
-                                            <groupId>${ee.maven.groupId}</groupId>
+                                            <groupId>io.github.martinhickson</groupId>
                                             <artifactId>${ee.feature.pack.artifactId}</artifactId>
                                             <version>${ee.maven.version}</version>
                                             <inherit-configs>false</inherit-configs>
@@ -2112,7 +2112,7 @@
                                     <install-dir>${layers.install.dir}/test-all-layers</install-dir>
                                     <feature-packs>
                                         <feature-pack>
-                                            <groupId>${full.maven.groupId}</groupId>
+                                            <groupId>io.github.martinhickson</groupId>
                                             <artifactId>${ee.feature.pack.artifactId}</artifactId>
                                             <version>${full.maven.version}</version>
                                             <inherit-configs>false</inherit-configs>
@@ -2203,7 +2203,7 @@
                                     <install-dir>${layers.install.dir}/test-all-layers-jpa-distributed</install-dir>
                                     <feature-packs>
                                         <feature-pack>
-                                            <groupId>${full.maven.groupId}</groupId>
+                                            <groupId>io.github.martinhickson</groupId>
                                             <artifactId>${ee.feature.pack.artifactId}</artifactId>
                                             <version>${full.maven.version}</version>
                                             <inherit-configs>false</inherit-configs>
@@ -2326,7 +2326,7 @@
                                     <install-dir>${layers.install.dir}/test-all-layers</install-dir>
                                     <feature-packs>
                                         <feature-pack>
-                                            <groupId>${full.maven.groupId}</groupId>
+                                            <groupId>io.github.martinhickson</groupId>
                                             <artifactId>wildfly-preview-feature-pack</artifactId>
                                             <version>${full.maven.version}</version>
                                             <inherit-configs>false</inherit-configs>
@@ -2418,7 +2418,7 @@
                                     <install-dir>${layers.install.dir}/test-all-layers-jpa-distributed</install-dir>
                                     <feature-packs>
                                         <feature-pack>
-                                            <groupId>${full.maven.groupId}</groupId>
+                                            <groupId>io.github.martinhickson</groupId>
                                             <artifactId>wildfly-preview-feature-pack</artifactId>
                                             <version>${full.maven.version}</version>
                                             <inherit-configs>false</inherit-configs>
@@ -2514,7 +2514,7 @@
                                     <install-dir>${std.default.install.dir}/standalone</install-dir>
                                     <feature-packs>
                                         <feature-pack>
-                                            <groupId>${ee.maven.groupId}</groupId>
+                                            <groupId>io.github.martinhickson</groupId>
                                             <artifactId>${ee.feature.pack.artifactId}</artifactId>
                                             <version>${ee.maven.version}</version>
                                             <inherit-configs>false</inherit-configs>
@@ -2539,7 +2539,7 @@
                                     <install-dir>${std.default.install.dir}/standalone-ha</install-dir>
                                     <feature-packs>
                                         <feature-pack>
-                                            <groupId>${ee.maven.groupId}</groupId>
+                                            <groupId>io.github.martinhickson</groupId>
                                             <artifactId>${ee.feature.pack.artifactId}</artifactId>
                                             <version>${ee.maven.version}</version>
                                             <inherit-configs>false</inherit-configs>
@@ -2565,7 +2565,7 @@
                                     <install-dir>${std.default.install.dir}/standalone-full</install-dir>
                                     <feature-packs>
                                         <feature-pack>
-                                            <groupId>${ee.maven.groupId}</groupId>
+                                            <groupId>io.github.martinhickson</groupId>
                                             <artifactId>${ee.feature.pack.artifactId}</artifactId>
                                             <version>${ee.maven.version}</version>
                                             <inherit-configs>false</inherit-configs>
@@ -2591,7 +2591,7 @@
                                     <install-dir>${std.default.install.dir}/standalone-full-ha</install-dir>
                                     <feature-packs>
                                         <feature-pack>
-                                            <groupId>${ee.maven.groupId}</groupId>
+                                            <groupId>io.github.martinhickson</groupId>
                                             <artifactId>${ee.feature.pack.artifactId}</artifactId>
                                             <version>${ee.maven.version}</version>
                                             <inherit-configs>false</inherit-configs>

@@ -10,7 +10,7 @@
     </properties>
 
     <resources>
-        <artifact name="${org.wildfly:wildfly-micrometer}"/>
+        <artifact name="${io.github.martinhickson:wildfly-micrometer}"/>
     </resources>
 
     <dependencies>

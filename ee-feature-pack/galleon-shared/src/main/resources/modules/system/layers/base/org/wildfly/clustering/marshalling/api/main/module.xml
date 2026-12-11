@@ -8,6 +8,6 @@
 <module xmlns="urn:jboss:module:1.9" name="org.wildfly.clustering.marshalling.api">
 
     <resources>
-        <artifact name="${org.wildfly:wildfly-clustering-marshalling-api}"/>
+        <artifact name="${io.github.martinhickson:wildfly-clustering-marshalling-api}"/>
     </resources>
 </module>

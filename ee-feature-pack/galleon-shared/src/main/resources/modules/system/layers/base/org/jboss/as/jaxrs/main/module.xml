@@ -16,7 +16,7 @@
     </exports>
 
     <resources>
-        <artifact name="${org.wildfly:wildfly-jaxrs}"/>
+        <artifact name="${io.github.martinhickson:wildfly-jaxrs}"/>
     </resources>
 
     <dependencies>

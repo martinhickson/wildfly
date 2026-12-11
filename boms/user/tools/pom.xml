@@ -15,7 +15,7 @@
         Maintain separation between the artifact id and the version to help prevent
         merge conflicts between commits changing the GA and those changing the V.
         -->
-        <version>36.0.1.Final</version>
+        <version>36.0.1.12-bravura-12</version>
     </parent>
 
     <packaging>pom</packaging>
@@ -28,7 +28,7 @@
     <dependencyManagement>
         <dependencies>
             <dependency>
-                <groupId>org.wildfly</groupId>
+                <groupId>io.github.martinhickson</groupId>
                 <artifactId>wildfly-standard-ee-bom</artifactId>
                 <version>${ee.maven.version}</version>
                 <type>pom</type>
@@ -36,7 +36,7 @@
             </dependency>
             <!-- imports the related server's test BOM -->
             <dependency>
-                <groupId>org.wildfly</groupId>
+                <groupId>io.github.martinhickson</groupId>
                 <artifactId>wildfly-standard-test-bom</artifactId>
                 <version>${ee.maven.version}</version>
                 <type>pom</type>
@@ -132,7 +132,7 @@
                                     <artifactId>arquillian-protocol-servlet-jakarta</artifactId>
                                 </dependency>
                                 <dependency>
-                                    <groupId>org.wildfly.core</groupId>
+                                    <groupId>io.github.martinhickson</groupId>
                                     <artifactId>wildfly-cli</artifactId>
                                 </dependency>
                             </includeDependencies>

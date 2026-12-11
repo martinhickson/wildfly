@@ -12,7 +12,7 @@
     </properties>
 
     <resources>
-        <artifact name="${org.wildfly:wildfly-weld-common}"/>
+        <artifact name="${io.github.martinhickson:wildfly-weld-common}"/>
     </resources>
 
     <dependencies>

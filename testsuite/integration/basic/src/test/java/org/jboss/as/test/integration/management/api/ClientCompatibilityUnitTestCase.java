@@ -96,7 +96,7 @@ public class ClientCompatibilityUnitTestCase {
 
     private static final String CONTROLLER_ADDRESS = System.getProperty("node0", "localhost");
 
-    private static final String WFCORE_CLIENT = "org.wildfly.core:wildfly-controller-client";
+    private static final String WFCORE_CLIENT = "io.github.martinhickson:wildfly-controller-client";
 
     private static final String[] excludes = new String[]{"org.jboss.threads:jboss-threads", "org.jboss:jboss-dmr", "org.jboss.logging:jboss-logging"};
     private static final Archive deployment;
