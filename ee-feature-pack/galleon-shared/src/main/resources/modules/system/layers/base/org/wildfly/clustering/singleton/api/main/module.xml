@@ -8,7 +8,7 @@
 <module xmlns="urn:jboss:module:1.9" name="org.wildfly.clustering.singleton.api">
 
     <resources>
-        <artifact name="${org.wildfly:wildfly-clustering-singleton-api}"/>
+        <artifact name="${io.github.martinhickson:wildfly-clustering-singleton-api}"/>
     </resources>
 
     <dependencies>

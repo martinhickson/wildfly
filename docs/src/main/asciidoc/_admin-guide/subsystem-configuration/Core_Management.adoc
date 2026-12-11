@@ -80,7 +80,7 @@ For example let's create a simple listener :
 ----
 
 To compile it you need to depend on the
-_org.wildfly.core:wildfly-core-management-client_ maven module. Now
+_io.github.martinhickson:wildfly-core-management-client_ maven module. Now
 let's add the module to the wildfly modules :
 
 ....

@@ -11,13 +11,13 @@
     <modelVersion>4.0.0</modelVersion>
 
     <parent>
-        <groupId>org.wildfly</groupId>
+        <groupId>io.github.martinhickson</groupId>
         <artifactId>wildfly-ee-feature-pack-parent</artifactId>
         <!--
         Maintain separation between the artifact id and the version to help prevent
         merge conflicts between commits changing the GA and those changing the V.
         -->
-        <version>36.0.1.Final</version>
+        <version>36.0.1.11-bravura-11</version>
     </parent>
 
     <artifactId>wildfly-ee-galleon-pack</artifactId>
@@ -65,28 +65,28 @@
                         <configuration>
                             <artifactItems>
                                 <artifactItem>
-                                    <groupId>org.wildfly.core</groupId>
+                                    <groupId>io.github.martinhickson</groupId>
                                     <artifactId>wildfly-core-feature-pack-common</artifactId>
                                     <type>zip</type>
                                 </artifactItem>
                                 <artifactItem>
-                                    <groupId>org.wildfly.core</groupId>
+                                    <groupId>io.github.martinhickson</groupId>
                                     <artifactId>wildfly-core-feature-pack-galleon-common</artifactId>
                                     <type>zip</type>
                                 </artifactItem>
                                 <artifactItem>
-                                    <groupId>org.wildfly.core</groupId>
+                                    <groupId>io.github.martinhickson</groupId>
                                     <artifactId>wildfly-core-feature-pack-ee-10-api</artifactId>
                                     <type>zip</type>
                                 </artifactItem>
                                 <artifactItem>
-                                    <groupId>org.wildfly.core</groupId>
+                                    <groupId>io.github.martinhickson</groupId>
                                     <artifactId>wildfly-cli</artifactId>
                                     <classifier>shaded-model</classifier>
                                     <type>zip</type>
                                 </artifactItem>
                                 <artifactItem>
-                                    <groupId>org.wildfly.core</groupId>
+                                    <groupId>io.github.martinhickson</groupId>
                                     <artifactId>wildfly-elytron-tool-wrapper</artifactId>
                                     <classifier>shaded-model</classifier>
                                     <type>zip</type>
@@ -273,7 +273,7 @@
         <!-- module and copy artifact dependencies -->
 
         <dependency>
-            <groupId>org.wildfly.core</groupId>
+            <groupId>io.github.martinhickson</groupId>
             <artifactId>wildfly-core-feature-pack-common</artifactId>
             <type>pom</type>
             <scope>provided</scope>
@@ -281,14 +281,14 @@
 
         <!-- WFLY-19671. DO NOT include 'galleon content only' dependencies
         <dependency>
-            <groupId>org.wildfly.core</groupId>
+            <groupId>io.github.martinhickson</groupId>
             <artifactId>wildfly-core-feature-pack-galleon-common</artifactId>
             <type>pom</type>
             <scope>provided</scope>
         </dependency>-->
 
         <dependency>
-            <groupId>${ee.maven.groupId}</groupId>
+            <groupId>io.github.martinhickson</groupId>
             <artifactId>wildfly-ee-feature-pack-galleon-shared</artifactId>
             <version>${ee.maven.version}</version>
             <type>pom</type>
@@ -296,7 +296,7 @@
         </dependency>
 
         <dependency>
-            <groupId>${ee.maven.groupId}</groupId>
+            <groupId>io.github.martinhickson</groupId>
             <artifactId>wildfly-ee-feature-pack-galleon-local</artifactId>
             <version>${ee.maven.version}</version>
             <type>pom</type>
@@ -363,7 +363,7 @@
                                             <excludes>
                                                 <!-- Ignore the shared resource poms as those we want their
                                                      transitives. Those poms ban transitives at their level -->
-                                                <exclude>org.wildfly.core:wildfly-core-feature-pack-common</exclude>
+                                                <exclude>io.github.martinhickson:wildfly-core-feature-pack-common</exclude>
                                                 <exclude>${ee.maven.groupId}:wildfly-ee-feature-pack-galleon-shared</exclude>
                                                 <exclude>${ee.maven.groupId}:wildfly-ee-feature-pack-galleon-local</exclude>
                                             </excludes>

@@ -10,29 +10,56 @@
     <modelVersion>4.0.0</modelVersion>
 
     <parent>
-        <groupId>org.wildfly</groupId>
+        <groupId>io.github.martinhickson</groupId>
         <artifactId>wildfly-webservices</artifactId>
         <!--
         Maintain separation between the artifact id and the version to help prevent
         merge conflicts between commits changing the GA and those changing the V.
         -->
-        <version>36.0.1.Final</version>
+        <version>36.0.1.11-bravura-11</version>
     </parent>
+    <groupId>io.github.martinhickson</groupId>
+    <version>36.0.1.11-bravura-11</version>
 
     <artifactId>wildfly-webservices-opensaml-sysconfig</artifactId>
     <packaging>jar</packaging>
 
     <name>WildFly: Web Services OpenSAML ConfigurationPropertiesSource Impl</name>
+    <description>WildFly: Web Services OpenSAML ConfigurationPropertiesSource Impl</description>
+    <url>https://github.com/martinhickson/wildfly</url>
+    <licenses>
+        <license>
+            <name>Apache License 2.0</name>
+            <url>https://www.apache.org/licenses/LICENSE-2.0.txt</url>
+            <distribution>repo</distribution>
+        </license>
+    </licenses>
+    <scm>
+        <connection>scm:git:https://github.com/martinhickson/wildfly.git</connection>
+        <developerConnection>scm:git:https://github.com/martinhickson/wildfly.git</developerConnection>
+        <url>https://github.com/martinhickson/wildfly</url>
+        <tag>36.0.1.11-bravura-11</tag>
+    </scm>
+    <developers>
+        <developer>
+            <id>martinhickson</id>
+            <name>Martin Hickson</name>
+            <organization>Martin Hickson</organization>
+            <organizationUrl>https://github.com/martinhickson</organizationUrl>
+        </developer>
+    </developers>
 
     <dependencies>
         <dependency>
             <groupId>org.opensaml</groupId>
             <artifactId>opensaml-core</artifactId>
+            <version>4.3.2</version>
         </dependency>
 
         <dependency>
             <groupId>org.kohsuke.metainf-services</groupId>
             <artifactId>metainf-services</artifactId>
+            <version>1.11</version>
         </dependency>
     </dependencies>
 </project>

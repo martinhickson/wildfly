@@ -12,7 +12,7 @@
     </properties>
 
     <resources>
-        <artifact name="${org.wildfly:jipijapa-hibernate6}"/>
+        <artifact name="${io.github.martinhickson:jipijapa-hibernate6}"/>
     </resources>
 
     <dependencies>

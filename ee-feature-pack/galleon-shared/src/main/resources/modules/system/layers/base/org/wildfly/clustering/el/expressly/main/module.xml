@@ -12,7 +12,7 @@
     </properties>
 
     <resources>
-        <artifact name="${org.wildfly:wildfly-clustering-el-expressly}"/>
+        <artifact name="${io.github.martinhickson:wildfly-clustering-el-expressly}"/>
     </resources>
 
     <dependencies>

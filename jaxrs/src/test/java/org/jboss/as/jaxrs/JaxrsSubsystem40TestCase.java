@@ -75,7 +75,7 @@ public class JaxrsSubsystem40TestCase extends AbstractSubsystemBaseTest {
 
         KernelServicesBuilder builder = createKernelServicesBuilder(createAdditionalInitialization());
         LegacyKernelServicesInitializer kernelServicesInitializer = builder.createLegacyKernelServicesBuilder(createAdditionalInitialization(), controllerVersion, subsystemModelVersion)
-                .addMavenResourceURL("org.wildfly.core:wildfly-threads:" + controllerVersion.getCoreVersion())
+                .addMavenResourceURL("io.github.martinhickson:wildfly-threads:" + controllerVersion.getCoreVersion())
                 .dontPersistXml();
         kernelServicesInitializer.addMavenResourceURL("org.wildfly:wildfly-jaxrs:26.0.0.Final");
         KernelServices kernelServices = builder.build();

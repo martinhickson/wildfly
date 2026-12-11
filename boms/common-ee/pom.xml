@@ -11,15 +11,17 @@
     <modelVersion>4.0.0</modelVersion>
 
     <parent>
-        <groupId>org.wildfly</groupId>
+        <groupId>io.github.martinhickson</groupId>
         <artifactId>wildfly-parent</artifactId>
         <!--
         Maintain separation between the artifact id and the version to help prevent
         merge conflicts between commits changing the GA and those changing the V.
         -->
-        <version>36.0.1.Final</version>
+        <version>36.0.1.11-bravura-11</version>
         <relativePath>../../pom.xml</relativePath>
     </parent>
+    <groupId>io.github.martinhickson</groupId>
+    <version>36.0.1.11-bravura-11</version>
 
     <artifactId>wildfly-common-ee-dependency-management</artifactId>
     <description>
@@ -29,6 +31,28 @@
     <packaging>pom</packaging>
 
     <name>WildFly: Common Dependency Management (Base Dependencies)</name>
+    <url>https://github.com/martinhickson/wildfly</url>
+    <licenses>
+        <license>
+            <name>Apache License 2.0</name>
+            <url>https://www.apache.org/licenses/LICENSE-2.0.txt</url>
+            <distribution>repo</distribution>
+        </license>
+    </licenses>
+    <scm>
+        <connection>scm:git:https://github.com/martinhickson/wildfly.git</connection>
+        <developerConnection>scm:git:https://github.com/martinhickson/wildfly.git</developerConnection>
+        <url>https://github.com/martinhickson/wildfly</url>
+        <tag>36.0.1.11-bravura-11</tag>
+    </scm>
+    <developers>
+        <developer>
+            <id>martinhickson</id>
+            <name>Martin Hickson</name>
+            <organization>Martin Hickson</organization>
+            <organizationUrl>https://github.com/martinhickson</organizationUrl>
+        </developer>
+    </developers>
 
     <dependencyManagement>
         <dependencies>
@@ -41,7 +65,7 @@
             <!-- Keep these sorted -->
 
             <dependency>
-                <groupId>${ee.maven.groupId}</groupId>
+                <groupId>io.github.martinhickson</groupId>
                 <artifactId>jipijapa-eclipselink</artifactId>
                 <version>${ee.maven.version}</version>
                 <exclusions>
@@ -52,7 +76,7 @@
                 </exclusions>
             </dependency>
             <dependency>
-                <groupId>${ee.maven.groupId}</groupId>
+                <groupId>io.github.martinhickson</groupId>
                 <artifactId>jipijapa-hibernate6</artifactId>
                 <version>${ee.maven.version}</version>
                 <exclusions>
@@ -63,7 +87,7 @@
                 </exclusions>
             </dependency>
             <dependency>
-                <groupId>${ee.maven.groupId}</groupId>
+                <groupId>io.github.martinhickson</groupId>
                 <artifactId>jipijapa-hibernatesearch</artifactId>
                 <version>${ee.maven.version}</version>
                 <exclusions>
@@ -74,7 +98,7 @@
                 </exclusions>
             </dependency>
             <dependency>
-                <groupId>${ee.maven.groupId}</groupId>
+                <groupId>io.github.martinhickson</groupId>
                 <artifactId>jipijapa-spi</artifactId>
                 <version>${ee.maven.version}</version>
                 <exclusions>
@@ -85,12 +109,12 @@
                 </exclusions>
             </dependency>
             <dependency>
-                <groupId>${ee.maven.groupId}</groupId>
+                <groupId>io.github.martinhickson</groupId>
                 <artifactId>wildfly-appclient</artifactId>
                 <version>${ee.maven.version}</version>
             </dependency>
             <dependency>
-                <groupId>${ee.maven.groupId}</groupId>
+                <groupId>io.github.martinhickson</groupId>
                 <artifactId>wildfly-batch-jberet</artifactId>
                 <version>${ee.maven.version}</version>
                 <exclusions>
@@ -101,7 +125,7 @@
                 </exclusions>
             </dependency>
             <dependency>
-                <groupId>${ee.maven.groupId}</groupId>
+                <groupId>io.github.martinhickson</groupId>
                 <artifactId>wildfly-bean-validation</artifactId>
                 <version>${ee.maven.version}</version>
                 <exclusions>
@@ -112,7 +136,7 @@
                 </exclusions>
             </dependency>
             <dependency>
-                <groupId>${ee.maven.groupId}</groupId>
+                <groupId>io.github.martinhickson</groupId>
                 <artifactId>wildfly-client-all</artifactId>
                 <version>${ee.maven.version}</version>
                 <exclusions>
@@ -123,12 +147,12 @@
                 </exclusions>
             </dependency>
             <dependency>
-                <groupId>${ee.maven.groupId}</groupId>
+                <groupId>io.github.martinhickson</groupId>
                 <artifactId>wildfly-client-properties</artifactId>
                 <version>${ee.maven.version}</version>
             </dependency>
             <dependency>
-                <groupId>${ee.maven.groupId}</groupId>
+                <groupId>io.github.martinhickson</groupId>
                 <artifactId>wildfly-clustering-common</artifactId>
                 <version>${ee.maven.version}</version>
                 <exclusions>
@@ -139,7 +163,7 @@
                 </exclusions>
             </dependency>
             <dependency>
-                <groupId>${ee.maven.groupId}</groupId>
+                <groupId>io.github.martinhickson</groupId>
                 <artifactId>wildfly-clustering-ejb-cache</artifactId>
                 <version>${ee.maven.version}</version>
                 <exclusions>
@@ -150,7 +174,7 @@
                 </exclusions>
             </dependency>
             <dependency>
-                <groupId>${ee.maven.groupId}</groupId>
+                <groupId>io.github.martinhickson</groupId>
                 <artifactId>wildfly-clustering-ejb-client</artifactId>
                 <version>${ee.maven.version}</version>
                 <exclusions>
@@ -161,7 +185,7 @@
                 </exclusions>
             </dependency>
             <dependency>
-                <groupId>${ee.maven.groupId}</groupId>
+                <groupId>io.github.martinhickson</groupId>
                 <artifactId>wildfly-clustering-ejb-extension</artifactId>
                 <version>${ee.maven.version}</version>
                 <exclusions>
@@ -172,7 +196,7 @@
                 </exclusions>
             </dependency>
             <dependency>
-                <groupId>${ee.maven.groupId}</groupId>
+                <groupId>io.github.martinhickson</groupId>
                 <artifactId>wildfly-clustering-ejb-infinispan</artifactId>
                 <version>${ee.maven.version}</version>
                 <exclusions>
@@ -183,7 +207,7 @@
                 </exclusions>
             </dependency>
             <dependency>
-                <groupId>${ee.maven.groupId}</groupId>
+                <groupId>io.github.martinhickson</groupId>
                 <artifactId>wildfly-clustering-ejb-spi</artifactId>
                 <version>${ee.maven.version}</version>
                 <exclusions>
@@ -194,7 +218,7 @@
                 </exclusions>
             </dependency>
             <dependency>
-                <groupId>${ee.maven.groupId}</groupId>
+                <groupId>io.github.martinhickson</groupId>
                 <artifactId>wildfly-clustering-el-expressly</artifactId>
                 <version>${ee.maven.version}</version>
                 <exclusions>
@@ -205,7 +229,7 @@
                 </exclusions>
             </dependency>
             <dependency>
-                <groupId>${ee.maven.groupId}</groupId>
+                <groupId>io.github.martinhickson</groupId>
                 <artifactId>wildfly-clustering-faces-api</artifactId>
                 <version>${ee.maven.version}</version>
                 <exclusions>
@@ -216,7 +240,7 @@
                 </exclusions>
             </dependency>
             <dependency>
-                <groupId>${ee.maven.groupId}</groupId>
+                <groupId>io.github.martinhickson</groupId>
                 <artifactId>wildfly-clustering-faces-mojarra</artifactId>
                 <version>${ee.maven.version}</version>
                 <exclusions>
@@ -227,7 +251,7 @@
                 </exclusions>
             </dependency>
             <dependency>
-                <groupId>${ee.maven.groupId}</groupId>
+                <groupId>io.github.martinhickson</groupId>
                 <artifactId>wildfly-clustering-infinispan-client-api</artifactId>
                 <version>${ee.maven.version}</version>
                 <exclusions>
@@ -238,7 +262,7 @@
                 </exclusions>
             </dependency>
             <dependency>
-                <groupId>${ee.maven.groupId}</groupId>
+                <groupId>io.github.martinhickson</groupId>
                 <artifactId>wildfly-clustering-infinispan-client-service</artifactId>
                 <version>${ee.maven.version}</version>
                 <exclusions>
@@ -249,7 +273,7 @@
                 </exclusions>
             </dependency>
             <dependency>
-                <groupId>${ee.maven.groupId}</groupId>
+                <groupId>io.github.martinhickson</groupId>
                 <artifactId>wildfly-clustering-infinispan-embedded-service</artifactId>
                 <version>${ee.maven.version}</version>
                 <exclusions>
@@ -260,7 +284,7 @@
                 </exclusions>
             </dependency>
             <dependency>
-                <groupId>${ee.maven.groupId}</groupId>
+                <groupId>io.github.martinhickson</groupId>
                 <artifactId>wildfly-clustering-infinispan-extension</artifactId>
                 <version>${ee.maven.version}</version>
                 <exclusions>
@@ -271,7 +295,7 @@
                 </exclusions>
             </dependency>
             <dependency>
-                <groupId>${ee.maven.groupId}</groupId>
+                <groupId>io.github.martinhickson</groupId>
                 <artifactId>wildfly-clustering-jgroups-api</artifactId>
                 <version>${ee.maven.version}</version>
                 <exclusions>
@@ -282,7 +306,7 @@
                 </exclusions>
             </dependency>
             <dependency>
-                <groupId>${ee.maven.groupId}</groupId>
+                <groupId>io.github.martinhickson</groupId>
                 <artifactId>wildfly-clustering-jgroups-extension</artifactId>
                 <version>${ee.maven.version}</version>
                 <exclusions>
@@ -293,7 +317,7 @@
                 </exclusions>
             </dependency>
             <dependency>
-                <groupId>${ee.maven.groupId}</groupId>
+                <groupId>io.github.martinhickson</groupId>
                 <artifactId>wildfly-clustering-jgroups-spi</artifactId>
                 <version>${ee.maven.version}</version>
                 <exclusions>
@@ -304,7 +328,7 @@
                 </exclusions>
             </dependency>
             <dependency>
-                <groupId>${ee.maven.groupId}</groupId>
+                <groupId>io.github.martinhickson</groupId>
                 <artifactId>wildfly-clustering-marshalling-api</artifactId>
                 <version>${ee.maven.version}</version>
                 <exclusions>
@@ -315,7 +339,7 @@
                 </exclusions>
             </dependency>
             <dependency>
-                <groupId>${ee.maven.groupId}</groupId>
+                <groupId>io.github.martinhickson</groupId>
                 <artifactId>wildfly-clustering-marshalling-jboss</artifactId>
                 <version>${ee.maven.version}</version>
                 <exclusions>
@@ -326,7 +350,7 @@
                 </exclusions>
             </dependency>
             <dependency>
-                <groupId>${ee.maven.groupId}</groupId>
+                <groupId>io.github.martinhickson</groupId>
                 <artifactId>wildfly-clustering-marshalling-protostream</artifactId>
                 <version>${ee.maven.version}</version>
                 <exclusions>
@@ -337,12 +361,12 @@
                 </exclusions>
             </dependency>
             <dependency>
-                <groupId>${ee.maven.groupId}</groupId>
+                <groupId>io.github.martinhickson</groupId>
                 <artifactId>wildfly-clustering-server-api</artifactId>
                 <version>${ee.maven.version}</version>
             </dependency>
             <dependency>
-                <groupId>${ee.maven.groupId}</groupId>
+                <groupId>io.github.martinhickson</groupId>
                 <artifactId>wildfly-clustering-server-extension</artifactId>
                 <version>${ee.maven.version}</version>
                 <exclusions>
@@ -353,7 +377,7 @@
                 </exclusions>
             </dependency>
             <dependency>
-                <groupId>${ee.maven.groupId}</groupId>
+                <groupId>io.github.martinhickson</groupId>
                 <artifactId>wildfly-clustering-server-service</artifactId>
                 <version>${ee.maven.version}</version>
                 <exclusions>
@@ -364,7 +388,7 @@
                 </exclusions>
             </dependency>
             <dependency>
-                <groupId>${ee.maven.groupId}</groupId>
+                <groupId>io.github.martinhickson</groupId>
                 <artifactId>wildfly-clustering-service</artifactId>
                 <version>${ee.maven.version}</version>
                 <exclusions>
@@ -375,7 +399,7 @@
                 </exclusions>
             </dependency>
             <dependency>
-                <groupId>${ee.maven.groupId}</groupId>
+                <groupId>io.github.martinhickson</groupId>
                 <artifactId>wildfly-clustering-singleton-api</artifactId>
                 <version>${ee.maven.version}</version>
                 <exclusions>
@@ -386,7 +410,7 @@
                 </exclusions>
             </dependency>
             <dependency>
-                <groupId>${ee.maven.groupId}</groupId>
+                <groupId>io.github.martinhickson</groupId>
                 <artifactId>wildfly-clustering-singleton-compat</artifactId>
                 <version>${ee.maven.version}</version>
                 <exclusions>
@@ -397,7 +421,7 @@
                 </exclusions>
             </dependency>
             <dependency>
-                <groupId>${ee.maven.groupId}</groupId>
+                <groupId>io.github.martinhickson</groupId>
                 <artifactId>wildfly-clustering-singleton-extension</artifactId>
                 <version>${ee.maven.version}</version>
                 <exclusions>
@@ -408,7 +432,7 @@
                 </exclusions>
             </dependency>
             <dependency>
-                <groupId>${ee.maven.groupId}</groupId>
+                <groupId>io.github.martinhickson</groupId>
                 <artifactId>wildfly-clustering-singleton-server</artifactId>
                 <version>${ee.maven.version}</version>
                 <exclusions>
@@ -419,7 +443,7 @@
                 </exclusions>
             </dependency>
             <dependency>
-                <groupId>${ee.maven.groupId}</groupId>
+                <groupId>io.github.martinhickson</groupId>
                 <artifactId>wildfly-clustering-web-api</artifactId>
                 <version>${ee.maven.version}</version>
                 <exclusions>
@@ -430,7 +454,7 @@
                 </exclusions>
             </dependency>
             <dependency>
-                <groupId>${ee.maven.groupId}</groupId>
+                <groupId>io.github.martinhickson</groupId>
                 <artifactId>wildfly-clustering-web-container</artifactId>
                 <version>${ee.maven.version}</version>
                 <exclusions>
@@ -441,7 +465,7 @@
                 </exclusions>
             </dependency>
             <dependency>
-                <groupId>${ee.maven.groupId}</groupId>
+                <groupId>io.github.martinhickson</groupId>
                 <artifactId>wildfly-clustering-web-extension</artifactId>
                 <version>${ee.maven.version}</version>
                 <exclusions>
@@ -452,7 +476,7 @@
                 </exclusions>
             </dependency>
             <dependency>
-                <groupId>${ee.maven.groupId}</groupId>
+                <groupId>io.github.martinhickson</groupId>
                 <artifactId>wildfly-clustering-web-service</artifactId>
                 <version>${ee.maven.version}</version>
                 <exclusions>
@@ -463,7 +487,7 @@
                 </exclusions>
             </dependency>
             <dependency>
-                <groupId>${ee.maven.groupId}</groupId>
+                <groupId>io.github.martinhickson</groupId>
                 <artifactId>wildfly-clustering-web-undertow</artifactId>
                 <version>${ee.maven.version}</version>
                 <exclusions>
@@ -474,7 +498,7 @@
                 </exclusions>
             </dependency>
             <dependency>
-                <groupId>${ee.maven.groupId}</groupId>
+                <groupId>io.github.martinhickson</groupId>
                 <artifactId>wildfly-clustering-weld-core</artifactId>
                 <version>${ee.maven.version}</version>
                 <exclusions>
@@ -485,7 +509,7 @@
                 </exclusions>
             </dependency>
             <dependency>
-                <groupId>${ee.maven.groupId}</groupId>
+                <groupId>io.github.martinhickson</groupId>
                 <artifactId>wildfly-clustering-weld-ejb</artifactId>
                 <version>${ee.maven.version}</version>
                 <exclusions>
@@ -496,7 +520,7 @@
                 </exclusions>
             </dependency>
             <dependency>
-                <groupId>${ee.maven.groupId}</groupId>
+                <groupId>io.github.martinhickson</groupId>
                 <artifactId>wildfly-clustering-weld-web</artifactId>
                 <version>${ee.maven.version}</version>
                 <exclusions>
@@ -507,7 +531,7 @@
                 </exclusions>
             </dependency>
             <dependency>
-                <groupId>${ee.maven.groupId}</groupId>
+                <groupId>io.github.martinhickson</groupId>
                 <artifactId>wildfly-concurrency-impl-30</artifactId>
                 <version>${ee.maven.version}</version>
                 <exclusions>
@@ -518,7 +542,7 @@
                 </exclusions>
             </dependency>
             <dependency>
-                <groupId>${ee.maven.groupId}</groupId>
+                <groupId>io.github.martinhickson</groupId>
                 <artifactId>wildfly-concurrency-spi</artifactId>
                 <version>${ee.maven.version}</version>
                 <exclusions>
@@ -529,7 +553,7 @@
                 </exclusions>
             </dependency>
             <dependency>
-                <groupId>${ee.maven.groupId}</groupId>
+                <groupId>io.github.martinhickson</groupId>
                 <artifactId>wildfly-connector</artifactId>
                 <version>${ee.maven.version}</version>
                 <exclusions>
@@ -540,7 +564,7 @@
                 </exclusions>
             </dependency>
             <dependency>
-                <groupId>${ee.maven.groupId}</groupId>
+                <groupId>io.github.martinhickson</groupId>
                 <artifactId>wildfly-datasources-agroal</artifactId>
                 <version>${ee.maven.version}</version>
                 <exclusions>
@@ -551,7 +575,7 @@
                 </exclusions>
             </dependency>
             <dependency>
-                <groupId>${ee.maven.groupId}</groupId>
+                <groupId>io.github.martinhickson</groupId>
                 <artifactId>wildfly-jakarta-data</artifactId>
                 <version>${ee.maven.version}</version>
                 <exclusions>
@@ -562,7 +586,7 @@
                 </exclusions>
             </dependency>
             <dependency>
-                <groupId>${ee.maven.groupId}</groupId>
+                <groupId>io.github.martinhickson</groupId>
                 <artifactId>wildfly-ee</artifactId>
                 <version>${ee.maven.version}</version>
                 <exclusions>
@@ -573,7 +597,7 @@
                 </exclusions>
             </dependency>
             <dependency>
-                <groupId>${ee.maven.groupId}</groupId>
+                <groupId>io.github.martinhickson</groupId>
                 <artifactId>wildfly-ee-security</artifactId>
                 <version>${ee.maven.version}</version>
                 <exclusions>
@@ -584,7 +608,7 @@
                 </exclusions>
             </dependency>
             <dependency>
-                <groupId>${ee.maven.groupId}</groupId>
+                <groupId>io.github.martinhickson</groupId>
                 <artifactId>wildfly-ejb3</artifactId>
                 <version>${ee.maven.version}</version>
                 <exclusions>
@@ -595,7 +619,7 @@
                 </exclusions>
             </dependency>
             <dependency>
-                <groupId>${ee.maven.groupId}</groupId>
+                <groupId>io.github.martinhickson</groupId>
                 <artifactId>wildfly-elytron-oidc-client-subsystem</artifactId>
                 <version>${ee.maven.version}</version>
                 <exclusions>
@@ -606,12 +630,12 @@
                 </exclusions>
             </dependency>
             <dependency>
-                <groupId>${ee.maven.groupId}</groupId>
+                <groupId>io.github.martinhickson</groupId>
                 <artifactId>wildfly-health</artifactId>
                 <version>${ee.maven.version}</version>
             </dependency>
             <dependency>
-                <groupId>${ee.maven.groupId}</groupId>
+                <groupId>io.github.martinhickson</groupId>
                 <artifactId>wildfly-iiop-openjdk</artifactId>
                 <version>${ee.maven.version}</version>
                 <exclusions>
@@ -622,7 +646,7 @@
                 </exclusions>
             </dependency>
             <dependency>
-                <groupId>${ee.maven.groupId}</groupId>
+                <groupId>io.github.martinhickson</groupId>
                 <artifactId>wildfly-jaxrs</artifactId>
                 <version>${ee.maven.version}</version>
                 <exclusions>
@@ -633,12 +657,12 @@
                 </exclusions>
             </dependency>
             <dependency>
-                <groupId>${ee.maven.groupId}</groupId>
+                <groupId>io.github.martinhickson</groupId>
                 <artifactId>wildfly-jdr</artifactId>
                 <version>${ee.maven.version}</version>
             </dependency>
             <dependency>
-                <groupId>${ee.maven.groupId}</groupId>
+                <groupId>io.github.martinhickson</groupId>
                 <artifactId>wildfly-jpa</artifactId>
                 <version>${ee.maven.version}</version>
                 <exclusions>
@@ -649,7 +673,7 @@
                 </exclusions>
             </dependency>
             <dependency>
-                <groupId>${ee.maven.groupId}</groupId>
+                <groupId>io.github.martinhickson</groupId>
                 <artifactId>wildfly-jsf</artifactId>
                 <version>${ee.maven.version}</version>
                 <exclusions>
@@ -660,7 +684,7 @@
                 </exclusions>
             </dependency>
             <dependency>
-                <groupId>${ee.maven.groupId}</groupId>
+                <groupId>io.github.martinhickson</groupId>
                 <artifactId>wildfly-jsf-injection</artifactId>
                 <version>${ee.maven.version}</version>
                 <exclusions>
@@ -671,17 +695,17 @@
                 </exclusions>
             </dependency>
             <dependency>
-                <groupId>${ee.maven.groupId}</groupId>
+                <groupId>io.github.martinhickson</groupId>
                 <artifactId>wildfly-jsr77</artifactId>
                 <version>${ee.maven.version}</version>
             </dependency>
             <dependency>
-                <groupId>${ee.maven.groupId}</groupId>
+                <groupId>io.github.martinhickson</groupId>
                 <artifactId>wildfly-keycloak</artifactId>
                 <version>${ee.maven.version}</version>
             </dependency>
             <dependency>
-                <groupId>${ee.maven.groupId}</groupId>
+                <groupId>io.github.martinhickson</groupId>
                 <artifactId>wildfly-mail</artifactId>
                 <version>${ee.maven.version}</version>
                 <exclusions>
@@ -692,7 +716,7 @@
                 </exclusions>
             </dependency>
             <dependency>
-                <groupId>${ee.maven.groupId}</groupId>
+                <groupId>io.github.martinhickson</groupId>
                 <artifactId>wildfly-messaging-activemq-injection</artifactId>
                 <version>${ee.maven.version}</version>
                 <exclusions>
@@ -703,7 +727,7 @@
                 </exclusions>
             </dependency>
             <dependency>
-                <groupId>${ee.maven.groupId}</groupId>
+                <groupId>io.github.martinhickson</groupId>
                 <artifactId>wildfly-messaging-activemq-subsystem</artifactId>
                 <version>${ee.maven.version}</version>
                 <exclusions>
@@ -714,17 +738,17 @@
                 </exclusions>
             </dependency>
             <dependency>
-                <groupId>${ee.maven.groupId}</groupId>
+                <groupId>io.github.martinhickson</groupId>
                 <artifactId>wildfly-metrics</artifactId>
                 <version>${ee.maven.version}</version>
             </dependency>
             <dependency>
-                <groupId>${ee.maven.groupId}</groupId>
+                <groupId>io.github.martinhickson</groupId>
                 <artifactId>wildfly-mod_cluster-extension</artifactId>
                 <version>${ee.maven.version}</version>
             </dependency>
             <dependency>
-                <groupId>${ee.maven.groupId}</groupId>
+                <groupId>io.github.martinhickson</groupId>
                 <artifactId>wildfly-mod_cluster-undertow</artifactId>
                 <version>${ee.maven.version}</version>
                 <exclusions>
@@ -735,7 +759,7 @@
                 </exclusions>
             </dependency>
             <dependency>
-                <groupId>${ee.maven.groupId}</groupId>
+                <groupId>io.github.martinhickson</groupId>
                 <artifactId>wildfly-naming</artifactId>
                 <version>${ee.maven.version}</version>
                 <exclusions>
@@ -746,7 +770,7 @@
                 </exclusions>
             </dependency>
             <dependency>
-                <groupId>${ee.maven.groupId}</groupId>
+                <groupId>io.github.martinhickson</groupId>
                 <artifactId>wildfly-picketlink</artifactId>
                 <version>${ee.maven.version}</version>
                 <exclusions>
@@ -757,12 +781,12 @@
                 </exclusions>
             </dependency>
             <dependency>
-                <groupId>${ee.maven.groupId}</groupId>
+                <groupId>io.github.martinhickson</groupId>
                 <artifactId>wildfly-pojo</artifactId>
                 <version>${ee.maven.version}</version>
             </dependency>
             <dependency>
-                <groupId>${ee.maven.groupId}</groupId>
+                <groupId>io.github.martinhickson</groupId>
                 <artifactId>wildfly-rts</artifactId>
                 <version>${ee.maven.version}</version>
                 <exclusions>
@@ -773,12 +797,12 @@
                 </exclusions>
             </dependency>
             <dependency>
-                <groupId>${ee.maven.groupId}</groupId>
+                <groupId>io.github.martinhickson</groupId>
                 <artifactId>wildfly-sar</artifactId>
                 <version>${ee.maven.version}</version>
             </dependency>
             <dependency>
-                <groupId>${ee.maven.groupId}</groupId>
+                <groupId>io.github.martinhickson</groupId>
                 <artifactId>wildfly-security</artifactId>
                 <version>${ee.maven.version}</version>
                 <exclusions>
@@ -789,12 +813,12 @@
                 </exclusions>
             </dependency>
             <dependency>
-                <groupId>${ee.maven.groupId}</groupId>
+                <groupId>io.github.martinhickson</groupId>
                 <artifactId>wildfly-system-jmx</artifactId>
                 <version>${ee.maven.version}</version>
             </dependency>
             <dependency>
-                <groupId>${ee.maven.groupId}</groupId>
+                <groupId>io.github.martinhickson</groupId>
                 <artifactId>wildfly-transactions</artifactId>
                 <version>${ee.maven.version}</version>
                 <exclusions>
@@ -805,7 +829,7 @@
                 </exclusions>
             </dependency>
             <dependency>
-                <groupId>${ee.maven.groupId}</groupId>
+                <groupId>io.github.martinhickson</groupId>
                 <artifactId>wildfly-undertow</artifactId>
                 <version>${ee.maven.version}</version>
                 <exclusions>
@@ -816,7 +840,7 @@
                 </exclusions>
             </dependency>
             <dependency>
-                <groupId>${ee.maven.groupId}</groupId>
+                <groupId>io.github.martinhickson</groupId>
                 <artifactId>wildfly-web-common</artifactId>
                 <version>${ee.maven.version}</version>
                 <exclusions>
@@ -827,7 +851,7 @@
                 </exclusions>
             </dependency>
             <dependency>
-                <groupId>${ee.maven.groupId}</groupId>
+                <groupId>io.github.martinhickson</groupId>
                 <artifactId>wildfly-webservices-opensaml-sysconfig</artifactId>
                 <version>${ee.maven.version}</version>
                 <exclusions>
@@ -838,7 +862,7 @@
                 </exclusions>
             </dependency>
             <dependency>
-                <groupId>${ee.maven.groupId}</groupId>
+                <groupId>io.github.martinhickson</groupId>
                 <artifactId>wildfly-webservices-server-integration</artifactId>
                 <version>${ee.maven.version}</version>
                 <exclusions>
@@ -849,7 +873,7 @@
                 </exclusions>
             </dependency>
             <dependency>
-                <groupId>${ee.maven.groupId}</groupId>
+                <groupId>io.github.martinhickson</groupId>
                 <artifactId>wildfly-weld-bean-validation</artifactId>
                 <version>${ee.maven.version}</version>
                 <exclusions>
@@ -860,7 +884,7 @@
                 </exclusions>
             </dependency>
             <dependency>
-                <groupId>${ee.maven.groupId}</groupId>
+                <groupId>io.github.martinhickson</groupId>
                 <artifactId>wildfly-weld-common</artifactId>
                 <version>${ee.maven.version}</version>
                 <exclusions>
@@ -871,7 +895,7 @@
                 </exclusions>
             </dependency>
             <dependency>
-                <groupId>${ee.maven.groupId}</groupId>
+                <groupId>io.github.martinhickson</groupId>
                 <artifactId>wildfly-weld-ejb</artifactId>
                 <version>${ee.maven.version}</version>
                 <exclusions>
@@ -882,7 +906,7 @@
                 </exclusions>
             </dependency>
             <dependency>
-                <groupId>${ee.maven.groupId}</groupId>
+                <groupId>io.github.martinhickson</groupId>
                 <artifactId>wildfly-weld</artifactId>
                 <version>${ee.maven.version}</version>
                 <exclusions>
@@ -893,7 +917,7 @@
                 </exclusions>
             </dependency>
             <dependency>
-                <groupId>${ee.maven.groupId}</groupId>
+                <groupId>io.github.martinhickson</groupId>
                 <artifactId>wildfly-weld-jpa</artifactId>
                 <version>${ee.maven.version}</version>
                 <exclusions>
@@ -904,7 +928,7 @@
                 </exclusions>
             </dependency>
             <dependency>
-                <groupId>${ee.maven.groupId}</groupId>
+                <groupId>io.github.martinhickson</groupId>
                 <artifactId>wildfly-weld-spi</artifactId>
                 <version>${ee.maven.version}</version>
                 <exclusions>
@@ -915,7 +939,7 @@
                 </exclusions>
             </dependency>
             <dependency>
-                <groupId>${ee.maven.groupId}</groupId>
+                <groupId>io.github.martinhickson</groupId>
                 <artifactId>wildfly-weld-transactions</artifactId>
                 <version>${ee.maven.version}</version>
                 <exclusions>
@@ -926,7 +950,7 @@
                 </exclusions>
             </dependency>
             <dependency>
-                <groupId>${ee.maven.groupId}</groupId>
+                <groupId>io.github.martinhickson</groupId>
                 <artifactId>wildfly-weld-webservices</artifactId>
                 <version>${ee.maven.version}</version>
                 <exclusions>
@@ -937,7 +961,7 @@
                 </exclusions>
             </dependency>
             <dependency>
-                <groupId>${ee.maven.groupId}</groupId>
+                <groupId>io.github.martinhickson</groupId>
                 <artifactId>wildfly-xts</artifactId>
                 <version>${ee.maven.version}</version>
                 <exclusions>

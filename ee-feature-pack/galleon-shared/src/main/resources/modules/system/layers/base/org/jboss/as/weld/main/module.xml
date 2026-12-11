@@ -16,7 +16,7 @@
     </exports>
 
     <resources>
-        <artifact name="${org.wildfly:wildfly-weld}"/>
+        <artifact name="${io.github.martinhickson:wildfly-weld}"/>
     </resources>
 
     <dependencies>

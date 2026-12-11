@@ -11,13 +11,13 @@
     <modelVersion>4.0.0</modelVersion>
 
     <parent>
-        <groupId>org.wildfly</groupId>
+        <groupId>io.github.martinhickson</groupId>
         <artifactId>wildfly-feature-pack-parent</artifactId>
         <!--
         Maintain separation between the artifact id and the version to help prevent
         merge conflicts between commits changing the GA and those changing the V.
         -->
-        <version>36.0.1.Final</version>
+        <version>36.0.1.11-bravura-11</version>
     </parent>
 
     <artifactId>wildfly-feature-pack-galleon-shared</artifactId>
@@ -513,7 +513,7 @@
         </dependency>
 
         <dependency>
-            <groupId>${full.maven.groupId}</groupId>
+            <groupId>io.github.martinhickson</groupId>
             <artifactId>wildfly-microprofile-config-smallrye</artifactId>
             <exclusions>
                 <exclusion>
@@ -524,7 +524,7 @@
         </dependency>
 
         <dependency>
-            <groupId>${full.maven.groupId}</groupId>
+            <groupId>io.github.martinhickson</groupId>
             <artifactId>wildfly-microprofile-metrics-smallrye</artifactId>
             <exclusions>
                 <exclusion>
@@ -534,90 +534,90 @@
             </exclusions>
         </dependency>
 
-        <dependency><groupId>${full.maven.groupId}</groupId><artifactId>wildfly-micrometer</artifactId></dependency>
-        <dependency><groupId>${full.maven.groupId}</groupId><artifactId>wildfly-micrometer-deployment</artifactId></dependency>
+        <dependency><groupId>io.github.martinhickson</groupId><artifactId>wildfly-micrometer</artifactId></dependency>
+        <dependency><groupId>io.github.martinhickson</groupId><artifactId>wildfly-micrometer-deployment</artifactId></dependency>
 
         <dependency>
-            <groupId>${full.maven.groupId}</groupId>
+            <groupId>io.github.martinhickson</groupId>
             <artifactId>wildfly-microprofile-fault-tolerance-smallrye-deployment</artifactId>
         </dependency>
         <dependency>
-            <groupId>${full.maven.groupId}</groupId>
+            <groupId>io.github.martinhickson</groupId>
             <artifactId>wildfly-microprofile-fault-tolerance-smallrye-extension</artifactId>
         </dependency>
 
         <dependency>
-            <groupId>${full.maven.groupId}</groupId>
+            <groupId>io.github.martinhickson</groupId>
             <artifactId>wildfly-microprofile-health-smallrye</artifactId>
         </dependency>
 
         <dependency>
-            <groupId>${full.maven.groupId}</groupId>
+            <groupId>io.github.martinhickson</groupId>
             <artifactId>wildfly-microprofile-jwt-smallrye</artifactId>
         </dependency>
 
         <dependency>
-            <groupId>${full.maven.groupId}</groupId>
+            <groupId>io.github.martinhickson</groupId>
             <artifactId>wildfly-microprofile-lra-coordinator</artifactId>
         </dependency>
         <dependency>
-            <groupId>${full.maven.groupId}</groupId>
+            <groupId>io.github.martinhickson</groupId>
             <artifactId>wildfly-microprofile-lra-participant</artifactId>
         </dependency>
 
         <dependency>
-            <groupId>${full.maven.groupId}</groupId>
+            <groupId>io.github.martinhickson</groupId>
             <artifactId>wildfly-microprofile-openapi-smallrye</artifactId>
         </dependency>
 
-        <dependency><groupId>${full.maven.groupId}</groupId><artifactId>wildfly-opentelemetry</artifactId></dependency>
-        <dependency><groupId>${full.maven.groupId}</groupId><artifactId>wildfly-opentelemetry-api</artifactId></dependency>
+        <dependency><groupId>io.github.martinhickson</groupId><artifactId>wildfly-opentelemetry</artifactId></dependency>
+        <dependency><groupId>io.github.martinhickson</groupId><artifactId>wildfly-opentelemetry-api</artifactId></dependency>
 
         <dependency>
-            <groupId>${full.maven.groupId}</groupId>
+            <groupId>io.github.martinhickson</groupId>
             <artifactId>wildfly-microprofile-opentracing-extension</artifactId>
         </dependency>
 
         <dependency>
-            <groupId>${full.maven.groupId}</groupId>
+            <groupId>io.github.martinhickson</groupId>
             <artifactId>wildfly-microprofile-reactive-messaging</artifactId>
         </dependency>
 
         <dependency>
-            <groupId>${full.maven.groupId}</groupId>
+            <groupId>io.github.martinhickson</groupId>
             <artifactId>wildfly-microprofile-reactive-messaging-amqp</artifactId>
         </dependency>
 
         <dependency>
-            <groupId>${full.maven.groupId}</groupId>
+            <groupId>io.github.martinhickson</groupId>
             <artifactId>wildfly-microprofile-reactive-messaging-common</artifactId>
         </dependency>
 
         <dependency>
-            <groupId>${full.maven.groupId}</groupId>
+            <groupId>io.github.martinhickson</groupId>
             <artifactId>wildfly-microprofile-reactive-messaging-config</artifactId>
         </dependency>
 
         <dependency>
-            <groupId>${full.maven.groupId}</groupId>
+            <groupId>io.github.martinhickson</groupId>
             <artifactId>wildfly-microprofile-reactive-messaging-kafka</artifactId>
         </dependency>
 
         <dependency>
-            <groupId>${full.maven.groupId}</groupId>
+            <groupId>io.github.martinhickson</groupId>
             <artifactId>wildfly-microprofile-reactive-streams-operators</artifactId>
         </dependency>
         <dependency>
-            <groupId>${full.maven.groupId}</groupId>
+            <groupId>io.github.martinhickson</groupId>
             <artifactId>wildfly-microprofile-reactive-streams-operators-cdi-provider</artifactId>
         </dependency>
 
         <dependency>
-            <groupId>${full.maven.groupId}</groupId>
+            <groupId>io.github.martinhickson</groupId>
             <artifactId>wildfly-microprofile-telemetry</artifactId>
         </dependency>
         <dependency>
-            <groupId>${full.maven.groupId}</groupId>
+            <groupId>io.github.martinhickson</groupId>
             <artifactId>wildfly-microprofile-telemetry-cdi-provider</artifactId>
         </dependency>
     </dependencies>

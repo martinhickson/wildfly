@@ -12,7 +12,7 @@
     </properties>
 
     <resources>
-        <artifact name="${org.wildfly:wildfly-clustering-ejb-extension}"/>
+        <artifact name="${io.github.martinhickson:wildfly-clustering-ejb-extension}"/>
     </resources>
 
     <dependencies>

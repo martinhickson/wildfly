@@ -15,7 +15,7 @@
         Maintain separation between the artifact id and the version to help prevent
         merge conflicts between commits changing the GA and those changing the V.
         -->
-        <version>36.0.1.Final</version>
+        <version>36.0.1.11-bravura-11</version>
     </parent>
 
     <artifactId>wildfly-server-ee</artifactId>
@@ -29,19 +29,19 @@
 
         <!-- depend on client BOM builders to ensure such BOMs are built before this builder runs -->
         <dependency>
-            <groupId>${project.groupId}</groupId>
+            <groupId>org.wildfly.bom.builder</groupId>
             <artifactId>wildfly-ejb-client-bom-builder</artifactId>
             <version>${project.version}</version>
             <type>pom</type>
         </dependency>
         <dependency>
-            <groupId>${project.groupId}</groupId>
+            <groupId>org.wildfly.bom.builder</groupId>
             <artifactId>wildfly-jaxws-client-bom-builder</artifactId>
             <version>${project.version}</version>
             <type>pom</type>
         </dependency>
         <dependency>
-            <groupId>${project.groupId}</groupId>
+            <groupId>org.wildfly.bom.builder</groupId>
             <artifactId>wildfly-jms-client-bom-builder</artifactId>
             <version>${project.version}</version>
             <type>pom</type>
@@ -404,7 +404,7 @@
                                 <artifactId>wildfly-common</artifactId>
                             </dependency>
                             <dependency>
-                                <groupId>org.wildfly</groupId>
+                                <groupId>io.github.martinhickson</groupId>
                                 <artifactId>wildfly-clustering-singleton-api</artifactId>
                             </dependency>
                             <!-- other JBoss APIs to include -->

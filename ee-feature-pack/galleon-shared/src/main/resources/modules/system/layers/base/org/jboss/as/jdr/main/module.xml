@@ -19,7 +19,7 @@
     </exports>
 
     <resources>
-        <artifact name="${org.wildfly:wildfly-jdr}"/>
+        <artifact name="${io.github.martinhickson:wildfly-jdr}"/>
         <resource-root path="resources"/>
     </resources>
 

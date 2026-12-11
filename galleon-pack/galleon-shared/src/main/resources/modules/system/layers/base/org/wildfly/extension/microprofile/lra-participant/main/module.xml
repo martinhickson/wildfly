@@ -10,7 +10,7 @@
   </properties>
 
   <resources>
-    <artifact name="${org.wildfly:wildfly-microprofile-lra-participant}"/>
+    <artifact name="${io.github.martinhickson:wildfly-microprofile-lra-participant}"/>
   </resources>
 
   <dependencies>

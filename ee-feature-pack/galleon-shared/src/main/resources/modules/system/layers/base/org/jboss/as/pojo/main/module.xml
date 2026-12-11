@@ -16,7 +16,7 @@
     </exports>
 
     <resources>
-        <artifact name="${org.wildfly:wildfly-pojo}"/>
+        <artifact name="${io.github.martinhickson:wildfly-pojo}"/>
     </resources>
 
     <dependencies>

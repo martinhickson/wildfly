@@ -16,7 +16,7 @@
     </exports>
 
     <resources>
-        <artifact name="${org.wildfly:wildfly-clustering-jgroups-extension}"/>
+        <artifact name="${io.github.martinhickson:wildfly-clustering-jgroups-extension}"/>
     </resources>
 
     <dependencies>

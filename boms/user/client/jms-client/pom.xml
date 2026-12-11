@@ -15,7 +15,7 @@
         Maintain separation between the artifact id and the version to help prevent
         merge conflicts between commits changing the GA and those changing the V.
         -->
-        <version>36.0.1.Final</version>
+        <version>36.0.1.11-bravura-11</version>
     </parent>
 
     <artifactId>wildfly-jms-client-bom-builder</artifactId>
@@ -31,7 +31,7 @@
     <dependencyManagement>
         <dependencies>
             <dependency>
-                <groupId>org.wildfly</groupId>
+                <groupId>io.github.martinhickson</groupId>
                 <artifactId>wildfly-standard-ee-bom</artifactId>
                 <version>${ee.maven.version}</version>
                 <type>pom</type>
@@ -42,7 +42,7 @@
 
     <dependencies>
         <dependency>
-            <groupId>org.wildfly</groupId>
+            <groupId>io.github.martinhickson</groupId>
             <artifactId>wildfly-ee-galleon-pack</artifactId>
             <version>${ee.maven.version}</version>
             <type>pom</type>
@@ -129,7 +129,7 @@
                                 </dependency>
                                 <!-- provides the jms client properties -->
                                 <dependency>
-                                    <groupId>org.wildfly</groupId>
+                                    <groupId>io.github.martinhickson</groupId>
                                     <artifactId>wildfly-client-properties</artifactId>
                                 </dependency>
                             </includeDependencies>

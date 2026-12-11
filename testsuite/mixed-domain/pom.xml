@@ -10,13 +10,13 @@
     <modelVersion>4.0.0</modelVersion>
 
     <parent>
-        <groupId>org.wildfly</groupId>
+        <groupId>io.github.martinhickson</groupId>
         <artifactId>wildfly-testsuite</artifactId>
         <!--
         Maintain separation between the artifact id and the version to help prevent
         merge conflicts between commits changing the GA and those changing the V.
         -->
-        <version>36.0.1.Final</version>
+        <version>36.0.1.11-bravura-11</version>
     </parent>
 
     <artifactId>wildfly-testsuite-integration-mixed-domain</artifactId>
@@ -57,17 +57,17 @@
             <scope>test</scope>
         </dependency>
         <dependency>
-            <groupId>org.wildfly.core</groupId>
+            <groupId>io.github.martinhickson</groupId>
             <artifactId>wildfly-model-test</artifactId>
             <scope>test</scope>
         </dependency>
         <dependency>
-            <groupId>org.wildfly.core</groupId>
+            <groupId>io.github.martinhickson</groupId>
             <artifactId>wildfly-network</artifactId>
             <scope>test</scope>
         </dependency>
         <dependency>
-            <groupId>org.wildfly.core</groupId>
+            <groupId>io.github.martinhickson</groupId>
             <artifactId>wildfly-core-testsuite-shared</artifactId>
             <exclusions>
                 <exclusion>
@@ -78,7 +78,7 @@
             <scope>test</scope>
         </dependency>
         <dependency>
-            <groupId>org.wildfly</groupId>
+            <groupId>io.github.martinhickson</groupId>
             <artifactId>wildfly-testsuite-shared</artifactId>
             <exclusions>
                 <exclusion>
@@ -103,7 +103,7 @@
             <scope>test</scope>
         </dependency>
         <dependency>
-            <groupId>org.wildfly.core</groupId>
+            <groupId>io.github.martinhickson</groupId>
             <artifactId>wildfly-process-controller</artifactId>
             <scope>test</scope>
         </dependency>
@@ -193,7 +193,7 @@
         </dependency>
 
         <dependency>
-            <groupId>org.wildfly.core</groupId>
+            <groupId>io.github.martinhickson</groupId>
             <artifactId>wildfly-patching</artifactId>
             <scope>test</scope>
         </dependency>
@@ -267,7 +267,7 @@
                                 <feature-packs>
                                     <feature-pack>
                                         <transitive>true</transitive>
-                                        <groupId>${ee.maven.groupId}</groupId>
+                                        <groupId>io.github.martinhickson</groupId>
                                         <artifactId>wildfly-ee-galleon-pack</artifactId>
                                         <version>${ee.maven.version}</version>
                                         <included-packages>
@@ -275,7 +275,7 @@
                                         </included-packages>
                                     </feature-pack>
                                     <feature-pack>
-                                        <groupId>${full.maven.groupId}</groupId>
+                                        <groupId>io.github.martinhickson</groupId>
                                         <artifactId>wildfly-galleon-pack</artifactId>
                                         <version>${full.maven.version}</version>
                                         <included-packages>
@@ -362,7 +362,7 @@
                                     <overwrite-provisioned-server>true</overwrite-provisioned-server>
                                     <feature-packs>
                                         <feature-pack>
-                                            <groupId>${ee.maven.groupId}</groupId>
+                                            <groupId>io.github.martinhickson</groupId>
                                             <artifactId>wildfly-ee-galleon-pack</artifactId>
                                             <version>${ee.maven.version}</version>
                                             <included-packages>

@@ -10,13 +10,13 @@
     <modelVersion>4.0.0</modelVersion>
 
     <parent>
-        <groupId>org.wildfly</groupId>
+        <groupId>io.github.martinhickson</groupId>
         <artifactId>wildfly-preview-parent</artifactId>
         <!--
         Maintain separation between the artifact id and the version to help prevent
         merge conflicts between commits changing the GA and those changing the V.
         -->
-        <version>36.0.1.Final</version>
+        <version>36.0.1.11-bravura-11</version>
     </parent>
 
     <artifactId>wildfly-preview-build</artifactId>
@@ -26,13 +26,13 @@
 
     <dependencies>
         <dependency>
-            <groupId>${project.groupId}</groupId>
+            <groupId>io.github.martinhickson</groupId>
             <artifactId>wildfly-preview-feature-pack</artifactId>
             <type>pom</type>
             <scope>provided</scope>
         </dependency>
         <dependency>
-            <groupId>${project.groupId}</groupId>
+            <groupId>io.github.martinhickson</groupId>
             <artifactId>wildfly-preview-feature-pack</artifactId>
             <type>zip</type>
             <exclusions>
@@ -43,7 +43,7 @@
             </exclusions>
         </dependency>
         <dependency>
-            <groupId>${channels.maven.groupId}</groupId>
+            <groupId>org.wildfly.channels</groupId>
             <artifactId>wildfly-preview</artifactId>
             <type>yaml</type>
             <classifier>manifest</classifier>
@@ -78,7 +78,7 @@
                             <overwrite-provisioned-server>true</overwrite-provisioned-server>
                             <feature-packs>
                                 <feature-pack>
-                                    <groupId>${project.groupId}</groupId>
+                                    <groupId>io.github.martinhickson</groupId>
                                     <artifactId>wildfly-preview-feature-pack</artifactId>
                                     <version>${project.version}</version>
                                     <included-packages>

@@ -13,7 +13,7 @@
     3) jboss-modules.jar must exist
     4) standalone/configuration/standalone.xml must exist
     5) modules/system/layers/base/org/jboss/as/product/${preview.dist.product.slot}/module.xml exists
-    6) the module.xml above contains to 'org.wildfly:wildfly-preview-feature-pack-product-conf'
+    6) the module.xml above contains to 'io.github.martinhickson:wildfly-preview-feature-pack-product-conf'
     7) the .galleon dir exists
     8) no .galleon/history dir exists
 -->
@@ -32,7 +32,7 @@
     </file>
     <file>
       <location>target/${server.output.dir.prefix}-${server.output.dir.version}/modules/system/layers/base/org/jboss/as/product/${full.dist.product.slot}/module.xml</location>
-      <contains>org.wildfly:wildfly-feature-pack-product-conf</contains>
+      <contains>io.github.martinhickson:wildfly-feature-pack-product-conf</contains>
     </file>
     <file>
       <location>target/${server.output.dir.prefix}-${server.output.dir.version}/jboss-modules.jar</location>

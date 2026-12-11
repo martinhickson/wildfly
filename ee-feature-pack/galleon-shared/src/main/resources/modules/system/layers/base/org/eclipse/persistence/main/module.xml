@@ -12,7 +12,7 @@
     </properties>
 
     <resources>
-        <artifact name="${org.wildfly:jipijapa-eclipselink}"/>
+        <artifact name="${io.github.martinhickson:jipijapa-eclipselink}"/>
     </resources>
 
     <dependencies>

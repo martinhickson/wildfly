@@ -12,7 +12,7 @@
     </exports>
 
     <resources>
-        <artifact name="${org.wildfly:wildfly-system-jmx}"/>
+        <artifact name="${io.github.martinhickson:wildfly-system-jmx}"/>
     </resources>
 
     <dependencies>

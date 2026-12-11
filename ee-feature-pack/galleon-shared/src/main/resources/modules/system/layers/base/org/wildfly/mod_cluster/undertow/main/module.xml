@@ -12,7 +12,7 @@
     </properties>
 
     <resources>
-        <artifact name="${org.wildfly:wildfly-mod_cluster-undertow}"/>
+        <artifact name="${io.github.martinhickson:wildfly-mod_cluster-undertow}"/>
     </resources>
 
     <dependencies>

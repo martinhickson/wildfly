@@ -32,7 +32,7 @@
         <group name="org.jboss.metadata"/>
         <group name="org.wildfly"/>
         <group name="io.github.martinhickson"/>
-        <group name="org.wildfly.core"/>
+        <group name="io.github.martinhickson"/>
     </package-schemas>
 
     <config name="standalone.xml" model="standalone"/>

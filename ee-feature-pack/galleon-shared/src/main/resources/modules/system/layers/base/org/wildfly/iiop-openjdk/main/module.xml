@@ -12,7 +12,7 @@
     </properties>
 
     <resources>
-        <artifact name="${org.wildfly:wildfly-iiop-openjdk}"/>
+        <artifact name="${io.github.martinhickson:wildfly-iiop-openjdk}"/>
     </resources>
 
     <dependencies>

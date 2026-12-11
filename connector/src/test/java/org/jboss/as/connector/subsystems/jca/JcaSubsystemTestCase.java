@@ -200,7 +200,7 @@ public class JcaSubsystemTestCase extends AbstractSubsystemBaseTest {
                 .addMavenResourceURL(mavenGroupId + ":wildfly-clustering-common:" + controllerVersion.getMavenGavVersion())
                 .addMavenResourceURL(mavenGroupId + ":wildfly-clustering-service:" + controllerVersion.getMavenGavVersion())
                 .addMavenResourceURL(mavenGroupId + ":wildfly-clustering-spi:" + controllerVersion.getMavenGavVersion())
-                .addMavenResourceURL("org.wildfly.core:wildfly-threads:" + controllerVersion.getCoreVersion())
+                .addMavenResourceURL("io.github.martinhickson:wildfly-threads:" + controllerVersion.getCoreVersion())
                 .setExtensionClassName("org.jboss.as.connector.subsystems.jca.JcaExtension")
                 .excludeFromParent(SingleClassFilter.createFilter(ConnectorLogger.class));
         KernelServices mainServices = builder.build();

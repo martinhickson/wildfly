@@ -19,7 +19,7 @@
     <main-class name="org.jboss.as.appclient.subsystem.Main"/>
 
     <resources>
-        <artifact name="${org.wildfly:wildfly-appclient}"/>
+        <artifact name="${io.github.martinhickson:wildfly-appclient}"/>
     </resources>
 
     <dependencies>
