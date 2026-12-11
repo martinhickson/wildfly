@@ -54,3 +54,22 @@ if ! grep -q '<groupId>org.wildfly.core</groupId>' "${pom}"; then
   exit 1
 fi
 echo "model-test now depends on io.github.martinhickson:wildfly-controller"
+
+# The license summary and the feature-pack group still name org.wildfly.core.
+# Leave the model-test exclusion alone: that coordinate is inside the legacy jar.
+find "${root}" -name '*.xml' -not -path '*/model-test/*' -print0 |
+  while IFS= read -r -d '' file; do
+    if grep -q 'org\.wildfly\.core' "$file"; then
+      sed -i \
+        -e 's|<groupId>org\.wildfly\.core</groupId>|<groupId>io.github.martinhickson</groupId>|g' \
+        -e 's|name="org\.wildfly\.core"|name="io.github.martinhickson"|g' \
+        -e 's|group-id="org\.wildfly\.core"|group-id="io.github.martinhickson"|g' \
+        "$file"
+    fi
+  done
+
+if grep -R -n --include='*.xml' -E '<groupId>org\.wildfly\.core</groupId>|name="org\.wildfly\.core"|group-id="org\.wildfly\.core"' "${root}" | grep -v '/model-test/'; then
+  echo "A Core coordinate still says org.wildfly.core"
+  exit 1
+fi
+echo "Core feature-pack coordinates now use io.github.martinhickson"
