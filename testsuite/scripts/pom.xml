@@ -9,12 +9,12 @@
          xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
     <parent>
         <artifactId>wildfly-testsuite</artifactId>
-        <groupId>org.wildfly</groupId>
+        <groupId>io.github.martinhickson</groupId>
         <!--
         Maintain separation between the artifact id and the version to help prevent
         merge conflicts between commits changing the GA and those changing the V.
         -->
-        <version>36.0.1.Final</version>
+        <version>36.0.1.10-bravura-10</version>
     </parent>
     <modelVersion>4.0.0</modelVersion>
 
@@ -34,7 +34,7 @@
 
     <dependencies>
         <dependency>
-            <groupId>${project.groupId}</groupId>
+            <groupId>io.github.martinhickson</groupId>
             <artifactId>wildfly-testsuite-shared</artifactId>
             <scope>test</scope>
         </dependency>

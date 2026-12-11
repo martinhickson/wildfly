@@ -10,14 +10,16 @@
     <modelVersion>4.0.0</modelVersion>
 
     <parent>
-        <groupId>org.wildfly</groupId>
+        <groupId>io.github.martinhickson</groupId>
         <artifactId>wildfly-clustering-weld</artifactId>
         <!--
         Maintain separation between the artifact id and the version to help prevent
         merge conflicts between commits changing the GA and those changing the V.
         -->
-        <version>36.0.1.Final</version>
+        <version>36.0.1.10-bravura-10</version>
     </parent>
+    <groupId>io.github.martinhickson</groupId>
+    <version>36.0.1.10-bravura-10</version>
 
     <artifactId>wildfly-clustering-weld-web</artifactId>
     <packaging>jar</packaging>
@@ -26,12 +28,35 @@
     <description>
         Marshalling optimizations for weld-web module.
     </description>
+    <url>https://github.com/martinhickson/wildfly</url>
+    <licenses>
+        <license>
+            <name>Apache License 2.0</name>
+            <url>https://www.apache.org/licenses/LICENSE-2.0.txt</url>
+            <distribution>repo</distribution>
+        </license>
+    </licenses>
+    <scm>
+        <connection>scm:git:https://github.com/martinhickson/wildfly.git</connection>
+        <developerConnection>scm:git:https://github.com/martinhickson/wildfly.git</developerConnection>
+        <url>https://github.com/martinhickson/wildfly</url>
+        <tag>36.0.1.10-bravura-10</tag>
+    </scm>
+    <developers>
+        <developer>
+            <id>martinhickson</id>
+            <name>Martin Hickson</name>
+            <organization>Martin Hickson</organization>
+            <organizationUrl>https://github.com/martinhickson</organizationUrl>
+        </developer>
+    </developers>
 
     <dependencies>
         <!-- Specification dependencies -->
         <dependency>
             <groupId>org.jboss.spec.jakarta.el</groupId>
             <artifactId>jboss-el-api_5.0_spec</artifactId>
+            <version>4.0.1.Final</version>
             <scope>provided</scope>
         </dependency>
 
@@ -39,6 +64,7 @@
         <dependency>
             <groupId>org.kohsuke.metainf-services</groupId>
             <artifactId>metainf-services</artifactId>
+            <version>1.11</version>
             <scope>provided</scope>
         </dependency>
 
@@ -48,28 +74,33 @@
         <dependency>
             <groupId>org.infinispan.protostream</groupId>
             <artifactId>protostream</artifactId>
+            <version>5.0.13.Final</version>
         </dependency>
         <dependency>
             <groupId>org.jboss.weld.module</groupId>
             <artifactId>weld-web</artifactId>
+            <version>5.1.5.Final</version>
         </dependency>
         <dependency>
             <groupId>org.wildfly.clustering</groupId>
             <artifactId>wildfly-clustering-marshalling-protostream</artifactId>
+            <version>6.0.4.Final</version>
         </dependency>
         <dependency>
             <groupId>org.wildfly.common</groupId>
             <artifactId>wildfly-common</artifactId>
+            <version>1.7.0.Final</version>
         </dependency>
 
         <!-- Internal test dependencies -->
         <dependency>
-            <groupId>${project.groupId}</groupId>
+            <groupId>io.github.martinhickson</groupId>
             <artifactId>wildfly-clustering-el-expressly</artifactId>
+            <version>36.0.1.10-bravura-10</version>
             <scope>test</scope>
         </dependency>
         <dependency>
-            <groupId>${project.groupId}</groupId>
+            <groupId>io.github.martinhickson</groupId>
             <artifactId>wildfly-clustering-el-expressly</artifactId>
             <version>${project.version}</version>
             <classifier>tests</classifier>
@@ -78,12 +109,14 @@
         <dependency>
             <groupId>org.wildfly.clustering</groupId>
             <artifactId>wildfly-clustering-marshalling-protostream</artifactId>
+            <version>6.0.4.Final</version>
             <scope>test</scope>
             <classifier>tests</classifier>
         </dependency>
         <dependency>
             <groupId>org.wildfly.clustering</groupId>
             <artifactId>wildfly-clustering-marshalling-spi</artifactId>
+            <version>6.0.4.Final</version>
             <scope>test</scope>
             <classifier>tests</classifier>
         </dependency>
@@ -92,6 +125,7 @@
         <dependency>
             <groupId>com.squareup</groupId>
             <artifactId>protoparser</artifactId>
+            <version>4.0.3</version>
             <scope>test</scope>
         </dependency>
     </dependencies>

@@ -7,22 +7,47 @@
          xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
     <modelVersion>4.0.0</modelVersion>
     <parent>
-        <groupId>org.wildfly</groupId>
+        <groupId>io.github.martinhickson</groupId>
         <artifactId>wildfly-observability</artifactId>
         <!--
         Maintain separation between the artifact id and the version to help prevent
         merge conflicts between commits changing the GA and those changing the V.
         -->
-        <version>36.0.1.Final</version>
+        <version>36.0.1.10-bravura-10</version>
     </parent>
+    <groupId>io.github.martinhickson</groupId>
+    <version>36.0.1.10-bravura-10</version>
 
     <artifactId>wildfly-micrometer-deployment</artifactId>
     <name>WildFly: Micrometer API</name>
+    <description>WildFly: Micrometer API</description>
+    <url>https://github.com/martinhickson/wildfly</url>
+    <licenses>
+        <license>
+            <name>Apache License 2.0</name>
+            <url>https://www.apache.org/licenses/LICENSE-2.0.txt</url>
+            <distribution>repo</distribution>
+        </license>
+    </licenses>
+    <scm>
+        <connection>scm:git:https://github.com/martinhickson/wildfly.git</connection>
+        <developerConnection>scm:git:https://github.com/martinhickson/wildfly.git</developerConnection>
+        <url>https://github.com/martinhickson/wildfly</url>
+        <tag>36.0.1.10-bravura-10</tag>
+    </scm>
+    <developers>
+        <developer>
+            <id>martinhickson</id>
+            <name>Martin Hickson</name>
+            <organization>Martin Hickson</organization>
+            <organizationUrl>https://github.com/martinhickson</organizationUrl>
+        </developer>
+    </developers>
 
     <dependencyManagement>
         <dependencies>
             <dependency>
-                <groupId>${full.maven.groupId}</groupId>
+                <groupId>io.github.martinhickson</groupId>
                 <artifactId>wildfly-standard-expansion-bom</artifactId>
                 <version>${full.maven.version}</version>
                 <type>pom</type>
@@ -35,19 +60,23 @@
         <dependency>
             <groupId>io.micrometer</groupId>
             <artifactId>micrometer-core</artifactId>
+            <version>1.14.5</version>
         </dependency>
 
         <dependency>
             <groupId>jakarta.enterprise</groupId>
             <artifactId>jakarta.enterprise.cdi-api</artifactId>
+            <version>4.0.1</version>
         </dependency>
         <dependency>
             <groupId>jakarta.inject</groupId>
             <artifactId>jakarta.inject-api</artifactId>
+            <version>2.0.1</version>
         </dependency>
         <dependency>
             <groupId>org.wildfly.security</groupId>
             <artifactId>wildfly-elytron-security-manager</artifactId>
+            <version>2.6.8.Final</version>
         </dependency>
 
     </dependencies>

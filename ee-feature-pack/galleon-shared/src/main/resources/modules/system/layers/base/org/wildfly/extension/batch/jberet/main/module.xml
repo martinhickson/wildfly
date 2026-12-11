@@ -16,7 +16,7 @@
     </exports>
 
     <resources>
-        <artifact name="${org.wildfly:wildfly-batch-jberet}"/>
+        <artifact name="${io.github.martinhickson:wildfly-batch-jberet}"/>
     </resources>
 
     <dependencies>

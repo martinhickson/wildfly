@@ -9,7 +9,7 @@
     </properties>
 
     <resources>
-        <artifact name="${org.wildfly:wildfly-ejb3}"/>
+        <artifact name="${io.github.martinhickson:wildfly-ejb3}"/>
         <resource-root path="timers" />
     </resources>
 

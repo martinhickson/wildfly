@@ -12,7 +12,7 @@
     </properties>
 
     <resources>
-        <artifact name="${org.wildfly:wildfly-clustering-jgroups-spi}"/>
+        <artifact name="${io.github.martinhickson:wildfly-clustering-jgroups-spi}"/>
     </resources>
 
     <dependencies>

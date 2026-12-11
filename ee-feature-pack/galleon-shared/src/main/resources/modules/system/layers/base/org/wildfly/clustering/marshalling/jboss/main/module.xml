@@ -13,7 +13,7 @@
 
     <resources>
         <artifact name="${org.wildfly.clustering:wildfly-clustering-marshalling-jboss}"/>
-        <artifact name="${org.wildfly:wildfly-clustering-marshalling-jboss}"/>
+        <artifact name="${io.github.martinhickson:wildfly-clustering-marshalling-jboss}"/>
     </resources>
 
     <dependencies>

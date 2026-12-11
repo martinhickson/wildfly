@@ -11,7 +11,7 @@
     </properties>
 
     <resources>
-        <artifact name="${org.wildfly:wildfly-web-common}"/>
+        <artifact name="${io.github.martinhickson:wildfly-web-common}"/>
     </resources>
 
     <dependencies>

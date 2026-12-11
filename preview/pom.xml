@@ -10,13 +10,13 @@
     <modelVersion>4.0.0</modelVersion>
 
     <parent>
-        <groupId>org.wildfly</groupId>
+        <groupId>io.github.martinhickson</groupId>
         <artifactId>wildfly-parent</artifactId>
         <!--
         Maintain separation between the artifact id and the version to help prevent
         merge conflicts between commits changing the GA and those changing the V.
         -->
-        <version>36.0.1.Final</version>
+        <version>36.0.1.10-bravura-10</version>
     </parent>
 
     <artifactId>wildfly-preview-parent</artifactId>
@@ -41,7 +41,7 @@
     <dependencyManagement>
         <dependencies>
             <dependency>
-                <groupId>${project.groupId}</groupId>
+                <groupId>io.github.martinhickson</groupId>
                 <artifactId>wildfly-preview-ee-bom</artifactId>
                 <version>${full.maven.version}</version>
                 <type>pom</type>
@@ -49,7 +49,7 @@
             </dependency>
             <!-- Just import the preview-expansion bom -->
             <dependency>
-                <groupId>${project.groupId}</groupId>
+                <groupId>io.github.martinhickson</groupId>
                 <artifactId>wildfly-preview-expansion-bom</artifactId>
                 <version>${full.maven.version}</version>
                 <type>pom</type>
@@ -63,32 +63,32 @@
 
         <!-- Ensure the boms get built. -->
         <dependency>
-            <groupId>${ee.maven.groupId}</groupId>
+            <groupId>io.github.martinhickson</groupId>
             <artifactId>wildfly-common-ee-dependency-management</artifactId>
             <type>pom</type>
         </dependency>
         <dependency>
-            <groupId>${full.maven.groupId}</groupId>
+            <groupId>io.github.martinhickson</groupId>
             <artifactId>wildfly-common-expansion-dependency-management</artifactId>
             <type>pom</type>
         </dependency>
         <dependency>
-            <groupId>${ee.maven.groupId}</groupId>
+            <groupId>io.github.martinhickson</groupId>
             <artifactId>wildfly-standard-ee-bom</artifactId>
             <type>pom</type>
         </dependency>
         <dependency>
-            <groupId>${full.maven.groupId}</groupId>
+            <groupId>io.github.martinhickson</groupId>
             <artifactId>wildfly-standard-expansion-bom</artifactId>
             <type>pom</type>
         </dependency>
         <dependency>
-            <groupId>${ee.maven.groupId}</groupId>
+            <groupId>io.github.martinhickson</groupId>
             <artifactId>wildfly-preview-ee-bom</artifactId>
             <type>pom</type>
         </dependency>
         <dependency>
-            <groupId>${full.maven.groupId}</groupId>
+            <groupId>io.github.martinhickson</groupId>
             <artifactId>wildfly-preview-expansion-bom</artifactId>
             <type>pom</type>
         </dependency>

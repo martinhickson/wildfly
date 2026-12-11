@@ -16,7 +16,7 @@
     </exports>
 
     <resources>
-        <artifact name="${org.wildfly:wildfly-jpa}"/>
+        <artifact name="${io.github.martinhickson:wildfly-jpa}"/>
     </resources>
 
     <dependencies>

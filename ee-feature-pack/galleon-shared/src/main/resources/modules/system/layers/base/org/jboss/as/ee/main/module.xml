@@ -15,7 +15,7 @@
     <!-- /exports -->
 
     <resources>
-        <artifact name="${org.wildfly:wildfly-ee}"/>
+        <artifact name="${io.github.martinhickson:wildfly-ee}"/>
     </resources>
 
     <dependencies>

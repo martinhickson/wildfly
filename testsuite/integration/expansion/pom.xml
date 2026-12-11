@@ -11,13 +11,13 @@
     <modelVersion>4.0.0</modelVersion>
 
     <parent>
-        <groupId>org.wildfly</groupId>
+        <groupId>io.github.martinhickson</groupId>
         <artifactId>wildfly-ts-integ</artifactId>
         <!--
         Maintain separation between the artifact id and the version to help prevent
         merge conflicts between commits changing the GA and those changing the V.
         -->
-        <version>36.0.1.Final</version>
+        <version>36.0.1.10-bravura-10</version>
     </parent>
 
     <artifactId>wildfly-ts-integ-expansion</artifactId>
@@ -44,7 +44,7 @@
     <dependencyManagement>
         <dependencies>
             <dependency>
-                <groupId>${full.maven.groupId}</groupId>
+                <groupId>io.github.martinhickson</groupId>
                 <artifactId>${dependency.management.import.test.artifact}</artifactId>
                 <version>${full.maven.version}</version>
                 <type>pom</type>
@@ -346,7 +346,7 @@
             <scope>test</scope>
         </dependency>
         <dependency>
-            <groupId>${full.maven.groupId}</groupId>
+            <groupId>io.github.martinhickson</groupId>
             <artifactId>wildfly-opentelemetry-api</artifactId>
             <scope>test</scope>
         </dependency>
@@ -405,12 +405,12 @@
 
 
         <dependency>
-            <groupId>${project.groupId}</groupId>
+            <groupId>io.github.martinhickson</groupId>
             <artifactId>wildfly-microprofile-reactive-messaging-config</artifactId>
             <scope>test</scope>
         </dependency>
         <dependency>
-            <groupId>${project.groupId}</groupId>
+            <groupId>io.github.martinhickson</groupId>
             <artifactId>wildfly-microprofile-reactive-messaging</artifactId>
             <scope>test</scope>
         </dependency>

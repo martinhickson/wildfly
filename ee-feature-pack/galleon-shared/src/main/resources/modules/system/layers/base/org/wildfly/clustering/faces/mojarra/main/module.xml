@@ -12,7 +12,7 @@
     </properties>
 
     <resources>
-        <artifact name="${org.wildfly:wildfly-clustering-faces-mojarra}"/>
+        <artifact name="${io.github.martinhickson:wildfly-clustering-faces-mojarra}"/>
     </resources>
 
     <dependencies>

@@ -10,18 +10,43 @@
 
    <parent>
       <!--move back to weld-parent when other weld components moves to jakarta namespace-->
-      <groupId>org.wildfly</groupId>
+      <groupId>io.github.martinhickson</groupId>
       <artifactId>wildfly-weld-parent</artifactId>
       <!--
       Maintain separation between the artifact id and the version to help prevent
       merge conflicts between commits changing the GA and those changing the V.
       -->
-      <version>36.0.1.Final</version>
+      <version>36.0.1.10-bravura-10</version>
       <relativePath>../pom.xml</relativePath>
    </parent>
+   <groupId>io.github.martinhickson</groupId>
+   <version>36.0.1.10-bravura-10</version>
 
    <artifactId>wildfly-weld-webservices</artifactId>
    <name>WildFly: Weld Webservices</name>
+   <description>WildFly: Weld Webservices</description>
+   <url>https://github.com/martinhickson/wildfly</url>
+   <licenses>
+       <license>
+           <name>Apache License 2.0</name>
+           <url>https://www.apache.org/licenses/LICENSE-2.0.txt</url>
+           <distribution>repo</distribution>
+       </license>
+   </licenses>
+   <scm>
+       <connection>scm:git:https://github.com/martinhickson/wildfly.git</connection>
+       <developerConnection>scm:git:https://github.com/martinhickson/wildfly.git</developerConnection>
+       <url>https://github.com/martinhickson/wildfly</url>
+       <tag>36.0.1.10-bravura-10</tag>
+   </scm>
+   <developers>
+       <developer>
+           <id>martinhickson</id>
+           <name>Martin Hickson</name>
+           <organization>Martin Hickson</organization>
+           <organizationUrl>https://github.com/martinhickson</organizationUrl>
+       </developer>
+   </developers>
 
    <dependencies>
 
@@ -30,60 +55,73 @@
       <dependency>
          <groupId>jakarta.enterprise</groupId>
          <artifactId>jakarta.enterprise.cdi-api</artifactId>
+         <version>4.0.1</version>
       </dependency>
       <dependency>
          <groupId>org.jboss.spec.jakarta.xml.ws</groupId>
          <artifactId>jboss-jakarta-xml-ws-api_4.0_spec</artifactId>
+         <version>1.0.0.Final</version>
       </dependency>
 
       <dependency>
-         <groupId>${project.groupId}</groupId>
+         <groupId>io.github.martinhickson</groupId>
          <artifactId>wildfly-ee</artifactId>
+         <version>36.0.1.10-bravura-10</version>
       </dependency>
       <dependency>
-         <groupId>${project.groupId}</groupId>
+         <groupId>io.github.martinhickson</groupId>
          <artifactId>wildfly-naming</artifactId>
+         <version>36.0.1.10-bravura-10</version>
       </dependency>
       <dependency>
-         <groupId>${project.groupId}</groupId>
+         <groupId>io.github.martinhickson</groupId>
          <artifactId>wildfly-webservices-server-integration</artifactId>
+         <version>36.0.1.10-bravura-10</version>
       </dependency>
       <dependency>
-         <groupId>${project.groupId}</groupId>
+         <groupId>io.github.martinhickson</groupId>
          <artifactId>wildfly-weld-spi</artifactId>
+         <version>36.0.1.10-bravura-10</version>
       </dependency>
       <dependency>
-         <groupId>${project.groupId}</groupId>
+         <groupId>io.github.martinhickson</groupId>
          <artifactId>wildfly-weld-common</artifactId>
+         <version>36.0.1.10-bravura-10</version>
       </dependency>
 
       <dependency>
          <groupId>io.smallrye</groupId>
          <artifactId>jandex</artifactId>
+         <version>3.2.7</version>
       </dependency>
 
       <dependency>
          <groupId>org.jboss.weld</groupId>
          <artifactId>weld-core-impl</artifactId>
+         <version>5.1.5.Final</version>
       </dependency>
       <dependency>
          <groupId>org.jboss.weld</groupId>
          <artifactId>weld-spi</artifactId>
+         <version>5.0.SP3</version>
       </dependency>
 
       <dependency>
          <groupId>org.jboss.ws</groupId>
          <artifactId>jbossws-common</artifactId>
+         <version>5.1.0.Final</version>
       </dependency>
 
       <dependency>
          <groupId>org.wildfly.core</groupId>
          <artifactId>wildfly-server</artifactId>
+         <version>28.0.1.11-bravura-11</version>
       </dependency>
 
       <dependency>
          <groupId>org.jboss.logging</groupId>
          <artifactId>jboss-logging-annotations</artifactId>
+         <version>3.0.4.Final</version>
          <scope>provided</scope>
       </dependency>
 

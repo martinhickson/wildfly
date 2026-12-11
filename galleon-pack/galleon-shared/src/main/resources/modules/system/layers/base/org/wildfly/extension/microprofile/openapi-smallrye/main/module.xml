@@ -15,7 +15,7 @@
     </exports>
 
     <resources>
-        <artifact name="${org.wildfly:wildfly-microprofile-openapi-smallrye}"/>
+        <artifact name="${io.github.martinhickson:wildfly-microprofile-openapi-smallrye}"/>
     </resources>
 
     <dependencies>

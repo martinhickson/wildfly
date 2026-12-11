@@ -16,7 +16,7 @@
     </exports>
 
     <resources>
-        <artifact name="${org.wildfly:wildfly-transactions}"/>
+        <artifact name="${io.github.martinhickson:wildfly-transactions}"/>
     </resources>
 
     <dependencies>

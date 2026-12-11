@@ -9,7 +9,7 @@
     </properties>
 
     <resources>
-        <artifact name="${org.wildfly:wildfly-microprofile-reactive-streams-operators-cdi-provider}"/>
+        <artifact name="${io.github.martinhickson:wildfly-microprofile-reactive-streams-operators-cdi-provider}"/>
     </resources>
 
     <dependencies>

@@ -11,7 +11,7 @@
     </properties>
 
     <resources>
-        <artifact name="${org.wildfly:wildfly-naming}"/>
+        <artifact name="${io.github.martinhickson:wildfly-naming}"/>
     </resources>
 
     <dependencies>

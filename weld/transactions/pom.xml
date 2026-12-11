@@ -9,17 +9,42 @@
    <modelVersion>4.0.0</modelVersion>
 
    <parent>
-      <groupId>org.wildfly</groupId>
+      <groupId>io.github.martinhickson</groupId>
       <artifactId>wildfly-weld-parent</artifactId>
       <!--
         Maintain separation between the artifact id and the version to help prevent
         merge conflicts between commits changing the GA and those changing the V.
         -->
-      <version>36.0.1.Final</version>
+      <version>36.0.1.10-bravura-10</version>
    </parent>
+   <groupId>io.github.martinhickson</groupId>
+   <version>36.0.1.10-bravura-10</version>
 
    <artifactId>wildfly-weld-transactions</artifactId>
    <name>WildFly: Weld Transactions</name>
+   <description>WildFly: Weld Transactions</description>
+   <url>https://github.com/martinhickson/wildfly</url>
+   <licenses>
+       <license>
+           <name>Apache License 2.0</name>
+           <url>https://www.apache.org/licenses/LICENSE-2.0.txt</url>
+           <distribution>repo</distribution>
+       </license>
+   </licenses>
+   <scm>
+       <connection>scm:git:https://github.com/martinhickson/wildfly.git</connection>
+       <developerConnection>scm:git:https://github.com/martinhickson/wildfly.git</developerConnection>
+       <url>https://github.com/martinhickson/wildfly</url>
+       <tag>36.0.1.10-bravura-10</tag>
+   </scm>
+   <developers>
+       <developer>
+           <id>martinhickson</id>
+           <name>Martin Hickson</name>
+           <organization>Martin Hickson</organization>
+           <organizationUrl>https://github.com/martinhickson</organizationUrl>
+       </developer>
+   </developers>
 
    <dependencies>
 
@@ -28,11 +53,13 @@
       <dependency>
          <groupId>jakarta.transaction</groupId>
          <artifactId>jakarta.transaction-api</artifactId>
+         <version>2.0.1</version>
       </dependency>
 
       <dependency>
          <groupId>org.jboss.weld</groupId>
          <artifactId>weld-spi</artifactId>
+         <version>5.0.SP3</version>
          <exclusions>
             <exclusion>
                <groupId>*</groupId>
@@ -42,18 +69,21 @@
       </dependency>
 
       <dependency>
-         <groupId>${project.groupId}</groupId>
+         <groupId>io.github.martinhickson</groupId>
          <artifactId>wildfly-weld-common</artifactId>
+         <version>36.0.1.10-bravura-10</version>
       </dependency>
 
       <dependency>
-         <groupId>${project.groupId}</groupId>
+         <groupId>io.github.martinhickson</groupId>
          <artifactId>wildfly-weld-spi</artifactId>
+         <version>36.0.1.10-bravura-10</version>
       </dependency>
 
       <dependency>
          <groupId>org.wildfly.transaction</groupId>
          <artifactId>wildfly-transaction-client</artifactId>
+         <version>3.0.5.Final</version>
       </dependency>
 
       <!-- Other deps consistent with the javax.* mail module -->
@@ -61,6 +91,7 @@
       <dependency>
          <groupId>org.jboss.msc</groupId>
          <artifactId>jboss-msc</artifactId>
+         <version>1.5.5.Final</version>
          <exclusions>
             <exclusion>
                <groupId>*</groupId>
@@ -72,11 +103,13 @@
       <dependency>
          <groupId>org.wildfly.core</groupId>
          <artifactId>wildfly-controller</artifactId>
+         <version>28.0.1.11-bravura-11</version>
       </dependency>
 
       <dependency>
-         <groupId>${project.groupId}</groupId>
+         <groupId>io.github.martinhickson</groupId>
          <artifactId>wildfly-naming</artifactId>
+         <version>36.0.1.10-bravura-10</version>
          <exclusions>
             <exclusion>
                <groupId>*</groupId>
@@ -88,6 +121,7 @@
       <dependency>
          <groupId>org.wildfly.core</groupId>
          <artifactId>wildfly-server</artifactId>
+         <version>28.0.1.11-bravura-11</version>
       </dependency>
 
    </dependencies>

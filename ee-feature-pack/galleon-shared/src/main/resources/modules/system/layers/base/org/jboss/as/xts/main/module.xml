@@ -16,7 +16,7 @@
     </exports>
 
     <resources>
-	    <artifact name="${org.wildfly:wildfly-xts}"/>
+	    <artifact name="${io.github.martinhickson:wildfly-xts}"/>
     </resources>
 
     <dependencies>

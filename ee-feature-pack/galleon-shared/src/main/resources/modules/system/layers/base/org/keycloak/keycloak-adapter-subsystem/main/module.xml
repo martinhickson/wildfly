@@ -9,7 +9,7 @@
     </properties>
 
     <resources>
-        <artifact name="${org.wildfly:wildfly-keycloak}"/>
+        <artifact name="${io.github.martinhickson:wildfly-keycloak}"/>
     </resources>
 
     <dependencies>

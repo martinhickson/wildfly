@@ -10,13 +10,13 @@
     <modelVersion>4.0.0</modelVersion>
 
     <parent>
-        <groupId>org.wildfly</groupId>
+        <groupId>io.github.martinhickson</groupId>
         <artifactId>wildfly-parent</artifactId>
         <!--
         Maintain separation between the artifact id and the version to help prevent
         merge conflicts between commits changing the GA and those changing the V.
         -->
-        <version>36.0.1.Final</version>
+        <version>36.0.1.10-bravura-10</version>
         <relativePath>../../pom.xml</relativePath>
     </parent>
 
@@ -28,7 +28,7 @@
     <artifactId>wildfly-ee-feature-pack-product-conf</artifactId>
     <!-- This version is a deliberate value for this test-only artifact
          chosen to avoid interfering with the release artifact with the same GA.-->
-    <version>100000.0.1.TEST-SNAPSHOT</version>
+    <version>36.0.1.10-bravura-10</version>
 
     <build>
         <plugins>
@@ -53,7 +53,7 @@
                         </goals>
                         <configuration>
                             <file>${project.build.directory}/${project.build.finalName}.jar</file>
-                            <groupId>${project.groupId}</groupId>
+                            <groupId>io.github.martinhickson</groupId>
                             <artifactId>${project.artifactId}</artifactId>
                             <version>100000.0.1.TEST-stable-SNAPSHOT</version>
                             <packaging>jar</packaging>

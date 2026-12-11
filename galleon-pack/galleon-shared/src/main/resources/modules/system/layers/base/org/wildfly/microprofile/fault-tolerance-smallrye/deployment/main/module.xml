@@ -12,7 +12,7 @@
     </properties>
 
     <resources>
-        <artifact name="${org.wildfly:wildfly-microprofile-fault-tolerance-smallrye-deployment}"/>
+        <artifact name="${io.github.martinhickson:wildfly-microprofile-fault-tolerance-smallrye-deployment}"/>
     </resources>
 
     <dependencies>

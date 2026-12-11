@@ -11,15 +11,17 @@
     <modelVersion>4.0.0</modelVersion>
 
     <parent>
-        <groupId>org.wildfly</groupId>
+        <groupId>io.github.martinhickson</groupId>
         <artifactId>wildfly-parent</artifactId>
         <!--
         Maintain separation between the artifact id and the version to help prevent
         merge conflicts between commits changing the GA and those changing the V.
         -->
-        <version>36.0.1.Final</version>
+        <version>36.0.1.10-bravura-10</version>
         <relativePath>../../pom.xml</relativePath>
     </parent>
+    <groupId>io.github.martinhickson</groupId>
+    <version>36.0.1.10-bravura-10</version>
 
     <artifactId>wildfly-common-expansion-dependency-management</artifactId>
     <description>
@@ -28,6 +30,28 @@
     <packaging>pom</packaging>
 
     <name>WildFly: Common Dependency Management (Expansion Dependencies)</name>
+    <url>https://github.com/martinhickson/wildfly</url>
+    <licenses>
+        <license>
+            <name>Apache License 2.0</name>
+            <url>https://www.apache.org/licenses/LICENSE-2.0.txt</url>
+            <distribution>repo</distribution>
+        </license>
+    </licenses>
+    <scm>
+        <connection>scm:git:https://github.com/martinhickson/wildfly.git</connection>
+        <developerConnection>scm:git:https://github.com/martinhickson/wildfly.git</developerConnection>
+        <url>https://github.com/martinhickson/wildfly</url>
+        <tag>36.0.1.10-bravura-10</tag>
+    </scm>
+    <developers>
+        <developer>
+            <id>martinhickson</id>
+            <name>Martin Hickson</name>
+            <organization>Martin Hickson</organization>
+            <organizationUrl>https://github.com/martinhickson</organizationUrl>
+        </developer>
+    </developers>
 
     <dependencyManagement>
         <dependencies>
@@ -40,7 +64,7 @@
             <!-- Keep sorted -->
 
             <dependency>
-                <groupId>${full.maven.groupId}</groupId>
+                <groupId>io.github.martinhickson</groupId>
                 <artifactId>wildfly-micrometer</artifactId>
                 <version>${full.maven.version}</version>
                 <exclusions>
@@ -51,7 +75,7 @@
                 </exclusions>
             </dependency>
             <dependency>
-                <groupId>${full.maven.groupId}</groupId>
+                <groupId>io.github.martinhickson</groupId>
                 <artifactId>wildfly-micrometer-deployment</artifactId>
                 <version>${full.maven.version}</version>
                 <exclusions>
@@ -63,13 +87,13 @@
             </dependency>
 
             <dependency>
-                <groupId>${full.maven.groupId}</groupId>
+                <groupId>io.github.martinhickson</groupId>
                 <artifactId>wildfly-microprofile-config-smallrye</artifactId>
                 <version>${full.maven.version}</version>
             </dependency>
 
             <dependency>
-                <groupId>${full.maven.groupId}</groupId>
+                <groupId>io.github.martinhickson</groupId>
                 <artifactId>wildfly-microprofile-fault-tolerance-smallrye-deployment</artifactId>
                 <version>${full.maven.version}</version>
                 <exclusions>
@@ -80,7 +104,7 @@
                 </exclusions>
             </dependency>
             <dependency>
-                <groupId>${full.maven.groupId}</groupId>
+                <groupId>io.github.martinhickson</groupId>
                 <artifactId>wildfly-microprofile-fault-tolerance-smallrye-extension</artifactId>
                 <version>${full.maven.version}</version>
                 <exclusions>
@@ -91,7 +115,7 @@
                 </exclusions>
             </dependency>
             <dependency>
-                <groupId>${full.maven.groupId}</groupId>
+                <groupId>io.github.martinhickson</groupId>
                 <artifactId>wildfly-microprofile-fault-tolerance-smallrye</artifactId>
                 <version>${full.maven.version}</version>
                 <exclusions>
@@ -102,7 +126,7 @@
                 </exclusions>
             </dependency>
             <dependency>
-                <groupId>${full.maven.groupId}</groupId>
+                <groupId>io.github.martinhickson</groupId>
                 <artifactId>wildfly-microprofile-health-smallrye</artifactId>
                 <version>${full.maven.version}</version>
                 <exclusions>
@@ -113,7 +137,7 @@
                 </exclusions>
             </dependency>
             <dependency>
-                <groupId>${full.maven.groupId}</groupId>
+                <groupId>io.github.martinhickson</groupId>
                 <artifactId>wildfly-microprofile-jwt-smallrye</artifactId>
                 <version>${full.maven.version}</version>
                 <exclusions>
@@ -124,7 +148,7 @@
                 </exclusions>
             </dependency>
             <dependency>
-                <groupId>${full.maven.groupId}</groupId>
+                <groupId>io.github.martinhickson</groupId>
                 <artifactId>wildfly-microprofile-lra-coordinator</artifactId>
                 <version>${full.maven.version}</version>
                 <exclusions>
@@ -135,7 +159,7 @@
                 </exclusions>
             </dependency>
             <dependency>
-                <groupId>${full.maven.groupId}</groupId>
+                <groupId>io.github.martinhickson</groupId>
                 <artifactId>wildfly-microprofile-lra-participant</artifactId>
                 <version>${full.maven.version}</version>
                 <exclusions>
@@ -146,12 +170,12 @@
                 </exclusions>
             </dependency>
             <dependency>
-                <groupId>${full.maven.groupId}</groupId>
+                <groupId>io.github.martinhickson</groupId>
                 <artifactId>wildfly-microprofile-metrics-smallrye</artifactId>
                 <version>${full.maven.version}</version>
             </dependency>
             <dependency>
-                <groupId>${full.maven.groupId}</groupId>
+                <groupId>io.github.martinhickson</groupId>
                 <artifactId>wildfly-microprofile-openapi-smallrye</artifactId>
                 <version>${full.maven.version}</version>
                 <exclusions>
@@ -162,7 +186,7 @@
                 </exclusions>
             </dependency>
             <dependency>
-                <groupId>${full.maven.groupId}</groupId>
+                <groupId>io.github.martinhickson</groupId>
                 <artifactId>wildfly-microprofile-opentracing-extension</artifactId>
                 <version>${full.maven.version}</version>
                 <exclusions>
@@ -173,7 +197,7 @@
                 </exclusions>
             </dependency>
             <dependency>
-                <groupId>${full.maven.groupId}</groupId>
+                <groupId>io.github.martinhickson</groupId>
                 <artifactId>wildfly-microprofile-reactive-messaging</artifactId>
                 <version>${full.maven.version}</version>
                 <exclusions>
@@ -184,7 +208,7 @@
                 </exclusions>
             </dependency>
             <dependency>
-                <groupId>${full.maven.groupId}</groupId>
+                <groupId>io.github.martinhickson</groupId>
                 <artifactId>wildfly-microprofile-reactive-messaging-amqp</artifactId>
                 <version>${full.maven.version}</version>
                 <exclusions>
@@ -196,7 +220,7 @@
             </dependency>
 
             <dependency>
-                <groupId>${full.maven.groupId}</groupId>
+                <groupId>io.github.martinhickson</groupId>
                 <artifactId>wildfly-microprofile-reactive-messaging-common</artifactId>
                 <version>${full.maven.version}</version>
                 <exclusions>
@@ -207,7 +231,7 @@
                 </exclusions>
             </dependency>
             <dependency>
-                <groupId>${full.maven.groupId}</groupId>
+                <groupId>io.github.martinhickson</groupId>
                 <artifactId>wildfly-microprofile-reactive-messaging-config</artifactId>
                 <version>${full.maven.version}</version>
                 <exclusions>
@@ -218,7 +242,7 @@
                 </exclusions>
             </dependency>
             <dependency>
-                <groupId>${full.maven.groupId}</groupId>
+                <groupId>io.github.martinhickson</groupId>
                 <artifactId>wildfly-microprofile-reactive-messaging-kafka</artifactId>
                 <version>${full.maven.version}</version>
                 <exclusions>
@@ -229,7 +253,7 @@
                 </exclusions>
             </dependency>
             <dependency>
-                <groupId>${full.maven.groupId}</groupId>
+                <groupId>io.github.martinhickson</groupId>
                 <artifactId>wildfly-microprofile-reactive-streams-operators</artifactId>
                 <version>${full.maven.version}</version>
                 <exclusions>
@@ -240,7 +264,7 @@
                 </exclusions>
             </dependency>
             <dependency>
-                <groupId>${full.maven.groupId}</groupId>
+                <groupId>io.github.martinhickson</groupId>
                 <artifactId>wildfly-microprofile-reactive-streams-operators-cdi-provider</artifactId>
                 <version>${full.maven.version}</version>
                 <exclusions>
@@ -251,7 +275,7 @@
                 </exclusions>
             </dependency>
             <dependency>
-                <groupId>${full.maven.groupId}</groupId>
+                <groupId>io.github.martinhickson</groupId>
                 <artifactId>wildfly-microprofile-telemetry</artifactId>
                 <version>${full.maven.version}</version>
                 <exclusions>
@@ -263,7 +287,7 @@
             </dependency>
 
             <dependency>
-                <groupId>${full.maven.groupId}</groupId>
+                <groupId>io.github.martinhickson</groupId>
                 <artifactId>wildfly-microprofile-telemetry-cdi-provider</artifactId>
                 <version>${full.maven.version}</version>
                 <exclusions>
@@ -275,7 +299,7 @@
             </dependency>
 
             <dependency>
-                <groupId>${full.maven.groupId}</groupId>
+                <groupId>io.github.martinhickson</groupId>
                 <artifactId>wildfly-opentelemetry</artifactId>
                 <version>${full.maven.version}</version>
                 <exclusions>
@@ -287,7 +311,7 @@
             </dependency>
 
             <dependency>
-                <groupId>${full.maven.groupId}</groupId>
+                <groupId>io.github.martinhickson</groupId>
                 <artifactId>wildfly-opentelemetry-api</artifactId>
                 <version>${full.maven.version}</version>
                 <exclusions>
