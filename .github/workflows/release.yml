@@ -4,14 +4,14 @@ on:
   workflow_dispatch:
     inputs:
       version:
-        description: 'Release version (e.g., 36.0.1.10-bravura-10)'
+        description: 'Release version (e.g., 36.0.1.11-bravura-11)'
         required: true
-        default: '36.0.1.10-bravura-10'
+        default: '36.0.1.11-bravura-11'
         type: string
       release_branch:
         description: 'Release branch name'
         required: true
-        default: 'release/36.0.1.10-bravura-10'
+        default: 'release/36.0.1.11-bravura-11'
         type: string
       source_branch:
         description: 'Source branch to create release from'
@@ -73,20 +73,29 @@ jobs:
           distribution: 'temurin'
           cache: 'maven'
 
-      - name: Checkout the Core groupId restore script
-        uses: actions/checkout@v4
-        with:
-          ref: ${{ github.event.inputs.source_branch }}
-          sparse-checkout: .github/scripts/restore-core-build-group-id.sh
-          sparse-checkout-cone-mode: false
-          path: wf-scripts
-          fetch-depth: 1
-
       - name: Install WildFly Core release
         run: |
-          # The release tag commits the published groupId. This install is the
-          # org.wildfly.core coordinate the WildFly reactor still resolves.
-          bash wf-scripts/.github/scripts/restore-core-build-group-id.sh wildfly-core
+          # The tag already publishes io.github.martinhickson. Record reactor
+          # artifact ids before the WildFly checkout replaces this workspace.
+          find wildfly-core -name pom.xml -not -path '*/.git/*' -not -path '*/target/*' -print0 |
+            while IFS= read -r -d '' pom; do
+              awk '
+                /<parent>/ { parent = 1 }
+                /<\/parent>/ { parent = 0; next }
+                parent == 0 && /<artifactId>/ {
+                  line = $0
+                  sub(/.*<artifactId>/, "", line)
+                  sub(/<\/artifactId>.*/, "", line)
+                  gsub(/[ \t]/, "", line)
+                  print line
+                  exit
+                }
+              ' "${pom}"
+            done | sort -u > /tmp/core-reactor-ids
+          if [ ! -s /tmp/core-reactor-ids ]; then
+            echo "No Core reactor modules were found"
+            exit 1
+          fi
           # Core resolves io.github.martinhickson:jakarta.json from the public
           # jsonp-api package. GitHub Packages rejects an anonymous download.
           mkdir -p ~/.m2
@@ -191,6 +200,11 @@ jobs:
             exit 1
           fi
           .github/scripts/rewrite-wildfly-coordinates.sh /tmp/reactor-ids io.github.martinhickson
+          if [ ! -s /tmp/core-reactor-ids ]; then
+            echo "Core reactor artifact ids were not recorded"
+            exit 1
+          fi
+          .github/scripts/rewrite-published-core-coordinates.sh /tmp/core-reactor-ids io.github.martinhickson
           .github/scripts/rewrite-published-metadata.sh "${{ github.event.inputs.version }}"
           version="${{ github.event.inputs.version }}"
           # Central reads each module file on its own. Description, URL, license,
@@ -274,6 +288,7 @@ jobs:
           if [ "${fail}" -ne 0 ]; then
             exit 1
           fi
+          .github/scripts/check-published-core-coordinates.sh
 
       - name: Install WildFly parent POM
         run: |
