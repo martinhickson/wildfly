@@ -290,35 +290,15 @@ jobs:
       - name: Write Central dependency versions
         run: |
           set -euo pipefail
-          # One CLI execution writes every selected effective POM into this file.
-          # Stop after that write. Later executions only repeat it.
+          # help:effective-pom writes every selected module into this one file, then skips the rest.
           modules=$(paste -sd, .github/central-modules.txt)
           mkdir -p target
-          logfile=$(mktemp)
           mvn -B -ntp org.apache.maven.plugins:maven-help-plugin:3.5.1:effective-pom \
             -Doutput="${PWD}/target/central-effective-pom.xml" \
             -pl "${modules}" \
-            -Dmaven.repository.url="${MAVEN_REPOSITORY_URL}" \
-            > "${logfile}" 2>&1 &
-          pid=$!
-          wrote=0
-          while kill -0 "${pid}" 2>/dev/null; do
-            if grep -q "Effective-POM written to:" "${logfile}"; then
-              wrote=1
-              # Stop the Maven JVM before the shell, or the reactor keeps rewriting the file.
-              children=$(pgrep -P "${pid}" || true)
-              if [ -n "${children}" ]; then
-                kill ${children} 2>/dev/null || true
-              fi
-              kill "${pid}" 2>/dev/null || true
-              wait "${pid}" 2>/dev/null || true
-              break
-            fi
-            sleep 5
-          done
-          if [ "${wrote}" -ne 1 ] || [ ! -s target/central-effective-pom.xml ] || ! grep -q "</projects>" target/central-effective-pom.xml; then
+            -Dmaven.repository.url="${MAVEN_REPOSITORY_URL}"
+          if [ ! -s target/central-effective-pom.xml ] || ! grep -q "</projects>" target/central-effective-pom.xml; then
             echo "::error::effective POM was not written"
-            cat "${logfile}"
             exit 1
           fi
           .github/scripts/write-central-dependency-versions.sh .github/central-modules.txt "${PWD}/target/central-effective-pom.xml"
