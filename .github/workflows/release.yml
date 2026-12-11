@@ -73,6 +73,15 @@ jobs:
           distribution: 'temurin'
           cache: 'maven'
 
+      - name: Checkout the Core controller coordinate script
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          sparse-checkout: .github/scripts/use-published-core-controller.sh
+          sparse-checkout-cone-mode: false
+          path: wf-scripts
+          fetch-depth: 1
+
       - name: Install WildFly Core release
         run: |
           # The tag already publishes io.github.martinhickson. Record reactor
@@ -96,6 +105,8 @@ jobs:
             echo "No Core reactor modules were found"
             exit 1
           fi
+          # Legacy test metadata still requests Core 3.0.10. Use this checkout.
+          bash wf-scripts/.github/scripts/use-published-core-controller.sh wildfly-core
           # Core resolves io.github.martinhickson:jakarta.json from the public
           # jsonp-api package. GitHub Packages rejects an anonymous download.
           mkdir -p ~/.m2
