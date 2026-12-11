@@ -6,12 +6,12 @@ on:
       version:
         description: 'Release version (e.g., 36.0.1.11-bravura-11)'
         required: true
-        default: '36.0.1.11-bravura-11'
+        default: '36.0.1.12-bravura-12'
         type: string
       release_branch:
         description: 'Release branch name'
         required: true
-        default: 'release/36.0.1.11-bravura-11'
+        default: 'release/36.0.1.12-bravura-12'
         type: string
       source_branch:
         description: 'Source branch to create release from'
@@ -21,7 +21,7 @@ on:
       wildfly_core_version:
         description: 'WildFly Core version to install before build'
         required: true
-        default: '28.0.1.11-bravura-11'
+        default: '28.0.1.12-bravura-12'
         type: string
       deploy_to_maven_central:
         description: 'Publish the rewritten reactor to Maven Central'

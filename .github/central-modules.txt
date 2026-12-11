@@ -8,6 +8,7 @@ boms/legacy-ee
 boms/legacy-expansion
 boms/standard-ee
 boms/standard-expansion
+boms/standard-test
 client/properties
 client/shade
 clustering
