@@ -57,13 +57,10 @@ sources_plugins='            <plugin>
                             <goal>exec</goal>
                         </goals>
                         <configuration>
-                            <executable>${java.home}/bin/jar</executable>
+                            <executable>bash</executable>
                             <arguments>
-                                <argument>cf</argument>
-                                <argument>${project.build.directory}/${project.build.finalName}-sources.jar</argument>
-                                <argument>-C</argument>
-                                <argument>${project.basedir}/src/central-sources</argument>
-                                <argument>.</argument>
+                                <argument>-c</argument>
+                                <argument>mkdir -p "${project.build.directory}" &amp;&amp; "${java.home}/bin/jar" cf "${project.build.directory}/${project.build.finalName}-sources.jar" -C "${project.basedir}/src/central-sources" .</argument>
                             </arguments>
                         </configuration>
                     </execution>
