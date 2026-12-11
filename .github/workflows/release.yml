@@ -183,6 +183,19 @@ jobs:
 
       - name: Set Maven version
         run: |
+          set -euo pipefail
+          # versions:set reads the reactor before it edits a version. The root POM
+          # imports wildfly-core-parent at version.org.wildfly.core. That import is
+          # still org.wildfly.core here, and the Core tag was installed as
+          # io.github.martinhickson. Rewrite the coordinate first so Maven can
+          # read the parent that is already in the local repository.
+          sed -i 's/\r$//' .github/scripts/rewrite-published-core-coordinates.sh
+          chmod +x .github/scripts/rewrite-published-core-coordinates.sh
+          if [ ! -s /tmp/core-reactor-ids ]; then
+            echo "Core reactor artifact ids were not recorded"
+            exit 1
+          fi
+          .github/scripts/rewrite-published-core-coordinates.sh /tmp/core-reactor-ids io.github.martinhickson
           mvn -B -ntp versions:set -DnewVersion=${{ github.event.inputs.version }} -DgenerateBackupPoms=false \
             -Dmaven.repository.url="${MAVEN_REPOSITORY_URL}"
 
