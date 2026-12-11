@@ -112,12 +112,13 @@ while IFS= read -r file; do
   sed -i "s|name=\"org\\.wildfly\\.core\"|name=\"${release_group_id}\"|g" "$file"
 done < "${group_files}"
 
+# WfInstallPlugin looks up the package org.wildfly.core.wildfly-cli.shaded by that
+# literal name when it builds the embedded CLI classpath. Leave that name alone.
 shaded_files=$(mktemp)
-xargs -0 grep -l -E 'org\.wildfly\.core\.wildfly-cli\.shaded|org\.wildfly\.core\.wildfly-elytron-tool-wrapper\.shaded' < "${files}" > "${shaded_files}" || true
+xargs -0 grep -l -F 'org.wildfly.core.wildfly-elytron-tool-wrapper.shaded' < "${files}" > "${shaded_files}" || true
 while IFS= read -r file; do
   [ -n "${file}" ] || continue
   sed -i \
-    -e "s|org\\.wildfly\\.core\\.wildfly-cli\\.shaded|${release_group_id}.wildfly-cli.shaded|g" \
     -e "s|org\\.wildfly\\.core\\.wildfly-elytron-tool-wrapper\\.shaded|${release_group_id}.wildfly-elytron-tool-wrapper.shaded|g" \
     "$file"
 done < "${shaded_files}"

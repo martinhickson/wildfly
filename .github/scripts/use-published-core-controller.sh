@@ -1,11 +1,81 @@
 #!/usr/bin/env bash
 # wildfly-legacy-versions 9.0.0.Final depends on
 # org.wildfly.core:wildfly-controller:3.0.10.Final. Point model-test at the
-# controller in this checkout. Does not commit.
+# controller in this checkout. WfInstallPlugin also looks up the shaded CLI
+# package by the literal name org.wildfly.core.wildfly-cli.shaded. Does not commit.
 # Usage: use-published-core-controller.sh <core-tree>
 set -euo pipefail
 
 root="${1:?core tree required}"
+
+# The shaded descriptor is generated as {groupId}.wildfly-cli.shaded. The
+# install plugin does not read that name. Rename the package after it is
+# generated so config generation finds the model instead of org.wildfly.core:wildfly-cli.
+alias_cli_shaded_package() {
+  local cli_pom="${root}/cli/pom.xml"
+  local common="${root}/core-feature-pack/galleon-common"
+  if [ ! -f "${cli_pom}" ]; then
+    echo "CLI POM is missing: ${cli_pom}"
+    exit 1
+  fi
+  if [ -d "${common}" ]; then
+    find "${common}" -name '*.xml' -not -path '*/target/*' -print0 |
+      while IFS= read -r -d '' file; do
+        if grep -q 'io\.github\.martinhickson\.wildfly-cli\.shaded' "$file"; then
+          sed -i 's|io\.github\.martinhickson\.wildfly-cli\.shaded|org.wildfly.core.wildfly-cli.shaded|g' "$file"
+        fi
+      done
+    if grep -R -n --include='*.xml' 'io\.github\.martinhickson\.wildfly-cli\.shaded' "${common}" | grep -v '/target/'; then
+      echo "CLI shaded package name was not retargeted"
+      exit 1
+    fi
+  fi
+  if grep -q 'alias-published-cli-shaded-package' "${cli_pom}"; then
+    echo "CLI shaded package is already renamed for the galleon plugin"
+    return 0
+  fi
+  awk '
+    /<goal>generate-shaded-descriptor<\/goal>/ { seen = 1 }
+    seen && /^            <\/plugin>$/ && !done {
+      print
+      print "            <plugin>"
+      print "                <groupId>org.apache.maven.plugins</groupId>"
+      print "                <artifactId>maven-antrun-plugin</artifactId>"
+      print "                <executions>"
+      print "                    <execution>"
+      print "                        <id>alias-published-cli-shaded-package</id>"
+      print "                        <phase>package</phase>"
+      print "                        <goals>"
+      print "                            <goal>run</goal>"
+      print "                        </goals>"
+      print "                        <configuration>"
+      print "                            <target>"
+      print "                                <move file=\"${project.build.directory}/resources/packages/io.github.martinhickson.wildfly-cli.shaded\""
+      print "                                      tofile=\"${project.build.directory}/resources/packages/org.wildfly.core.wildfly-cli.shaded\""
+      print "                                      failonerror=\"true\"/>"
+      print "                                <replace file=\"${project.build.directory}/resources/packages/org.wildfly.core.wildfly-cli.shaded/package.xml\""
+      print "                                         token=\"io.github.martinhickson.wildfly-cli.shaded\""
+      print "                                         value=\"org.wildfly.core.wildfly-cli.shaded\"/>"
+      print "                            </target>"
+      print "                        </configuration>"
+      print "                    </execution>"
+      print "                </executions>"
+      print "            </plugin>"
+      done = 1
+      next
+    }
+    { print }
+  ' "${cli_pom}" > "${cli_pom}.shaded"
+  mv "${cli_pom}.shaded" "${cli_pom}"
+  if ! grep -q 'alias-published-cli-shaded-package' "${cli_pom}"; then
+    echo "CLI POM is missing the shaded package rename"
+    exit 1
+  fi
+  echo "CLI shaded package will be renamed to org.wildfly.core.wildfly-cli.shaded"
+}
+
+alias_cli_shaded_package
+
 pom="${root}/model-test/pom.xml"
 if [ ! -f "${pom}" ]; then
   echo "model-test POM is missing: ${pom}"

@@ -1,6 +1,8 @@
 #!/usr/bin/env bash
 # Fail when a published Core coordinate still says org.wildfly.core.
 # Java packages and the version.org.wildfly.core property are not coordinates.
+# The package org.wildfly.core.wildfly-cli.shaded stays: WfInstallPlugin looks
+# that name up literally, and the CLI build renames the generated package to it.
 # Usage: check-published-core-coordinates.sh
 set -euo pipefail
 
@@ -10,7 +12,7 @@ find . -type f \( -name '*.xml' -o -name '*.yaml' -o -name '*.yml' -o -name '*.p
   -not -path './.git/*' -not -path '*/target/*' -print0 > "${files}"
 
 xargs -0 grep -n -E \
-  '<groupId>org\.wildfly\.core</groupId>|org\.wildfly\.core:|name="org\.wildfly\.core"|org\.wildfly\.core\.wildfly-cli\.shaded|org\.wildfly\.core\.wildfly-elytron-tool-wrapper\.shaded' \
+  '<groupId>org\.wildfly\.core</groupId>|org\.wildfly\.core:|name="org\.wildfly\.core"|org\.wildfly\.core\.wildfly-elytron-tool-wrapper\.shaded' \
   < "${files}" > "${hits}" || true
 
 if [ -s "${hits}" ]; then
