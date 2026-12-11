@@ -196,6 +196,12 @@ jobs:
           # Central reads each module file on its own. Description, URL, license,
           # SCM, and developers have to be in that file.
           .github/scripts/write-central-module-metadata.sh "${version}" .github/central-modules.txt
+          # Central does not read groupId or version from the parent element.
+          .github/scripts/write-central-project-coordinates.sh "${version}" .github/central-modules.txt io.github.martinhickson
+          # Central rejects ${...} in artifactId. Hibernate 7 keeps its own BOM import.
+          .github/scripts/write-central-artifact-ids.sh .github/central-modules.txt
+          # wildfly-client-all is a shaded jar with no module sources, so javadoc:jar attaches nothing.
+          .github/scripts/write-central-javadoc-sources.sh .github/central-modules.txt
           fail=0
           require() {
             if ! grep -q "$1" pom.xml; then
@@ -240,6 +246,22 @@ jobs:
             fi
             if grep -Eq '<groupId>\$\{(ee|full)\.maven\.groupId\}</groupId>|<groupId>\$\{channels\.maven\.groupId\}</groupId>|<groupId>\$\{project\.groupId\}</groupId>' "${pom}"; then
               echo "Published POM still has a property groupId: ${pom}"
+              fail=1
+            fi
+            if grep -q '<artifactId>${' "${pom}"; then
+              echo "Published POM still has a property artifactId: ${pom}"
+              fail=1
+            fi
+            if ! awk -v version="${version}" '
+              /<parent[ >]/ { in_parent = 1 }
+              /<\/parent>/ { in_parent = 0; next }
+              in_parent { next }
+              /<(dependencies|dependencyManagement|build|profiles|modules)[ >]/ { exit }
+              index($0, "<groupId>io.github.martinhickson</groupId>") { has_g = 1 }
+              index($0, "<version>" version "</version>") { has_v = 1 }
+              END { exit !(has_g && has_v) }
+            ' "${pom}"; then
+              echo "Published POM is missing its own groupId or version: ${pom}"
               fail=1
             fi
             for needle in "<description>" "<licenses>" "<scm>" "<developers>" "https://github.com/martinhickson/wildfly</url>" "<tag>${version}</tag>"; do
