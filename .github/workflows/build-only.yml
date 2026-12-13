@@ -40,7 +40,8 @@ jobs:
         uses: actions/setup-java@v4
         with:
           java-version: 11
-          distribution: ${{ inputs.jdk-distribution }}
+          # pull_request does not provide workflow_dispatch inputs, and setup-java rejects an empty distribution.
+          distribution: ${{ github.event_name == 'workflow_dispatch' && inputs.jdk-distribution || 'temurin' }}
           cache: 'maven'
 
       # Set up Maven settings for GitHub Packages authentication
