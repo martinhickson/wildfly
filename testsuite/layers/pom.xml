@@ -5,13 +5,13 @@
     <modelVersion>4.0.0</modelVersion>
 
     <parent>
-        <groupId>org.wildfly</groupId>
+        <groupId>io.github.martinhickson</groupId>
         <artifactId>wildfly-testsuite</artifactId>
         <!--
         Maintain separation between the artifact id and the version to help prevent
         merge conflicts between commits changing the GA and those changing the V.
         -->
-        <version>26.1.3.Final</version>
+        <version>26.1.3.25-bravura-25</version>
     </parent>
 
     <artifactId>wildfly-ts-layers</artifactId>
@@ -643,7 +643,7 @@
                                     <install-dir>${layers.install.dir}/jpa-distributed</install-dir>
                                     <feature-packs>
                                         <feature-pack>
-                                            <groupId>${project.groupId}</groupId>
+                                            <groupId>io.github.martinhickson</groupId>
                                             <artifactId>wildfly-test-galleon-pack</artifactId>
                                             <version>${ee.maven.version}</version>
                                             <inherit-configs>false</inherit-configs>
@@ -733,7 +733,7 @@
                                     <install-dir>${servlet.layers.install.root}/test-standalone-reference</install-dir>
                                     <feature-packs>
                                         <feature-pack>
-                                            <groupId>${ee.maven.groupId}</groupId>
+                                            <groupId>io.github.martinhickson</groupId>
                                             <artifactId>wildfly-servlet-galleon-pack</artifactId>
                                             <version>${ee.maven.version}</version>
                                             <inherit-configs>false</inherit-configs>
@@ -928,7 +928,7 @@
                                     <install-dir>${servlet.layers.install.root}/test-all-layers</install-dir>
                                     <feature-packs>
                                         <feature-pack>
-                                            <groupId>${ee.maven.groupId}</groupId>
+                                            <groupId>io.github.martinhickson</groupId>
                                             <artifactId>wildfly-servlet-galleon-pack</artifactId>
                                             <version>${ee.maven.version}</version>
                                             <inherit-configs>false</inherit-configs>
@@ -1963,7 +1963,7 @@
                                     <install-dir>${layers.install.dir}/microprofile-platform</install-dir>
                                     <feature-packs>
                                         <feature-pack>
-                                            <groupId>${full.maven.groupId}</groupId>
+                                            <groupId>io.github.martinhickson</groupId>
                                             <artifactId>${full.feature.pack.artifactId}</artifactId>
                                             <version>${full.maven.version}</version>
                                             <inherit-configs>false</inherit-configs>
@@ -1991,7 +1991,7 @@
                                     <install-dir>${layers.install.dir}/microprofile-config</install-dir>
                                     <feature-packs>
                                         <feature-pack>
-                                            <groupId>${full.maven.groupId}</groupId>
+                                            <groupId>io.github.martinhickson</groupId>
                                             <artifactId>${full.feature.pack.artifactId}</artifactId>
                                             <version>${full.maven.version}</version>
                                             <inherit-configs>false</inherit-configs>
@@ -2019,7 +2019,7 @@
                                     <install-dir>${layers.install.dir}/microprofile-health</install-dir>
                                     <feature-packs>
                                         <feature-pack>
-                                            <groupId>${full.maven.groupId}</groupId>
+                                            <groupId>io.github.martinhickson</groupId>
                                             <artifactId>${full.feature.pack.artifactId}</artifactId>
                                             <version>${full.maven.version}</version>
                                             <inherit-configs>false</inherit-configs>
@@ -2047,7 +2047,7 @@
                                     <install-dir>${layers.install.dir}/microprofile-metrics</install-dir>
                                     <feature-packs>
                                         <feature-pack>
-                                            <groupId>${full.maven.groupId}</groupId>
+                                            <groupId>io.github.martinhickson</groupId>
                                             <artifactId>${full.feature.pack.artifactId}</artifactId>
                                             <version>${full.maven.version}</version>
                                             <inherit-configs>false</inherit-configs>
@@ -2075,7 +2075,7 @@
                                     <install-dir>${layers.install.dir}/microprofile-openapi</install-dir>
                                     <feature-packs>
                                         <feature-pack>
-                                            <groupId>${full.maven.groupId}</groupId>
+                                            <groupId>io.github.martinhickson</groupId>
                                             <artifactId>${full.feature.pack.artifactId}</artifactId>
                                             <version>${full.maven.version}</version>
                                             <inherit-configs>false</inherit-configs>
@@ -2103,7 +2103,7 @@
                                     <install-dir>${layers.install.dir}/microprofile-fault-tolerance</install-dir>
                                     <feature-packs>
                                         <feature-pack>
-                                            <groupId>${full.maven.groupId}</groupId>
+                                            <groupId>io.github.martinhickson</groupId>
                                             <artifactId>${full.feature.pack.artifactId}</artifactId>
                                             <version>${full.maven.version}</version>
                                             <inherit-configs>false</inherit-configs>
@@ -2131,7 +2131,7 @@
                                     <install-dir>${layers.install.dir}/microprofile-jwt</install-dir>
                                     <feature-packs>
                                         <feature-pack>
-                                            <groupId>${full.maven.groupId}</groupId>
+                                            <groupId>io.github.martinhickson</groupId>
                                             <artifactId>${full.feature.pack.artifactId}</artifactId>
                                             <version>${full.maven.version}</version>
                                             <inherit-configs>false</inherit-configs>
@@ -2159,7 +2159,7 @@
                                     <install-dir>${layers.install.dir}/microprofile-standalone</install-dir>
                                     <feature-packs>
                                         <feature-pack>
-                                            <groupId>${full.maven.groupId}</groupId>
+                                            <groupId>io.github.martinhickson</groupId>
                                             <artifactId>${full.feature.pack.artifactId}</artifactId>
                                             <version>${full.maven.version}</version>
                                             <inherit-configs>false</inherit-configs>
@@ -2193,7 +2193,7 @@
                                     <install-dir>${layers.install.dir}/microprofile-standalone-ha</install-dir>
                                     <feature-packs>
                                         <feature-pack>
-                                            <groupId>${full.maven.groupId}</groupId>
+                                            <groupId>io.github.martinhickson</groupId>
                                             <artifactId>${full.feature.pack.artifactId}</artifactId>
                                             <version>${full.maven.version}</version>
                                             <inherit-configs>false</inherit-configs>
@@ -2231,7 +2231,7 @@
                                     <install-dir>${layers.install.dir}/open-tracing</install-dir>
                                     <feature-packs>
                                         <feature-pack>
-                                            <groupId>${full.maven.groupId}</groupId>
+                                            <groupId>io.github.martinhickson</groupId>
                                             <artifactId>${full.feature.pack.artifactId}</artifactId>
                                             <version>${full.maven.version}</version>
                                             <inherit-configs>false</inherit-configs>
@@ -2263,7 +2263,7 @@
                                     <install-dir>${layers.install.dir}/test-all-layers</install-dir>
                                     <feature-packs>
                                         <feature-pack>
-                                            <groupId>${full.maven.groupId}</groupId>
+                                            <groupId>io.github.martinhickson</groupId>
                                             <artifactId>${full.feature.pack.artifactId}</artifactId>
                                             <version>${full.maven.version}</version>
                                             <inherit-configs>false</inherit-configs>
@@ -2360,7 +2360,7 @@
                                     <install-dir>${layers.install.dir}/test-all-layers-jpa-distributed</install-dir>
                                     <feature-packs>
                                         <feature-pack>
-                                            <groupId>${full.maven.groupId}</groupId>
+                                            <groupId>io.github.martinhickson</groupId>
                                             <artifactId>${full.feature.pack.artifactId}</artifactId>
                                             <version>${full.maven.version}</version>
                                             <inherit-configs>false</inherit-configs>

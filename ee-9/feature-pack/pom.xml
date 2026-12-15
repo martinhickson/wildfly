@@ -23,13 +23,13 @@
     <modelVersion>4.0.0</modelVersion>
 
     <parent>
-        <groupId>org.wildfly</groupId>
+        <groupId>io.github.martinhickson</groupId>
         <artifactId>wildfly-ee-9-parent</artifactId>
         <!--
         Maintain separation between the artifact id and the version to help prevent
         merge conflicts between commits changing the GA and those changing the V.
         -->
-        <version>26.1.3.Final</version>
+        <version>26.1.3.25-bravura-25</version>
     </parent>
     
     <artifactId>wildfly-preview-feature-pack</artifactId>
@@ -468,14 +468,14 @@
         </dependency>
 
         <dependency>
-            <groupId>${full.maven.groupId}</groupId>
+            <groupId>io.github.martinhickson</groupId>
             <artifactId>wildfly-mp-feature-pack-galleon-common</artifactId>
             <version>${full.maven.version}</version>
             <type>pom</type>
             <scope>provided</scope>
             <exclusions>
                 <exclusion>
-                    <groupId>${full.maven.groupId}</groupId>
+                    <groupId>io.github.martinhickson</groupId>
                     <artifactId>wildfly-microprofile-reactive-streams-operators-cdi-provider</artifactId>
                 </exclusion>
                 <exclusion>
@@ -490,7 +490,7 @@
         </dependency>
 
         <dependency>
-            <groupId>${full.maven.groupId}</groupId>
+            <groupId>io.github.martinhickson</groupId>
             <artifactId>wildfly-oidc-feature-pack-galleon-common</artifactId>
             <version>${full.maven.version}</version>
             <type>pom</type>
@@ -498,7 +498,7 @@
         </dependency>
 
         <dependency>
-            <groupId>${ee.maven.groupId}</groupId>
+            <groupId>io.github.martinhickson</groupId>
             <artifactId>wildfly-ee-feature-pack-common</artifactId>
             <version>${ee.maven.version}</version>
             <type>pom</type>
@@ -509,70 +509,70 @@
                      the standard module source to use jakarta.* and drop the -jakarta artifacts we'll just
                      have to move back. -->
                 <exclusion>
-                    <groupId>${project.groupId}</groupId>
+                    <groupId>io.github.martinhickson</groupId>
                     <artifactId>jipijapa-spi</artifactId>
                 </exclusion>
                 
                 <exclusion>
-                    <groupId>${ee.maven.groupId}</groupId>
+                    <groupId>io.github.martinhickson</groupId>
                     <artifactId>wildfly-opentelemetry-api</artifactId>
                 </exclusion>
 
                 <exclusion>
-                    <groupId>${ee.maven.groupId}</groupId>
+                    <groupId>io.github.martinhickson</groupId>
                     <artifactId>wildfly-opentelemetry</artifactId>
                 </exclusion>
 
                 <exclusion>
-                    <groupId>${project.groupId}</groupId>
+                    <groupId>io.github.martinhickson</groupId>
                     <artifactId>wildfly-batch-jberet</artifactId>
                 </exclusion>
             		<exclusion>
-                    <groupId>${project.groupId}</groupId>
+                    <groupId>io.github.martinhickson</groupId>
                     <artifactId>wildfly-bean-validation</artifactId>
                 </exclusion>
                 <exclusion>
-                    <groupId>${project.groupId}</groupId>
+                    <groupId>io.github.martinhickson</groupId>
                     <artifactId>wildfly-ee-security</artifactId>
                 </exclusion>
                 <exclusion>
-                    <groupId>${project.groupId}</groupId>
+                    <groupId>io.github.martinhickson</groupId>
                     <artifactId>wildfly-jpa</artifactId>
                 </exclusion>
                 <exclusion>
-                    <groupId>${project.groupId}</groupId>
+                    <groupId>io.github.martinhickson</groupId>
                     <artifactId>wildfly-jsf</artifactId>
                 </exclusion>
                 <exclusion>
-                    <groupId>${project.groupId}</groupId>
+                    <groupId>io.github.martinhickson</groupId>
                     <artifactId>wildfly-jsf-injection</artifactId>
                 </exclusion>
                 <exclusion>
-                    <groupId>${project.groupId}</groupId>
+                    <groupId>io.github.martinhickson</groupId>
                     <artifactId>wildfly-mail</artifactId>
                 </exclusion>
                 <exclusion>
-                    <groupId>${project.groupId}</groupId>
+                    <groupId>io.github.martinhickson</groupId>
                     <artifactId>wildfly-weld-bean-validation</artifactId>
                 </exclusion>
                 <exclusion>
-                    <groupId>${project.groupId}</groupId>
+                    <groupId>io.github.martinhickson</groupId>
                     <artifactId>wildfly-weld</artifactId>
                 </exclusion>
                 <exclusion>
-                    <groupId>${project.groupId}</groupId>
+                    <groupId>io.github.martinhickson</groupId>
                     <artifactId>wildfly-weld-common</artifactId>
                 </exclusion>
                 <exclusion>
-                    <groupId>${project.groupId}</groupId>
+                    <groupId>io.github.martinhickson</groupId>
                     <artifactId>wildfly-weld-jpa</artifactId>
                 </exclusion>
                 <exclusion>
-                    <groupId>${project.groupId}</groupId>
+                    <groupId>io.github.martinhickson</groupId>
                     <artifactId>wildfly-weld-spi</artifactId>
                 </exclusion>
                 <exclusion>
-                    <groupId>${project.groupId}</groupId>
+                    <groupId>io.github.martinhickson</groupId>
                     <artifactId>wildfly-weld-transactions</artifactId>
                 </exclusion>
                 <exclusion>
@@ -603,7 +603,7 @@
         </dependency>
 
         <dependency>
-            <groupId>${ee.maven.groupId}</groupId>
+            <groupId>io.github.martinhickson</groupId>
             <artifactId>wildfly-ee-feature-pack-galleon-common</artifactId>
             <version>${ee.maven.version}</version>
             <type>pom</type>
@@ -611,7 +611,7 @@
         </dependency>
 
         <dependency>
-            <groupId>${ee.maven.groupId}</groupId>
+            <groupId>io.github.martinhickson</groupId>
             <artifactId>wildfly-servlet-feature-pack-common</artifactId>
             <version>${ee.maven.version}</version>
             <type>pom</type>
@@ -636,11 +636,11 @@
                     <artifactId>jboss-metadata-common</artifactId>
                 </exclusion>
                 <exclusion>
-                    <groupId>${project.groupId}</groupId>
+                    <groupId>io.github.martinhickson</groupId>
                     <artifactId>wildfly-ee</artifactId>
                 </exclusion>
                 <exclusion>
-                    <groupId>${project.groupId}</groupId>
+                    <groupId>io.github.martinhickson</groupId>
                     <artifactId>wildfly-web-common</artifactId>
                 </exclusion>
                 <exclusion>
@@ -651,7 +651,7 @@
         </dependency>
 
         <dependency>
-            <groupId>${ee.maven.groupId}</groupId>
+            <groupId>io.github.martinhickson</groupId>
             <artifactId>wildfly-servlet-feature-pack-galleon-common</artifactId>
             <version>${ee.maven.version}</version>
             <type>pom</type>
@@ -659,7 +659,7 @@
         </dependency>
 
         <dependency>
-            <groupId>${ee.maven.groupId}</groupId>
+            <groupId>io.github.martinhickson</groupId>
             <artifactId>wildfly-ee-9-deployment-transformer</artifactId>
             <scope>provided</scope>
         </dependency>
@@ -1245,115 +1245,115 @@
         </dependency>
 
         <dependency>
-            <groupId>${ee.maven.groupId}</groupId>
+            <groupId>io.github.martinhickson</groupId>
             <artifactId>jipijapa-spi-jakarta</artifactId>
             <scope>provided</scope>
         </dependency>
 
        <dependency>
-            <groupId>${ee.maven.groupId}</groupId>
+            <groupId>io.github.martinhickson</groupId>
             <artifactId>wildfly-jpa-jakarta</artifactId>
             <scope>provided</scope>
         </dependency>
 
         <dependency>
-            <groupId>${ee.maven.groupId}</groupId>
+            <groupId>io.github.martinhickson</groupId>
             <artifactId>wildfly-batch-jberet-jakarta</artifactId>
             <scope>provided</scope>
         </dependency>
 
         <dependency>
-            <groupId>${ee.maven.groupId}</groupId>
+            <groupId>io.github.martinhickson</groupId>
             <artifactId>wildfly-bean-validation-jakarta</artifactId>
             <scope>provided</scope>
         </dependency>
 
         <dependency>
-            <groupId>${ee.maven.groupId}</groupId>
+            <groupId>io.github.martinhickson</groupId>
             <artifactId>wildfly-ee-jakarta</artifactId>
             <scope>provided</scope>
         </dependency>
 
         <dependency>
-            <groupId>${ee.maven.groupId}</groupId>
+            <groupId>io.github.martinhickson</groupId>
             <artifactId>wildfly-ee-security-jakarta</artifactId>
             <scope>provided</scope>
         </dependency>
 
         <dependency>
-            <groupId>${ee.maven.groupId}</groupId>
+            <groupId>io.github.martinhickson</groupId>
             <artifactId>wildfly-jsf-injection-jakarta</artifactId>
             <scope>provided</scope>
         </dependency>
 
         <dependency>
-            <groupId>${ee.maven.groupId}</groupId>
+            <groupId>io.github.martinhickson</groupId>
             <artifactId>wildfly-jsf-jakarta</artifactId>
             <scope>provided</scope>
         </dependency>
 
         <dependency>
-            <groupId>${ee.maven.groupId}</groupId>
+            <groupId>io.github.martinhickson</groupId>
             <artifactId>wildfly-mail-jakarta</artifactId>
             <scope>provided</scope>
         </dependency>
 
         <dependency>
-            <groupId>${full.maven.groupId}</groupId>
+            <groupId>io.github.martinhickson</groupId>
             <artifactId>wildfly-microprofile-reactive-streams-operators-cdi-provider-jakarta</artifactId>
             <scope>provided</scope>
         </dependency>
 
         <dependency>
-            <groupId>${ee.maven.groupId}</groupId>
+            <groupId>io.github.martinhickson</groupId>
             <artifactId>wildfly-opentelemetry-api-jakarta</artifactId>
             <scope>provided</scope>
         </dependency>
 
         <dependency>
-            <groupId>${ee.maven.groupId}</groupId>
+            <groupId>io.github.martinhickson</groupId>
             <artifactId>wildfly-opentelemetry-jakarta</artifactId>
             <scope>provided</scope>
         </dependency>
 
         <dependency>
-            <groupId>${ee.maven.groupId}</groupId>
+            <groupId>io.github.martinhickson</groupId>
             <artifactId>wildfly-web-common-jakarta</artifactId>
             <scope>provided</scope>
         </dependency>
 
         <dependency>
-            <groupId>${ee.maven.groupId}</groupId>
+            <groupId>io.github.martinhickson</groupId>
             <artifactId>wildfly-weld-bean-validation-jakarta</artifactId>
             <scope>provided</scope>
         </dependency>
 
         <dependency>
-            <groupId>${ee.maven.groupId}</groupId>
+            <groupId>io.github.martinhickson</groupId>
             <artifactId>wildfly-weld-jakarta</artifactId>
             <scope>provided</scope>
         </dependency>
 
         <dependency>
-            <groupId>${ee.maven.groupId}</groupId>
+            <groupId>io.github.martinhickson</groupId>
             <artifactId>wildfly-weld-jpa-jakarta</artifactId>
             <scope>provided</scope>
         </dependency>
 
         <dependency>
-            <groupId>${ee.maven.groupId}</groupId>
+            <groupId>io.github.martinhickson</groupId>
             <artifactId>wildfly-weld-common-jakarta</artifactId>
             <scope>provided</scope>
         </dependency>
 
         <dependency>
-            <groupId>${ee.maven.groupId}</groupId>
+            <groupId>io.github.martinhickson</groupId>
             <artifactId>wildfly-weld-spi-jakarta</artifactId>
             <scope>provided</scope>
         </dependency>
 
         <dependency>
-            <groupId>${ee.maven.groupId}</groupId>
+            <groupId>io.github.martinhickson</groupId>
             <artifactId>wildfly-weld-transactions-jakarta</artifactId>
             <scope>provided</scope>
         </dependency>
