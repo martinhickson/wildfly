@@ -181,6 +181,58 @@ jobs:
           fi
           echo "Updated version in all pom.xml files to ${{ inputs.version }}"
 
+      - name: Rewrite published POMs
+        if: inputs.deploy_to_maven_central
+        run: |
+          set -euo pipefail
+          sed -i 's/\r$//' .github/scripts/*.sh
+          chmod +x .github/scripts/*.sh
+          # Same as the WildFly 36 release: every reactor artifact id is rewritten,
+          # including modules that are not in the Central list. Their dependency
+          # management has to move with the groupId or Maven reports a missing version.
+          find . -name pom.xml -not -path './.git/*' -not -path '*/target/*' -print0 |
+            while IFS= read -r -d '' pom; do
+              awk '
+                /<parent>/ { parent = 1 }
+                /<\/parent>/ { parent = 0 }
+                parent == 0 && /<artifactId>/ {
+                  line = $0
+                  sub(/.*<artifactId>/, "", line)
+                  sub(/<\/artifactId>.*/, "", line)
+                  gsub(/[ \t]/, "", line)
+                  print line
+                  exit
+                }
+              ' "${pom}"
+            done | sort -u > /tmp/reactor-ids
+          if [ ! -s /tmp/reactor-ids ]; then
+            echo "::error::No reactor modules were found"
+            exit 1
+          fi
+          .github/scripts/rewrite-wildfly-coordinates.sh /tmp/reactor-ids io.github.martinhickson
+          .github/scripts/rewrite-published-metadata.sh "${{ inputs.version }}"
+          .github/scripts/write-central-module-metadata.sh "${{ inputs.version }}" .github/central-modules.txt
+          .github/scripts/write-central-project-coordinates.sh "${{ inputs.version }}" .github/central-modules.txt io.github.martinhickson
+          .github/scripts/write-central-artifact-ids.sh .github/central-modules.txt
+          .github/scripts/write-central-javadoc-sources.sh .github/central-modules.txt
+          # Core 18.1.2.1-bravura-10 stays org.wildfly.core and is read from GitHub Packages.
+          mvn -B -ntp -N install -DskipTests -Denforcer.skip=true -Dcheckstyle.skip=true
+          parent_pom="${HOME}/.m2/repository/io/github/martinhickson/wildfly-parent/${{ inputs.version }}/wildfly-parent-${{ inputs.version }}.pom"
+          if [ ! -f "${parent_pom}" ] || ! grep -q '<groupId>io.github.martinhickson</groupId>' "${parent_pom}"; then
+            echo "::error::wildfly-parent was not installed as io.github.martinhickson:${{ inputs.version }}"
+            exit 1
+          fi
+          modules=$(paste -sd, .github/central-modules.txt)
+          mkdir -p target
+          mvn -B -ntp org.apache.maven.plugins:maven-help-plugin:3.5.1:effective-pom \
+            -Doutput="${PWD}/target/central-effective-pom.xml" \
+            -pl "${modules}"
+          if [ ! -s target/central-effective-pom.xml ] || ! grep -q "</projects>" target/central-effective-pom.xml; then
+            echo "::error::effective POM was not written"
+            exit 1
+          fi
+          .github/scripts/write-central-dependency-versions.sh .github/central-modules.txt "${PWD}/target/central-effective-pom.xml"
+
       - name: Build WildFly distribution
         run: |
           echo "Building WildFly distribution..."
@@ -220,52 +272,6 @@ jobs:
             exit 1
           fi
         shell: bash
-
-      - name: Rewrite published POMs
-        if: inputs.deploy_to_maven_central
-        run: |
-          set -euo pipefail
-          sed -i 's/\r$//' .github/scripts/*.sh
-          chmod +x .github/scripts/*.sh
-          : > /tmp/reactor-ids
-          while IFS= read -r module; do
-            [ -n "${module}" ] || continue
-            if [ "${module}" = "." ]; then
-              pom="pom.xml"
-            else
-              pom="${module}/pom.xml"
-            fi
-            awk '
-              /<parent>/ { parent = 1 }
-              /<\/parent>/ { parent = 0 }
-              parent == 0 && /<artifactId>/ {
-                line = $0
-                sub(/.*<artifactId>/, "", line)
-                sub(/<\/artifactId>.*/, "", line)
-                gsub(/[ \t]/, "", line)
-                print line
-                exit
-              }
-            ' "${pom}" >> /tmp/reactor-ids
-          done < .github/central-modules.txt
-          sort -u -o /tmp/reactor-ids /tmp/reactor-ids
-          .github/scripts/rewrite-wildfly-coordinates.sh /tmp/reactor-ids io.github.martinhickson
-          .github/scripts/rewrite-published-metadata.sh "${{ inputs.version }}"
-          .github/scripts/write-central-module-metadata.sh "${{ inputs.version }}" .github/central-modules.txt
-          .github/scripts/write-central-project-coordinates.sh "${{ inputs.version }}" .github/central-modules.txt io.github.martinhickson
-          .github/scripts/write-central-artifact-ids.sh .github/central-modules.txt
-          .github/scripts/write-central-javadoc-sources.sh .github/central-modules.txt
-          mvn -B -ntp -N install -DskipTests -Denforcer.skip=true -Dcheckstyle.skip=true
-          modules=$(paste -sd, .github/central-modules.txt)
-          mkdir -p target
-          mvn -B -ntp org.apache.maven.plugins:maven-help-plugin:3.5.1:effective-pom \
-            -Doutput="${PWD}/target/central-effective-pom.xml" \
-            -pl "${modules}"
-          if [ ! -s target/central-effective-pom.xml ] || ! grep -q "</projects>" target/central-effective-pom.xml; then
-            echo "::error::effective POM was not written"
-            exit 1
-          fi
-          .github/scripts/write-central-dependency-versions.sh .github/central-modules.txt "${PWD}/target/central-effective-pom.xml"
 
       - name: Commit version changes
         if: inputs.create_branch || inputs.push_changes
