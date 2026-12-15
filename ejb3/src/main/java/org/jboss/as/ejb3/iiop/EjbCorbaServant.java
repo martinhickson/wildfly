@@ -30,6 +30,8 @@ import java.security.Principal;
 import java.security.PrivilegedAction;
 import java.security.PrivilegedActionException;
 import java.security.PrivilegedExceptionAction;
+import java.security.cert.Certificate;
+import java.security.cert.X509Certificate;
 import java.util.HashMap;
 import java.util.Map;
 
@@ -69,6 +71,7 @@ import org.omg.PortableServer.Current;
 import org.omg.PortableServer.CurrentPackage.NoContext;
 import org.omg.PortableServer.POA;
 import org.omg.PortableServer.Servant;
+import org.wildfly.iiop.openjdk.csiv2.SASCurrentImpl;
 import org.wildfly.iiop.openjdk.rmi.RmiIdlUtil;
 import org.wildfly.iiop.openjdk.rmi.marshal.strategy.SkeletonStrategy;
 import org.wildfly.security.auth.client.AuthenticationConfiguration;
@@ -80,6 +83,7 @@ import org.wildfly.security.auth.server.SecurityDomain;
 import org.wildfly.security.auth.server.SecurityIdentity;
 import org.wildfly.security.auth.server.ServerAuthenticationContext;
 import org.wildfly.security.evidence.PasswordGuessEvidence;
+import org.wildfly.security.evidence.X509PeerCertificateChainEvidence;
 import org.wildfly.security.manager.WildFlySecurityManager;
 
 /**
@@ -282,13 +286,17 @@ public class EjbCorbaServant extends Servant implements InvokeHandler, LocalIIOP
                         final byte[] incomingUsername = this.sasCurrent.get_incoming_username();
                         if (incomingUsername != null && incomingUsername.length > 0) {
                             final byte[] incomingPassword = this.sasCurrent.get_incoming_password();
-                            String name = new String(incomingUsername, StandardCharsets.UTF_8);
+                            String name = new String(incomingUsername, StandardCharsets.UTF_8).trim();
                             int domainIndex = name.indexOf('@');
                             if (domainIndex > 0) {
                                 name = name.substring(0, domainIndex);
                             }
-                            principal = new NamePrincipal(name);
-                            credential = new String(incomingPassword, StandardCharsets.UTF_8).toCharArray();
+                            if (!name.isEmpty()) {
+                                principal = new NamePrincipal(name);
+                                credential = new String(incomingPassword, StandardCharsets.UTF_8).toCharArray();
+                            } else {
+                                throw EjbLogger.ROOT_LOGGER.authenticationFailed();
+                            }
                         }
                     }
                     final Object[] params = op.readParams((org.omg.CORBA_2_3.portable.InputStream) in);
@@ -304,18 +312,21 @@ public class EjbCorbaServant extends Servant implements InvokeHandler, LocalIIOP
                             AuthenticationConfiguration authenticationConfiguration = AuthenticationConfiguration.EMPTY;
 
                             if (identityPrincipal != null) {
-                                // we have an identity token principal - check if the TLS identity, if available,
-                                // has permission to run as the identity token principal.
-                                // TODO use the TLS identity when that becomes available to us.
-
-                                // no TLS identity found, check if an initial context token was also sent. If it was,
-                                // authenticate the incoming username/password and check if the resulting identity has
-                                // permission to run as the identity token principal.
+                                // we have an identity token principal - check if the client authentication
+                                // identity has permission to run as the identity token principal.
+                                //
+                                // GSSUP (username/password) is checked before the TLS client certificate when
+                                // both are present.
                                 if (principal != null) {
                                     char[] password = (char[]) credential;
                                     authenticationConfiguration = authenticationConfiguration.useName(principal.getName())
                                             .usePassword(password);
                                     SecurityIdentity authenticatedIdentity = this.authenticate(principal, password);
+                                    identity = authenticatedIdentity.createRunAsIdentity(identityPrincipal.getName(), true);
+                                } else if (this.sasCurrent instanceof SASCurrentImpl
+                                        && ((SASCurrentImpl) this.sasCurrent).tls_client_authenticated()) {
+                                    Certificate[] peerCerts = ((SASCurrentImpl) this.sasCurrent).get_incoming_peer_certificates();
+                                    SecurityIdentity authenticatedIdentity = this.authenticateWithCertificate(peerCerts);
                                     identity = authenticatedIdentity.createRunAsIdentity(identityPrincipal.getName(), true);
                                 } else {
                                     // no TLS nor initial context token found - check if the anonymous identity has
@@ -519,6 +530,33 @@ public class EjbCorbaServant extends Servant implements InvokeHandler, LocalIIOP
             throw e;
         } finally {
             evidence.destroy();
+        }
+    }
+
+    private SecurityIdentity authenticateWithCertificate(final Certificate[] chain) throws Exception {
+        final ServerAuthenticationContext context = this.securityDomain.createNewAuthenticationContext();
+        final X509Certificate[] x509Chain = new X509Certificate[chain.length];
+        for (int i = 0; i < chain.length; i++) {
+            x509Chain[i] = (X509Certificate) chain[i];
+        }
+        final X509PeerCertificateChainEvidence evidence = new X509PeerCertificateChainEvidence(x509Chain);
+        try {
+            context.setAuthenticationPrincipal(x509Chain[0].getSubjectX500Principal());
+            if (context.verifyEvidence(evidence)) {
+                if (context.authorize()) {
+                    context.succeed();
+                    return context.getAuthorizedIdentity();
+                } else {
+                    context.fail();
+                    throw EjbLogger.ROOT_LOGGER.authorizationFailed();
+                }
+            } else {
+                context.fail();
+                throw EjbLogger.ROOT_LOGGER.authenticationFailed();
+            }
+        } catch (IllegalArgumentException | IllegalStateException | RealmUnavailableException e) {
+            context.fail();
+            throw e;
         }
     }
 }

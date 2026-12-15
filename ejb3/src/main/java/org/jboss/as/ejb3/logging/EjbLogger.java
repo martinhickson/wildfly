@@ -3250,4 +3250,10 @@ public interface EjbLogger extends BasicLogger {
     @LogMessage(level = WARN)
     @Message(id = 529, value = "Failed to retrieve info from database for timer: %s")
     void failedToRetrieveTimerInfo(final TimerImpl timer, @Cause Exception e);
+
+    @Message(id = 530, value = "Authentication failed")
+    SecurityException authenticationFailed();
+
+    @Message(id = 531, value = "Authorization failed")
+    SecurityException authorizationFailed();
 }

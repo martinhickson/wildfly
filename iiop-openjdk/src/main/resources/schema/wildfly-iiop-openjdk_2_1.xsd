@@ -306,10 +306,13 @@
 
                 * caller-propagation: indicates whether the caller should be propagated in the SAS context or not. Valid
                                       values are "none" and "supported".
+                * caller-propagation-require-auth: when caller propagation is used, reject an identity assertion unless
+                                      the client authenticated with GSSUP or a TLS certificate. Defaults to true.
              ]]>
             </xs:documentation>
         </xs:annotation>
         <xs:attribute name="caller-propagation" type="callerPropagationEnum" use="optional" default="none"/>
+        <xs:attribute name="caller-propagation-require-auth" type="xs:boolean" use="optional" default="true"/>
     </xs:complexType>
 
     <xs:simpleType name="trueFalseType">
