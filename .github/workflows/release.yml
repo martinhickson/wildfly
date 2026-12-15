@@ -4,14 +4,14 @@ on:
   workflow_dispatch:
     inputs:
       version:
-        description: 'Release version (e.g., 26.1.3-bravura-21 or 26.1.3.Final.bravura-10)'
+        description: 'Release version. Form is 26.1.3.<n>-bravura-<n>, the same integer on both sides.'
         required: true
-        default: '26.1.3-bravura-21'
+        default: '26.1.3.26-bravura-26'
         type: string
       tag_name:
-        description: 'Git tag name (e.g., 26.1.3-bravura-21 or 26.1.3.Final.bravura-10)'
+        description: 'Git tag. Same value as the release version, 26.1.3.<n>-bravura-<n>.'
         required: true
-        default: '26.1.3-bravura-21'
+        default: '26.1.3.26-bravura-26'
         type: string
       create_branch:
         description: 'Create release branch?'
@@ -19,9 +19,9 @@ on:
         default: true
         type: boolean
       branch_name:
-        description: 'Release branch name (e.g., release/26.1.3.bravura-10)'
+        description: 'Release branch. Form is release/26.1.3.<n>-bravura-<n>.'
         required: false
-        default: 'release/26.1.3.bravura-10'
+        default: 'release/26.1.3.26-bravura-26'
         type: string
       push_changes:
         description: 'Push branch and tag to remote?'
@@ -97,16 +97,27 @@ jobs:
 
       - name: Validate inputs
         run: |
-          # Maven-aligned: X.Y.Z-qualifier (e.g. 26.1.3-bravura-21) or dot qualifiers (e.g. 26.1.3.Final.bravura-9)
-          version_pattern='^[0-9]+\.[0-9]+\.[0-9]+([.-][A-Za-z0-9-]+(\.[A-Za-z0-9-]+)*)?$'
+          # 26.1.3.<n>-bravura-<n>. The same integer is on both sides.
+          version_pattern='^[0-9]+\.[0-9]+\.[0-9]+\.[0-9]+-bravura-[0-9]+$'
           if [[ ! "${{ inputs.version }}" =~ ${version_pattern} ]]; then
-            echo "Error: Invalid version format. Expected X.Y.Z[-qualifier] or X.Y.Z.Qualifier[.Qualifier...] (e.g., 26.1.3-bravura-21 or 26.1.3.Final.bravura-9)"
+            echo "Error: Version must be 26.1.3.<n>-bravura-<n> (for example 26.1.3.25-bravura-25)."
             exit 1
           fi
-          # Allow an optional name prefix on tags (e.g. wildfly-26.1.3.Final.bravura-9)
-          tag_pattern="^([A-Za-z0-9_]+-)?[0-9]+\\.[0-9]+\\.[0-9]+([.-][A-Za-z0-9-]+(\\.[A-Za-z0-9-]+)*)?$"
-          if [[ ! "${{ inputs.tag_name }}" =~ ${tag_pattern} ]]; then
-            echo "Error: Invalid tag name format. Expected X.Y.Z[-qualifier] or X.Y.Z.Qualifier[.Qualifier...] (e.g., 26.1.3-bravura-21 or 26.1.3.Final.bravura-9)"
+          version_n="${{ inputs.version }}"
+          version_n="${version_n##*.}"
+          version_n="${version_n%%-bravura-*}"
+          version_tail="${{ inputs.version }}"
+          version_tail="${version_tail##*-bravura-}"
+          if [[ "${version_n}" != "${version_tail}" ]]; then
+            echo "Error: Version ${{ inputs.version }} uses ${version_n} and ${version_tail}. Both sides of -bravura- must be the same integer."
+            exit 1
+          fi
+          if [[ "${{ inputs.tag_name }}" != "${{ inputs.version }}" ]]; then
+            echo "Error: Tag must be the release version, ${{ inputs.version }}."
+            exit 1
+          fi
+          if [[ "${{ inputs.create_branch }}" == "true" && "${{ inputs.branch_name }}" != "release/${{ inputs.version }}" ]]; then
+            echo "Error: Branch must be release/${{ inputs.version }}."
             exit 1
           fi
           if ! git show-ref --verify --quiet refs/heads/${{ inputs.source_branch }} && ! git show-ref --verify --quiet refs/remotes/origin/${{ inputs.source_branch }}; then
